@@ -19,7 +19,12 @@
           {
             "glob": "**/*",
             "input": "apps/pan-paleta-app/public"
-          }
+          },
+          {
+             "glob": "**/*.svg",
+             "input": "libs/svg/src/lib/icons",
+             "output": "icons"
+           }
         ],
         "styles": ["apps/pan-paleta-app/src/styles.scss"]
       },

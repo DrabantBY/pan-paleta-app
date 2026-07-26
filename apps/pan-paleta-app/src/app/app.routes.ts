@@ -12,4 +12,10 @@ export const appRoutes: Route[] = [
     path: 'package',
     component: PalPackageShell,
   },
+
+  {
+    path: 'pallet',
+    loadComponent: () =>
+      import('./features/pallet').then((c) => c.PalPalletShell),
+  },
 ];

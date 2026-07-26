@@ -6,6 +6,7 @@ import {
 } from '@angular/material/sidenav';
 import { PalLayoutFooter } from '../footer/pal-layout-footer';
 import { PalLayoutHeader } from '../header/pal-layout-header';
+import { PalLayoutNav } from '../nav/pal-layout-nav';
 
 @Component({
   selector: 'pal-layout-shell',
@@ -15,6 +16,7 @@ import { PalLayoutHeader } from '../header/pal-layout-header';
     MatDrawerContent,
     PalLayoutFooter,
     PalLayoutHeader,
+    PalLayoutNav,
   ],
   templateUrl: './pal-layout-shell.html',
   styleUrl: './pal-layout-shell.scss',
