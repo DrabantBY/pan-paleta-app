@@ -1,0 +1,28 @@
+:host {
+  min-block-size: 100%;
+  display: flex;
+
+  mat-drawer {
+    inline-size: 5.5rem;
+    border-right: 1px solid currentColor;
+    border-radius: 0;
+  }
+
+  mat-drawer-container {
+    flex-grow: 1;
+    display: flex;
+  }
+
+  mat-drawer-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+
+    & > main {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      margin-inline: 1rem;
+    }
+  }
+}

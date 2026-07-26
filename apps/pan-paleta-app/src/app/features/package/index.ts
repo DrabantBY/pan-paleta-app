@@ -1,1 +1,1 @@
-export * from './shell/package-shell';
+export * from './shell/pal-package-shell';

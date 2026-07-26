@@ -1,8 +1,12 @@
   <mat-drawer-container>
     <mat-drawer opened mode="side">
-      <pal-package-form/>
+
     </mat-drawer>
     <mat-drawer-content>
-      palet view must be here
+      <pal-layout-header/>
+      <main>
+        <ng-content/>
+      </main>
+      <pal-layout-footer/>
     </mat-drawer-content>
   </mat-drawer-container>

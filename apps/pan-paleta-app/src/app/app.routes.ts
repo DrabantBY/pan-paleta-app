@@ -1,5 +1,5 @@
 import type { Route } from '@angular/router';
-import { PackageShell } from './features/package';
+import { PalPackageShell } from './features/package';
 
 export const appRoutes: Route[] = [
   {
@@ -10,6 +10,6 @@ export const appRoutes: Route[] = [
 
   {
     path: 'package',
-    component: PackageShell,
+    component: PalPackageShell,
   },
 ];

@@ -2,11 +2,11 @@ import { Component } from '@angular/core';
 import { MatToolbar, MatToolbarRow } from '@angular/material/toolbar';
 
 @Component({
-  selector: 'pal-header',
+  selector: 'pal-layout-header',
   imports: [MatToolbar, MatToolbarRow],
-  templateUrl: './header.html',
-  styleUrl: './header.css',
+  templateUrl: './pal-layout-header.html',
+  styleUrl: './pal-layout-header.scss',
 })
-export class Header {
+export class PalLayoutHeader {
   protected readonly title: string = 'Pan Paleta';
 }

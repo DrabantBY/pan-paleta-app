@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { Footer, Header } from './layout';
+import { PalLayoutShell } from './layout';
 
 @Component({
-  imports: [RouterModule, Header, Footer],
+  imports: [RouterModule, PalLayoutShell],
   selector: 'pal-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {
-  protected title = 'pan-paleta-app';
-}
+export class App {}
