@@ -2,7 +2,7 @@
   "name": "pan-paleta-app",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
-  "prefix": "app",
+  "prefix": "pal",
   "sourceRoot": "apps/pan-paleta-app/src",
   "tags": [],
   "targets": {

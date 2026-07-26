@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { Footer, Header } from './layout';
 
 @Component({
-  imports: [RouterModule],
-  selector: 'app-root',
+  imports: [RouterModule, Header, Footer],
+  selector: 'pal-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

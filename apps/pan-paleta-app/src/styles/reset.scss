@@ -1,0 +1,28 @@
+:root {
+  box-sizing: border-box;
+  // scroll-behavior: smooth;
+  // scrollbar-gutter: stable;
+  // interpolate-size: allow-keywords;
+  // user-select: none;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+    padding-block: 0;
+    padding-inline: 0;
+    margin-block: 0;
+    margin-inline: 0;
+  }
+
+  *::before,
+  *::after {
+    font-size: inherit;
+  }
+}
+
+html,
+body {
+  block-size: 100%;
+  inline-size: 100%;
+}
