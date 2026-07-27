@@ -1,8 +1,54 @@
 :host {
+  nav {
+
+margin-block-start:4rem;
+  }
+
+li + li {
+  margin-block-start: 1rem;
+}
+
   a {
+    inline-size: 80px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    row-gap: 0.25rem;
+    margin-inline: auto;
+
+
+    & > .label {
+      max-inline-size: 100%;
+      padding-inline: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+        color: var(--mat-sys-on-surface);
+    }
+
+    & > .icon {
+      block-size: 2rem;
+      inline-size: 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1rem;
+      transition: background .2s cubic-bezier(.2, 0, 0, 1);
+    }
+
+    &.active > .icon {
+      background-color: var(--mat-sys-secondary-container);
+    }
+
+    &:not(.active):hover > .icon {
+      background-color: color-mix(in srgb, var(--mat-sys-on-surface) calc(var(--mat-sys-hover-state-layer-opacity) * 100%), transparent);
+    }
+
+
+
+
+
   }
 }
