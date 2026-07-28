@@ -25,7 +25,6 @@ li + li {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-        color: var(--mat-sys-on-surface);
     }
 
     & > .icon {
@@ -35,16 +34,28 @@ li + li {
       align-items: center;
       justify-content: center;
       border-radius: 1rem;
-      transition: background .2s cubic-bezier(.2, 0, 0, 1);
+      transition: background 0.2s cubic-bezier(.2, 0, 0, 1);
+
     }
 
-    &.active > .icon {
-      background-color: var(--mat-sys-secondary-container);
+    &.active {
+      color: var(--mat-sys-on-secondary-container);
+
+      & > .icon {
+        background-color: var(--mat-sys-secondary-container);
+      }
     }
 
-    &:not(.active):hover > .icon {
-      background-color: color-mix(in srgb, var(--mat-sys-on-surface) calc(var(--mat-sys-hover-state-layer-opacity) * 100%), transparent);
+
+
+    &:not(.active):hover {
+      color:  var(--mat-sys-on-surface-variant);
+      & > .icon {
+        background-color: var(--mat-sys-surface-variant);
+      }
     }
+
+
 
 
 

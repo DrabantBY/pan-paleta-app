@@ -3,11 +3,7 @@
   "analytics": true,
   "namedInputs": {
     "default": ["{projectRoot}/**/*", "sharedGlobals"],
-    "production": [
-      "default",
-      "!{projectRoot}/.eslintrc.json",
-      "!{projectRoot}/eslint.config.mjs"
-    ],
+    "production": ["default"],
     "sharedGlobals": []
   },
   "targetDefaults": {
@@ -15,17 +11,6 @@
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
-    },
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.mjs",
-        "{workspaceRoot}/tools/eslint-rules/**/*"
-      ]
     },
     "@angular/build:unit-test": {
       "cache": true,
@@ -38,18 +23,11 @@
       "options": {
         "targetName": "e2e"
       }
-    },
-    {
-      "plugin": "@nx/eslint/plugin",
-      "options": {
-        "targetName": "lint"
-      }
     }
   ],
   "generators": {
     "@nx/angular:application": {
       "e2eTestRunner": "playwright",
-      "linter": "eslint",
       "style": "scss",
       "unitTestRunner": "vitest-angular"
     },
@@ -57,7 +35,6 @@
       "style": "scss"
     },
     "@nx/angular:library": {
-      "linter": "eslint",
       "unitTestRunner": "none"
     }
   }

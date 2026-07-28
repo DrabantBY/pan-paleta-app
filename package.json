@@ -6,7 +6,6 @@
     "serve": "nx serve pan-paleta-app",
     "build": "nx build pan-paleta-app",
     "graph": "nx show project pan-paleta-app",
-    "lint": "nx lint pan-paleta-app",
     "test": "nx test pan-paleta-app",
     "e2e": "nx e2e pan-paleta-app-e2e"
   },
@@ -29,11 +28,9 @@
     "@angular/cli": "~22.0.8",
     "@angular/compiler-cli": "~22.0.8",
     "@angular/language-service": "~22.0.8",
-    "@eslint/js": "^10.0.1",
+    "@biomejs/biome": "2.5.5",
     "@nx/angular": "23.1.0",
     "@nx/devkit": "23.1.0",
-    "@nx/eslint": "23.1.0",
-    "@nx/eslint-plugin": "23.1.0",
     "@nx/js": "23.1.0",
     "@nx/playwright": "23.1.0",
     "@nx/web": "23.1.0",
@@ -41,15 +38,10 @@
     "@playwright/test": "^1.62.0",
     "@schematics/angular": "~22.0.8",
     "@swc/helpers": "~0.5.23",
-    "@typescript-eslint/utils": "^8.65.0",
-    "angular-eslint": "^22.1.0",
-    "eslint": "^10.8.0",
-    "eslint-plugin-playwright": "^2.10.5",
     "jsdom": "^29.1.1",
     "nx": "23.1.0",
     "tslib": "^2.8.1",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.65.0",
     "vitest": "^4.1.10"
   }
 }
