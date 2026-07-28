@@ -1,7 +1,7 @@
 <mat-drawer-container>
   <mat-drawer
     [(opened)]="menuState"
-    mode="over"
+    [mode]="mode()"
   >
     <pal-layout-nav />
   </mat-drawer>

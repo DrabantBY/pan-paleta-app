@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { MatDrawer, MatDrawerContainer, MatDrawerContent } from '@angular/material/sidenav';
 import { BreakpointService } from '@libs/services';
 import { PalLayoutFooter } from '../footer/pal-layout-footer';
@@ -21,5 +21,10 @@ import { PalLayoutNav } from '../nav/pal-layout-nav';
 export class PalLayoutShell {
   protected readonly isMobile = inject(BreakpointService).isMobile;
 
-  protected readonly menuState = signal<boolean>(!this.isMobile());
+  protected readonly menuState = linkedSignal({
+    source: this.isMobile,
+    computation: (prev) => !prev,
+  });
+
+  protected readonly mode = computed(() => (this.isMobile() ? 'over' : 'side'));
 }
