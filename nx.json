@@ -32,10 +32,13 @@
       "unitTestRunner": "vitest-angular"
     },
     "@nx/angular:component": {
-      "style": "scss"
+      "style": "scss",
+      "linter": "none"
     },
     "@nx/angular:library": {
-      "unitTestRunner": "none"
+      "linter": "none",
+      "unitTestRunner": "vitest-angular",
+      "style": "scss"
     }
   }
 }

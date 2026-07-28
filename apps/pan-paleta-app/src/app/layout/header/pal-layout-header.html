@@ -1,5 +1,13 @@
 <mat-toolbar>
   <mat-toolbar-row>
-    <h2>{{ title }}</h2>
+    @if(isMobile()) {
+    <button
+      type="button"
+      matIconButton
+      (click)="toggleMenuState()"
+    >
+      <mat-icon svgIcon="menu" />
+    </button>
+    } Pan Paleta
   </mat-toolbar-row>
 </mat-toolbar>

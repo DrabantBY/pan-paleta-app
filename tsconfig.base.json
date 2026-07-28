@@ -15,7 +15,8 @@
     "skipDefaultLibCheck": true,
     "strict": false,
     "paths": {
-      "@libs/svg": ["./libs/svg/src/index.ts"]
+      "@libs/svg": ["./libs/svg/src/index.ts"],
+      "@libs/services": ["./libs/services/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

@@ -1,12 +1,12 @@
 <mat-drawer-container>
   <mat-drawer
-    opened
-    mode="side"
+    [(opened)]="menuState"
+    mode="over"
   >
     <pal-layout-nav />
   </mat-drawer>
   <mat-drawer-content>
-    <pal-layout-header />
+    <pal-layout-header [(menuStateModel)]="menuState" />
     <main>
       <ng-content />
     </main>
