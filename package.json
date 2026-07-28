@@ -6,7 +6,7 @@
     "serve": "nx serve pan-paleta-app",
     "build": "nx build pan-paleta-app",
     "graph": "nx show project pan-paleta-app",
-    "biome": "biome check",
+    "biome": "biome check --write",
     "test": "nx test pan-paleta-app",
     "e2e": "nx e2e pan-paleta-app-e2e"
   },

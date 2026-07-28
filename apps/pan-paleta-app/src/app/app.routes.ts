@@ -15,7 +15,6 @@ export const appRoutes: Route[] = [
 
   {
     path: 'pallet',
-    loadComponent: () =>
-      import('./features/pallet').then((c) => c.PalPalletShell),
+    loadComponent: () => import('./features/pallet').then((c) => c.PalPalletShell),
   },
 ];

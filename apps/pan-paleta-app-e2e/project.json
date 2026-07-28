@@ -3,9 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "sourceRoot": "apps/pan-paleta-app-e2e/src",
-  "implicitDependencies": [
-    "pan-paleta-app"
-  ],
+  "implicitDependencies": ["pan-paleta-app"],
   "// targets": "to see all targets run: nx show project pan-paleta-app-e2e --web",
   "targets": {}
 }

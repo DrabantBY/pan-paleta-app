@@ -1,15 +1,8 @@
-import {
-  type ApplicationConfig,
-  provideBrowserGlobalErrorListeners,
-} from '@angular/core';
+import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideSvgIcons } from '@libs/svg';
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(appRoutes),
-    provideSvgIcons(),
-  ],
+  providers: [provideBrowserGlobalErrorListeners(), provideRouter(appRoutes), provideSvgIcons()],
 };

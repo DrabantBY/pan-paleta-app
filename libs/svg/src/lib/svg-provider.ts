@@ -15,10 +15,7 @@ export const provideSvgIcons = (): EnvironmentProviders =>
       const sanitizer = inject(DomSanitizer);
 
       for (const name of SVG_ICONS) {
-        registry.addSvgIcon(
-          name,
-          sanitizer.bypassSecurityTrustResourceUrl(`icons/${name}.svg`),
-        );
+        registry.addSvgIcon(name, sanitizer.bypassSecurityTrustResourceUrl(`icons/${name}.svg`));
       }
     }),
   ]);

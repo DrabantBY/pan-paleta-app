@@ -9,9 +9,8 @@
     "ignoreUnknown": true,
     "includes": [
       "libs/**/*.ts",
-      "libs/**/*.json",
-      "libs/**/*.scss",
       "libs/**/*.html",
+      "libs/**/*.json",
       "apps/**/*.ts",
       "apps/**/*.json",
       "apps/**/*.html"
