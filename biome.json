@@ -6,23 +6,48 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/*.html"]
+    "ignoreUnknown": true,
+    "includes": [
+      "libs/**/*.ts",
+      "libs/**/*.json",
+      "libs/**/*.scss",
+      "libs/**/*.html",
+      "apps/**/*.ts",
+      "apps/**/*.json",
+      "apps/**/*.html"
+    ]
   },
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
     "indentWidth": 2,
-    "lineWidth": 80,
-    "lineEnding": "auto"
+    "lineWidth": 100,
+    "lineEnding": "crlf"
   },
   "linter": {
     "enabled": true,
-    "rules": { "preset": "recommended" }
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "useValidAnchor": "warn"
+      }
+    }
   },
   "javascript": {
     "formatter": { "quoteStyle": "single", "semicolons": "always" }
   },
   "json": {
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "html": {
+    "formatter": {
+      "enabled": true,
+      "attributePosition": "multiline"
+    }
+  },
+  "css": {
     "formatter": {
       "enabled": true
     }
