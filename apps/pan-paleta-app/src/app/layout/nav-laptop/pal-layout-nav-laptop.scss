@@ -1,8 +1,4 @@
 :host {
-  nav {
-    margin-block-start: 4rem;
-  }
-
   li + li {
     margin-block-start: 1rem;
   }
@@ -20,7 +16,7 @@
       display: grid;
       place-items: center;
       border-radius: var(--mat-sys-corner-large);
-      transition: background 0.3s cubic-bezier(.2, 0, 0, 1);
+      transition: background 0.3s ease;
     }
 
     & > .label {

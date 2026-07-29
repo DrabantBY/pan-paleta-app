@@ -1,0 +1,30 @@
+<mat-toolbar>
+  <button
+    type="button"
+    matIconButton
+    (click)="toggleMenuState()"
+  >
+    <mat-icon svgIcon="menu-open" />
+  </button>
+</mat-toolbar>
+
+<mat-nav-list>
+  @for (link of navLinks; track link.label) {
+  <a
+    mat-list-item
+    routerLinkActive
+    [routerLink]="link.path"
+    #ref="routerLinkActive"
+    [activated]="ref.isActive"
+  >
+    <mat-icon
+      matListItemIcon
+      [svgIcon]="link.icon"
+    />
+    <span matListItemTitle> {{ link.label }} </span>
+    <span matListItemMeta>
+      <mat-icon svgIcon="chevron-r" />
+    </span>
+  </a>
+  }
+</mat-nav-list>

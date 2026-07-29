@@ -1,0 +1,5 @@
+@mixin mobile-screen() {
+  @media (max-width: 599.98px) {
+    @content
+  }
+}

@@ -1,11 +1,17 @@
+@use "../../../styles/mixins" as mixin;
+
 :host {
   min-block-size: 100%;
   display: flex;
 
   mat-drawer {
     inline-size: 5.5rem;
-    border-right: 1px solid currentColor;
+    border-right: 1px solid var(--mat-sys-outline-variant);
     border-radius: 0;
+
+    @include mixin.mobile-screen {
+      inline-size: 20rem;
+    }
   }
 
   mat-drawer-container {

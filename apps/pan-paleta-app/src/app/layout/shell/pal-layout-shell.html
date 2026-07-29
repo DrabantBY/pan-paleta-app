@@ -2,8 +2,13 @@
   <mat-drawer
     [(opened)]="menuState"
     [mode]="mode()"
+    [autoFocus]="false"
   >
-    <pal-layout-nav />
+    @if (isMobile()) { @defer(when isMobile()) {
+    <pal-layout-nav-mobile [(menuStateModel)]="menuState" />
+    } } @else { @defer(when !isMobile()) {
+    <pal-layout-nav-laptop />
+    } }
   </mat-drawer>
   <mat-drawer-content>
     <pal-layout-header [(menuStateModel)]="menuState" />

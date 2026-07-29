@@ -1,1 +1,8 @@
-export const SVG_ICONS = ['pallet', 'box-edit', 'copyright', 'menu', 'menu-open'] as const;
+export const SVG_ICONS = [
+  'pallet',
+  'box-edit',
+  'copyright',
+  'menu',
+  'menu-open',
+  'chevron-r',
+] as const;

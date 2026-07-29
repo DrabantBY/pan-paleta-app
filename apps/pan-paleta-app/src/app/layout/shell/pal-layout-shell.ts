@@ -3,7 +3,8 @@ import { MatDrawer, MatDrawerContainer, MatDrawerContent } from '@angular/materi
 import { BreakpointService } from '@libs/services';
 import { PalLayoutFooter } from '../footer/pal-layout-footer';
 import { PalLayoutHeader } from '../header/pal-layout-header';
-import { PalLayoutNav } from '../nav/pal-layout-nav';
+import { PalLayoutNavLaptop } from '../nav-laptop/pal-layout-nav-laptop';
+import { PalLayoutNavMobile } from '../nav-mobile/pal-layout-nav-mobile';
 
 @Component({
   selector: 'pal-layout-shell',
@@ -13,7 +14,8 @@ import { PalLayoutNav } from '../nav/pal-layout-nav';
     MatDrawerContent,
     PalLayoutFooter,
     PalLayoutHeader,
-    PalLayoutNav,
+    PalLayoutNavLaptop,
+    PalLayoutNavMobile,
   ],
   templateUrl: './pal-layout-shell.html',
   styleUrl: './pal-layout-shell.scss',

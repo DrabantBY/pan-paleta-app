@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-import { MatToolbar, MatToolbarRow } from '@angular/material/toolbar';
+import { MatToolbar } from '@angular/material/toolbar';
 
 @Component({
   selector: 'pal-layout-footer',
-  imports: [MatToolbar, MatToolbarRow, MatIcon],
+  imports: [MatToolbar, MatIcon],
   templateUrl: './pal-layout-footer.html',
   styleUrl: './pal-layout-footer.scss',
 })
