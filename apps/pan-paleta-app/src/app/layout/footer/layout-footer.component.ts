@@ -5,9 +5,9 @@ import { MatToolbar } from '@angular/material/toolbar';
 @Component({
   selector: 'pal-layout-footer',
   imports: [MatToolbar, MatIcon],
-  templateUrl: './pal-layout-footer.html',
-  styleUrl: './pal-layout-footer.scss',
+  templateUrl: './layout-footer.component.html',
+  styleUrl: './layout-footer.component.scss',
 })
-export class PalLayoutFooter {
+export class LayoutFooterComponent {
   protected readonly year: number = new Date().getFullYear();
 }

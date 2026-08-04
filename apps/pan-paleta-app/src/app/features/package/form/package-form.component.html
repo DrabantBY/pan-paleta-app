@@ -1,0 +1,45 @@
+<form>
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input
+      matInput
+      [formField]="packageForm.name"
+    >
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <textarea
+      matInput
+      cdkTextareaAutosize
+      cdkAutosizeMinRows="1"
+      cdkAutosizeMaxRows="10"
+      [formField]="packageForm.description"
+    ></textarea>
+  </mat-form-field>
+
+  <!--<mat-form-field>
+
+    <mat-label>Type</mat-label>
+
+    <mat-select [formField]="packageForm.type" (selectionChange)="changePallet($event)">
+
+      @for(type of PACKAGE_TYPES; track type) {
+
+      <mat-option [value]="type"> {{ type }} </mat-option>
+
+      }
+
+    </mat-select>
+
+  </mat-form-field>-->
+
+  <!--<pal-pallet-form-field [formValue]="packageForm.pallet" />-->
+
+  <button
+    type="submit"
+    matButton="elevated"
+  >
+    Submit
+  </button>
+</form>

@@ -1,5 +1,5 @@
 import type { Route } from '@angular/router';
-import { PalPackageShell } from './features/package';
+import { PackageShellComponent } from './features/package';
 
 export const appRoutes: Route[] = [
   {
@@ -7,14 +7,12 @@ export const appRoutes: Route[] = [
     redirectTo: 'package',
     pathMatch: 'full',
   },
-
   {
     path: 'package',
-    component: PalPackageShell,
+    component: PackageShellComponent,
   },
-
   {
     path: 'pallet',
-    loadComponent: () => import('./features/pallet').then((c) => c.PalPalletShell),
+    loadComponent: () => import('./features/pallet').then((c) => c.PalletShellComponent),
   },
 ];

@@ -1,1 +1,1 @@
-export * from './lib/svg-provider';
+export * from './lib/svg-icons.provider';

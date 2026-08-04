@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { PalLayoutShell } from './layout';
+import { LayoutShellComponent } from './layout';
 
 @Component({
-  imports: [RouterModule, PalLayoutShell],
+  imports: [RouterModule, LayoutShellComponent],
   selector: 'pal-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',

@@ -6,11 +6,11 @@ import { BreakpointService } from '@libs/services';
 
 @Component({
   selector: 'pal-layout-header',
+  templateUrl: './layout-header.component.html',
+  styleUrl: './layout-header.component.scss',
   imports: [MatToolbar, MatIconButton, MatIcon],
-  templateUrl: './pal-layout-header.html',
-  styleUrl: './pal-layout-header.scss',
 })
-export class PalLayoutHeader {
+export class LayoutHeaderComponent {
   protected readonly isMobile = inject(BreakpointService).isMobile;
 
   readonly menuStateModel = model<boolean>();

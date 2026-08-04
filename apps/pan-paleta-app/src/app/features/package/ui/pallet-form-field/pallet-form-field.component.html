@@ -1,0 +1,65 @@
+<mat-form-field>
+  <mat-label>Type</mat-label>
+  <mat-select
+    [formField]="formValue().type"
+    (selectionChange)="changePallet($event)"
+  >
+    @for(type of PACKAGE_TYPES; track type) {
+    <mat-option [value]="type"> {{ type }} </mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+
+<mat-form-field>
+  <mat-label>Length</mat-label>
+  <input
+    matInput
+    type="number"
+    inputmode="numeric"
+    [formField]="formValue().length"
+  >
+  <span matTextSuffix>cm</span>
+</mat-form-field>
+
+<mat-form-field>
+  <mat-label>Width</mat-label>
+  <input
+    matInput
+    type="number"
+    inputmode="numeric"
+    [formField]="formValue().width"
+  >
+  <span matTextSuffix>cm</span>
+</mat-form-field>
+
+<mat-form-field>
+  <mat-label>Height</mat-label>
+  <input
+    matInput
+    type="number"
+    inputmode="numeric"
+    [formField]="formValue().height"
+  >
+  <span matTextSuffix>cm</span>
+</mat-form-field>
+
+<mat-form-field>
+  <mat-label>Weight</mat-label>
+  <input
+    matInput
+    type="number"
+    inputmode="numeric"
+    [formField]="formValue().weight"
+  >
+  <span matTextSuffix>kg</span>
+</mat-form-field>
+
+<mat-form-field>
+  <mat-label>Amount</mat-label>
+  <input
+    matInput
+    type="number"
+    inputmode="numeric"
+    [formField]="formValue().amount"
+  >
+</mat-form-field>

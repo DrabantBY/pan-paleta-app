@@ -33,8 +33,26 @@
     },
     "@nx/angular:component": {
       "style": "scss",
-      "linter": "none"
+      "type": "component"
     },
+    "@nx/angular:directive": {
+       "type": "directive"
+     },
+     "@nx/angular:service": {
+       "type": "service"
+     },
+     "@nx/angular:pipe": {
+       "typeSeparator": "."
+     },
+     "@nx/angular:guard": {
+       "typeSeparator": "."
+     },
+     "@nx/angular:interceptor": {
+       "typeSeparator": "."
+     },
+     "@nx/angular:resolver": {
+       "typeSeparator": "."
+     },
     "@nx/angular:library": {
       "linter": "none",
       "unitTestRunner": "vitest-angular",

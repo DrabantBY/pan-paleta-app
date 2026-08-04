@@ -13,7 +13,9 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NAV_LINKS } from '../const';
 
 @Component({
-  selector: 'pal-layout-nav-mobile',
+  selector: 'pal-main-nav-mobile',
+  templateUrl: './main-nav-mobile.component.html',
+  styleUrl: './main-nav-mobile.component.scss',
   imports: [
     MatIcon,
     MatIconButton,
@@ -26,10 +28,8 @@ import { NAV_LINKS } from '../const';
     RouterLink,
     RouterLinkActive,
   ],
-  templateUrl: './pal-layout-nav-mobile.html',
-  styleUrl: './pal-layout-nav-mobile.scss',
 })
-export class PalLayoutNavMobile {
+export class MainNavMobileComponent {
   readonly menuStateModel = model<boolean>();
   protected readonly navLinks = NAV_LINKS;
 

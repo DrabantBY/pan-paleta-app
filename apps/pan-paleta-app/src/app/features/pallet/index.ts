@@ -1,1 +1,1 @@
-export * from './shell/pal-pallet-shell';
+export * from './shell/pallet-shell.component';

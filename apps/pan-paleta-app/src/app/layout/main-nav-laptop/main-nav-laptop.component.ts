@@ -5,11 +5,11 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NAV_LINKS } from '../const';
 
 @Component({
-  selector: 'pal-layout-nav-laptop',
+  selector: 'pal-main-nav-laptop',
+  templateUrl: './main-nav-laptop.component.html',
+  styleUrl: './main-nav-laptop.component.scss',
   imports: [MatIcon, MatToolbar, RouterLink, RouterLinkActive],
-  templateUrl: './pal-layout-nav-laptop.html',
-  styleUrl: './pal-layout-nav-laptop.scss',
 })
-export class PalLayoutNavLaptop {
+export class MainNavLaptopComponent {
   protected readonly navLinks = NAV_LINKS;
 }

@@ -1,20 +1,20 @@
-<mat-drawer-container>
-  <mat-drawer
+<mat-sidenav-container>
+  <mat-sidenav
     [(opened)]="menuState"
     [mode]="mode()"
     [autoFocus]="false"
   >
     @if (isMobile()) { @defer(when isMobile()) {
-    <pal-layout-nav-mobile [(menuStateModel)]="menuState" />
+    <pal-main-nav-mobile [(menuStateModel)]="menuState" />
     } } @else { @defer(when !isMobile()) {
-    <pal-layout-nav-laptop />
+    <pal-main-nav-laptop />
     } }
-  </mat-drawer>
-  <mat-drawer-content>
+  </mat-sidenav>
+  <mat-sidenav-content>
     <pal-layout-header [(menuStateModel)]="menuState" />
     <main>
       <ng-content />
     </main>
     <pal-layout-footer />
-  </mat-drawer-content>
-</mat-drawer-container>
+  </mat-sidenav-content>
+</mat-sidenav-container>

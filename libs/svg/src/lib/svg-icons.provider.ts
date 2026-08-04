@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
-import { SVG_ICONS } from './svg-icons';
+import { SVG_ICONS } from './svg-icons.const';
 
 export const provideSvgIcons = (): EnvironmentProviders =>
   makeEnvironmentProviders([
