@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { type FieldTree, FormField } from '@angular/forms/signals';
 import { MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
 import { MatOption, MatSelect, type MatSelectChange } from '@angular/material/select';
@@ -13,13 +13,13 @@ import type { Package } from '../../types';
 })
 export class PalletFormFieldComponent {
   protected readonly PACKAGE_TYPES = Object.values(PALLET_TYPE);
+
   readonly formValue = input.required<FieldTree<Package.Pallet>>();
 
-  protected changePallet({ value }: MatSelectChange<PalletType>): void {
-    console.log(value);
-    // this.formValue.update((prev) => ({
-    //   ...prev,
-    //   ...PALLET_SIZE[value],
-    // }));
+  protected changePalletType({ value }: MatSelectChange<PalletType>): void {
+    this.formValue()().value.update((prev) => ({
+      ...prev,
+      ...PALLET_SIZE[value],
+    }));
   }
 }

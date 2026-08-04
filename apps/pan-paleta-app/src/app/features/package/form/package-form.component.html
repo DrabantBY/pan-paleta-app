@@ -18,23 +18,7 @@
     ></textarea>
   </mat-form-field>
 
-  <!--<mat-form-field>
-
-    <mat-label>Type</mat-label>
-
-    <mat-select [formField]="packageForm.type" (selectionChange)="changePallet($event)">
-
-      @for(type of PACKAGE_TYPES; track type) {
-
-      <mat-option [value]="type"> {{ type }} </mat-option>
-
-      }
-
-    </mat-select>
-
-  </mat-form-field>-->
-
-  <!--<pal-pallet-form-field [formValue]="packageForm.pallet" />-->
+  <pal-pallet-form-field [formValue]="packageForm.pallet" />
 
   <button
     type="submit"

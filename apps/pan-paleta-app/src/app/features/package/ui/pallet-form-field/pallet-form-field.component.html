@@ -2,7 +2,7 @@
   <mat-label>Type</mat-label>
   <mat-select
     [formField]="formValue().type"
-    (selectionChange)="changePallet($event)"
+    (selectionChange)="changePalletType($event)"
   >
     @for(type of PACKAGE_TYPES; track type) {
     <mat-option [value]="type"> {{ type }} </mat-option>

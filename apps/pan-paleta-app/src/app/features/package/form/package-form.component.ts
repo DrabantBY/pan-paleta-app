@@ -3,6 +3,7 @@ import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
+import { PALLET_SIZE, type PalletType } from '../const';
 import type { Package } from '../types';
 import { PalletFormFieldComponent, palletFormFieldInitialValue } from '../ui';
 
