@@ -1,11 +1,20 @@
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { Component, signal } from '@angular/core';
-import { FormField, form } from '@angular/forms/signals';
-import { MatButton } from '@angular/material/button';
+import { applyEach, FormField, form } from '@angular/forms/signals';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
-import { PALLET_SIZE, type PalletType } from '../const';
 import type { Package } from '../types';
-import { PalletFormFieldComponent, palletFormFieldInitialValue } from '../ui';
+import {
+  BoxFormFieldComponent,
+  PalletFormFieldComponent,
+  palletFormFieldInitialValue,
+  palletFormFieldSchema,
+} from '../ui';
+import {
+  boxFormFieldInitialValue,
+  boxFormFieldSchema,
+} from '../ui/box-form-field/box-form-field.schema';
 
 @Component({
   selector: 'pal-package-form',
@@ -14,28 +23,40 @@ import { PalletFormFieldComponent, palletFormFieldInitialValue } from '../ui';
   imports: [
     FormField,
     MatButton,
+    MatIcon,
+    MatIconButton,
     MatFormField,
     MatLabel,
     MatInput,
     CdkTextareaAutosize,
     PalletFormFieldComponent,
+    BoxFormFieldComponent,
   ],
 })
 export class PackageFormComponent {
-  private readonly packageInitial = signal<Package.FormData>({
+  protected readonly packageInitialModel = signal<Package.FormData>({
     name: '',
     description: '',
     boxes: [],
     pallet: palletFormFieldInitialValue,
   });
 
-  // protected readonly packageForm = form(this.packageInitial, (schema) => {
-  //   const isNotOwn = ({ valueOf }: any) => valueOf(pallet.type) !== PALLET_TYPE.OWN;
+  protected readonly packageForm = form(this.packageInitialModel, ({ pallet, boxes }) => {
+    palletFormFieldSchema(pallet);
+    applyEach(boxes, boxFormFieldSchema);
+  });
 
-  //   readonly(schema.pallet.width, { when: isNotOwn });
-  //   readonly(schema.pallet.length, { when: isNotOwn });
-  //   readonly(schema.pallet.height, { when: isNotOwn });
-  // });
+  protected insertBoxField() {
+    this.packageInitialModel.update((prev) => ({
+      ...prev,
+      boxes: [...prev.boxes, { ...boxFormFieldInitialValue }],
+    }));
+  }
 
-  protected readonly packageForm = form(this.packageInitial);
+  protected deleteBoxField(index: number) {
+    this.packageInitialModel.update((prev) => ({
+      ...prev,
+      boxes: prev.boxes.filter((_, i) => i !== index),
+    }));
+  }
 }

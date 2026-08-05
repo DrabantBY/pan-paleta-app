@@ -18,7 +18,27 @@
     ></textarea>
   </mat-form-field>
 
-  <pal-pallet-form-field [formValue]="packageForm.pallet" />
+  <fieldset>
+    <legend>Pallet</legend>
+    <pal-pallet-form-field [formValue]="packageForm.pallet" />
+  </fieldset>
+
+  <fieldset>
+    <legend>Boxes</legend>
+    <button
+      type="button"
+      matIconButton
+      (click)="insertBoxField()"
+    >
+      <mat-icon svgIcon="tab-add" />
+    </button>
+    @for(box of packageInitialModel().boxes; track $index) {
+    <pal-box-form-field
+      [formValue]="packageForm.boxes[$index]"
+      (deleteEvent)="deleteBoxField($index)"
+    />
+    }
+  </fieldset>
 
   <button
     type="submit"

@@ -5,4 +5,6 @@ export const SVG_ICONS = [
   'menu',
   'menu-open',
   'chevron-r',
+  'tab-add',
+  'tab-close',
 ] as const;

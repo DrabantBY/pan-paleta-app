@@ -30,6 +30,9 @@
       "preset": "recommended",
       "a11y": {
         "useValidAnchor": "warn"
+      },
+      "suspicious": {
+        "noShadowRestrictedNames": "warn"
       }
     }
   },
