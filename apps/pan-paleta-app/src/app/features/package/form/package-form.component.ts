@@ -2,8 +2,10 @@ import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { Component, signal } from '@angular/core';
 import { applyEach, FormField, form } from '@angular/forms/signals';
 import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
+import { MatTooltip } from '@angular/material/tooltip';
 import type { Package } from '../types';
 import {
   BoxFormFieldComponent,
@@ -28,9 +30,11 @@ import {
     MatFormField,
     MatLabel,
     MatInput,
+    MatDivider,
     CdkTextareaAutosize,
     PalletFormFieldComponent,
     BoxFormFieldComponent,
+    MatTooltip,
   ],
 })
 export class PackageFormComponent {

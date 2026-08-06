@@ -1,33 +1,44 @@
 <form>
-  <mat-form-field>
-    <mat-label>Name</mat-label>
-    <input
-      matInput
-      [formField]="packageForm.name"
-    >
-  </mat-form-field>
-
-  <mat-form-field>
-    <mat-label>Description</mat-label>
-    <textarea
-      matInput
-      cdkTextareaAutosize
-      cdkAutosizeMinRows="1"
-      cdkAutosizeMaxRows="10"
-      [formField]="packageForm.description"
-    ></textarea>
-  </mat-form-field>
-
   <fieldset>
-    <legend>Pallet</legend>
-    <pal-pallet-form-field [formValue]="packageForm.pallet" />
+    <legend>Layout</legend>
+    <mat-divider />
+    <div class="package-title">
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input
+          matInput
+          [formField]="packageForm.name"
+        >
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Description</mat-label>
+        <textarea
+          matInput
+          cdkTextareaAutosize
+          cdkAutosizeMinRows="1"
+          cdkAutosizeMaxRows="10"
+          [formField]="packageForm.description"
+        ></textarea>
+      </mat-form-field>
+    </div>
   </fieldset>
 
   <fieldset>
+    <legend>Pallet</legend>
+    <mat-divider />
+    <pal-pallet-form-field [formValue]="packageForm.pallet" />
+  </fieldset>
+
+  <fieldset class="package-boxes">
     <legend>Boxes</legend>
+    <mat-divider />
     <button
-      type="button"
       matIconButton
+      class="insert-box-btn"
+      type="button"
+      matTooltip="Insert box"
+      matTooltipPosition="before"
       (click)="insertBoxField()"
     >
       <mat-icon svgIcon="tab-add" />

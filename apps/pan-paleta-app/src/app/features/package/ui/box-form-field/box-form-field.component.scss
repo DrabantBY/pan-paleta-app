@@ -1,10 +1,57 @@
-:host {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, 8rem);
-  column-gap: 0.5rem;
+@use '../../../../../styles/mixins' as mixin;
 
-  mat-radio-group {
+
+:host {
+  position: relative;
+
+  mat-divider {
+    margin-block-end: 0.5rem;
+  }
+
+
+  .box-title {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    column-gap: 1rem;
+    padding-inline-end: 3rem;
+
+    @include mixin.mobile-screen {
+      grid-template-columns: initial;
+    }
+  }
+
+  .box-color {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    column-gap: 0.25rem;
+    margin-block-end: 1.25rem;
+
+    & > label {
+      display: initial;
+      font-size: var(--mat-sys-title-medium-size);
+
+      @include mixin.mobile-screen {
+        display: none;
+      }
+    }
+
+   & > mat-radio-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+  }
+
+  .box-params {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    column-gap: 0.5rem;
+  }
+
+  .delete-box-btn {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    color: var(--mat-sys-error);
   }
 }

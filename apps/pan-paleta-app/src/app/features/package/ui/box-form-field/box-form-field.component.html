@@ -1,67 +1,98 @@
-<mat-radio-group [formField]="formValue().color">
-  <mat-radio-button value="gold" />
-  <mat-radio-button value="blue" />
-  <mat-radio-button value="tomato" />
-</mat-radio-group>
+<div class="box-title">
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input
+      matInput
+      [formField]="formValue().name"
+    >
+  </mat-form-field>
 
-<mat-form-field>
-  <mat-label>Amount</mat-label>
-  <input
-    matInput
-    type="number"
-    inputmode="numeric"
-    [formField]="formValue().amount"
-  >
-</mat-form-field>
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <textarea
+      matInput
+      cdkTextareaAutosize
+      cdkAutosizeMinRows="1"
+      cdkAutosizeMaxRows="10"
+      [formField]="formValue().description"
+    ></textarea>
+  </mat-form-field>
+</div>
 
-<mat-form-field>
-  <mat-label>Length</mat-label>
-  <input
-    matInput
-    type="number"
-    inputmode="numeric"
-    [formField]="formValue().length"
-  >
-  <span matTextSuffix>cm</span>
-</mat-form-field>
+<div class="box-color">
+  <label>Color</label>
+  <mat-radio-group [formField]="formValue().color">
+    @for(color of BOX_COLORS; track color) {
+    <mat-radio-button [value]="color" />
+    }
+  </mat-radio-group>
+</div>
 
-<mat-form-field>
-  <mat-label>Width</mat-label>
-  <input
-    matInput
-    type="number"
-    inputmode="numeric"
-    [formField]="formValue().width"
-  >
-  <span matTextSuffix>cm</span>
-</mat-form-field>
+<div class="box-params">
+  <mat-form-field>
+    <mat-label>Amount</mat-label>
+    <input
+      matInput
+      type="number"
+      inputmode="numeric"
+      [formField]="formValue().amount"
+    >
+  </mat-form-field>
 
-<mat-form-field>
-  <mat-label>Height</mat-label>
-  <input
-    matInput
-    type="number"
-    inputmode="numeric"
-    [formField]="formValue().height"
-  >
-  <span matTextSuffix>cm</span>
-</mat-form-field>
+  <mat-form-field>
+    <mat-label>Length</mat-label>
+    <input
+      matInput
+      type="number"
+      inputmode="numeric"
+      [formField]="formValue().length"
+    >
+    <span matTextSuffix>cm</span>
+  </mat-form-field>
 
-<mat-form-field>
-  <mat-label>Weight</mat-label>
-  <input
-    matInput
-    type="number"
-    inputmode="numeric"
-    [formField]="formValue().weight"
-  >
-  <span matTextSuffix>kg</span>
-</mat-form-field>
+  <mat-form-field>
+    <mat-label>Width</mat-label>
+    <input
+      matInput
+      type="number"
+      inputmode="numeric"
+      [formField]="formValue().width"
+    >
+    <span matTextSuffix>cm</span>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Height</mat-label>
+    <input
+      matInput
+      type="number"
+      inputmode="numeric"
+      [formField]="formValue().height"
+    >
+    <span matTextSuffix>cm</span>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Weight</mat-label>
+    <input
+      matInput
+      type="number"
+      inputmode="numeric"
+      [formField]="formValue().weight"
+    >
+    <span matTextSuffix>kg</span>
+  </mat-form-field>
+</div>
 
 <button
-  type="button"
   matIconButton
+  class="delete-box-btn"
+  type="button"
+  matTooltip="Delete box"
+  matTooltipPosition="before"
   (click)="emitDeleteEvent()"
 >
   <mat-icon svgIcon="tab-close" />
 </button>
+
+<mat-divider />

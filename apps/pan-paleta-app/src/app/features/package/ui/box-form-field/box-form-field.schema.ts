@@ -3,7 +3,9 @@ import { packageParamsSchema } from '../../schema';
 import type { Package } from '../../types';
 
 export const boxFormFieldInitialValue: Package.Box = {
-  color: 'brown',
+  name: '',
+  description: '',
+  color: '#ae8882',
   length: 0,
   width: 0,
   height: 0,
@@ -11,7 +13,11 @@ export const boxFormFieldInitialValue: Package.Box = {
   amount: 1,
 };
 
+const errorData = { message: 'Field is required' };
+
 export const boxFormFieldSchema = (path: SchemaPathTree<Package.Box>) => {
-  required(path.color, { message: 'Field is required' });
+  required(path.name, errorData);
+  required(path.description, errorData);
+  required(path.color, errorData);
   packageParamsSchema(path);
 };

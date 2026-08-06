@@ -17,6 +17,8 @@ export namespace Package {
   }
 
   export interface Box extends Params {
+    name: string;
+    description: string;
     color: string;
   }
 
