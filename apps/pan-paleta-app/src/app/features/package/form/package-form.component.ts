@@ -1,11 +1,10 @@
-import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { Component, computed, signal } from '@angular/core';
 import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signals';
 import { MatFabButton, MatIconButton } from '@angular/material/button';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
-import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
 import { MatTooltip } from '@angular/material/tooltip';
+import { InputFieldIndentComponent, InputFieldStringComponent } from '../../../common/ui';
 import type { Package } from '../types';
 import { BoxFormFieldComponent, boxFormFieldInitialValue, PalletFormFieldComponent } from '../ui';
 import { packageFormInitialValue, packageFormSchema } from './package-form.schema';
@@ -20,14 +19,12 @@ import { packageFormInitialValue, packageFormSchema } from './package-form.schem
     MatFabButton,
     MatIcon,
     MatIconButton,
-    MatFormField,
-    MatLabel,
-    MatInput,
     MatDivider,
-    CdkTextareaAutosize,
     PalletFormFieldComponent,
     BoxFormFieldComponent,
     MatTooltip,
+    InputFieldIndentComponent,
+    InputFieldStringComponent,
   ],
 })
 export class PackageFormComponent {

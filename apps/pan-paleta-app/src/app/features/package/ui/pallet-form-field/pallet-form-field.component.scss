@@ -1,5 +1,9 @@
 :host {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-  column-gap: 0.5rem;
+  // display: grid;
+  // grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  // column-gap: 0.5rem;
+
+  mat-form-field {
+    inline-size: 6rem;
+  }
 }

@@ -1,0 +1,20 @@
+<mat-form-field>
+  <mat-label>{{ label() }}</mat-label>
+  <textarea
+    matInput
+    cdkTextareaAutosize
+    cdkAutosizeMinRows="1"
+    cdkAutosizeMaxRows="10"
+    [name]="name()"
+    [value]="value() ?? ''"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [placeholder]="placeholder()"
+    (input)="emitInputEvent($event)"
+    (blur)="emitTouchEvent()"
+  ></textarea>
+  @if(invalid()) {
+  <mat-error>{{ errors()[0]?.message }}</mat-error>
+  }
+</mat-form-field>

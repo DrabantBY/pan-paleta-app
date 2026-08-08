@@ -1,12 +1,13 @@
-import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { Component, input, output } from '@angular/core';
 import { type FieldTree, FormField } from '@angular/forms/signals';
 import { MatIconButton } from '@angular/material/button';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
-import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
+import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
 import { MatTooltip } from '@angular/material/tooltip';
+import { InputFieldIndentComponent, InputFieldStringComponent } from '../../../../common/ui';
 import type { Package } from '../../types';
+import { ParamsFormFieldComponent } from '../params-form-field/params-form-field.component';
 import { boxFormFieldInitialValue } from './box-form-field.schema';
 
 @Component({
@@ -18,13 +19,13 @@ import { boxFormFieldInitialValue } from './box-form-field.schema';
     MatFormField,
     MatLabel,
     MatInput,
-    MatSuffix,
     MatIconButton,
     MatIcon,
-    CdkTextareaAutosize,
     MatDivider,
     MatTooltip,
-    MatError,
+    InputFieldStringComponent,
+    ParamsFormFieldComponent,
+    InputFieldIndentComponent,
   ],
 })
 export class BoxFormFieldComponent {

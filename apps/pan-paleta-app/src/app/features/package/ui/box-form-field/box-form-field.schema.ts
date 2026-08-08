@@ -6,11 +6,13 @@ export const boxFormFieldInitialValue: Package.Box = {
   name: '',
   description: '',
   color: '#ae8882',
-  length: 0,
-  width: 0,
-  height: 0,
-  weight: 0,
-  amount: 1,
+  params: {
+    length: 0,
+    width: 0,
+    height: 0,
+    weight: 0,
+    amount: 1,
+  },
 };
 
 const errorData = { message: 'Field is required' };
@@ -18,5 +20,5 @@ const errorData = { message: 'Field is required' };
 export const boxFormFieldSchema = (path: SchemaPathTree<Package.Box>) => {
   required(path.name, errorData);
   required(path.description, errorData);
-  packageParamsSchema(path);
+  packageParamsSchema(path.params);
 };

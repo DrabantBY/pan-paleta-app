@@ -6,24 +6,14 @@
     <legend>Layout</legend>
     <mat-divider />
     <div class="package-title">
-      <mat-form-field>
-        <mat-label>Name</mat-label>
-        <input
-          matInput
-          [formField]="packageForm.name"
-        >
-      </mat-form-field>
-
-      <mat-form-field>
-        <mat-label>Description</mat-label>
-        <textarea
-          matInput
-          cdkTextareaAutosize
-          cdkAutosizeMinRows="1"
-          cdkAutosizeMaxRows="10"
-          [formField]="packageForm.description"
-        ></textarea>
-      </mat-form-field>
+      <pal-input-field-string
+        label="Name"
+        [formField]="packageForm.name"
+      />
+      <pal-input-field-indent
+        label="Description"
+        [formField]="packageForm.description"
+      />
     </div>
   </fieldset>
 

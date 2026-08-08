@@ -16,13 +16,15 @@ export namespace Package {
     pallet: Pallet;
   }
 
-  export interface Box extends Params {
+  export interface Box {
     name: string;
     description: string;
     color: string;
+    params: Params;
   }
 
-  export interface Pallet extends Params {
+  export interface Pallet {
     type: PalletType;
+    params: Params;
   }
 }

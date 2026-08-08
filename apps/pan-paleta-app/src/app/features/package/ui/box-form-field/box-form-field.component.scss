@@ -1,7 +1,10 @@
 @use '../../../../../styles/mixins' as mixin;
 
-
 :host {
+
+  mat-form-field {
+    inline-size: 4rem;
+  }
 
   mat-divider {
     margin-block-end: 0.5rem;

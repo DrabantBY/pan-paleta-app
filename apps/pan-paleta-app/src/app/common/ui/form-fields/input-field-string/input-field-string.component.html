@@ -1,0 +1,19 @@
+<mat-form-field>
+  <mat-label>{{ label() }}</mat-label>
+  <input
+    matInput
+    [type]="type()"
+    [name]="name()"
+    [value]="value() ?? ''"
+    [inputMode]="mode()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [placeholder]="placeholder()"
+    (input)="emitInputEvent($event)"
+    (blur)="emitTouchEvent()"
+  >
+  @if(invalid()) {
+  <mat-error>{{ errors()[0]?.message }}</mat-error>
+  }
+</mat-form-field>

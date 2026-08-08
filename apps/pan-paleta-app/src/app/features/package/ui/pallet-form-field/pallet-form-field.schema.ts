@@ -1,12 +1,14 @@
 import { type ChildFieldContext, disabled, type SchemaPathTree } from '@angular/forms/signals';
 import { PALLET_SIZE, PALLET_TYPE } from '../../const';
-import { packageParamsSchema } from '../../schema';
 import type { Package } from '../../types';
+import { paramsFormFieldSchema } from '../params-form-field/params-form-field.schema';
 
 export const palletFormFieldInitialValue: Package.Pallet = {
-  ...PALLET_SIZE[PALLET_TYPE.EUR],
   type: PALLET_TYPE.EUR,
-  amount: 1,
+  params: {
+    ...PALLET_SIZE[PALLET_TYPE.EUR],
+    amount: 1,
+  },
 };
 
 const isNotOwn =
@@ -16,9 +18,9 @@ const isNotOwn =
 
 export const palletFormFieldSchema = (path: SchemaPathTree<Package.Pallet>) => {
   const whenIsNotOwn = isNotOwn(path);
-  disabled(path.length, { when: whenIsNotOwn });
-  disabled(path.height, { when: whenIsNotOwn });
-  disabled(path.width, { when: whenIsNotOwn });
-  disabled(path.weight, { when: whenIsNotOwn });
-  packageParamsSchema(path);
+  disabled(path.params.length, { when: whenIsNotOwn });
+  disabled(path.params.height, { when: whenIsNotOwn });
+  disabled(path.params.width, { when: whenIsNotOwn });
+  disabled(path.params.weight, { when: whenIsNotOwn });
+  paramsFormFieldSchema(path.params);
 };

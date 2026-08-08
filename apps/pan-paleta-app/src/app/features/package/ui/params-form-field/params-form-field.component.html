@@ -1,0 +1,6 @@
+@for(field of fields; track field) {
+<pal-input-field-number
+  [label]="field"
+  [formField]="formValue()[field]"
+/>
+}
