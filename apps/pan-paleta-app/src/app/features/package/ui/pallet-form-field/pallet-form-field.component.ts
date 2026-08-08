@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { type FieldTree, FormField } from '@angular/forms/signals';
-import { MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
+import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
 import { MatOption, MatSelect, type MatSelectChange } from '@angular/material/select';
 import { PALLET_SIZE, PALLET_TYPE, type PalletType } from '../../const';
 import type { Package } from '../../types';
@@ -9,7 +9,7 @@ import type { Package } from '../../types';
   selector: 'pal-pallet-form-field',
   templateUrl: './pallet-form-field.component.html',
   styleUrl: './pallet-form-field.component.scss',
-  imports: [FormField, MatFormField, MatLabel, MatInput, MatSuffix, MatSelect, MatOption],
+  imports: [MatError, FormField, MatFormField, MatLabel, MatInput, MatSuffix, MatSelect, MatOption],
 })
 export class PalletFormFieldComponent {
   protected readonly PACKAGE_TYPES = Object.values(PALLET_TYPE);

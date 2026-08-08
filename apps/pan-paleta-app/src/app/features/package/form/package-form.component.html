@@ -1,4 +1,7 @@
-<form>
+<form
+  [formRoot]="packageForm"
+  (reset)="resetForm($event)"
+>
   <fieldset>
     <legend>Layout</legend>
     <mat-divider />
@@ -33,16 +36,42 @@
   <fieldset class="package-boxes">
     <legend>Boxes</legend>
     <mat-divider />
-    <button
-      matIconButton
-      class="insert-box-btn"
-      type="button"
-      matTooltip="Insert box"
-      matTooltipPosition="before"
-      (click)="insertBoxField()"
-    >
-      <mat-icon svgIcon="tab-add" />
-    </button>
+    <div class="package-boxes-actions">
+      <button
+        matIconButton
+        class="insert-box-btn"
+        type="button"
+        matTooltip="Insert box"
+        matTooltipPosition="above"
+        (click)="insertBoxField()"
+      >
+        <mat-icon svgIcon="tab-add" />
+      </button>
+
+      <button
+        matIconButton
+        class="reset-box-btn"
+        type="button"
+        matTooltip="Reset all boxes"
+        matTooltipPosition="above"
+        [disabled]="!packageForm.boxes().dirty()"
+        (click)="resetBoxFields()"
+      >
+        <mat-icon svgIcon="tab-none" />
+      </button>
+
+      <button
+        matIconButton
+        class="delete-box-btn"
+        type="button"
+        matTooltip="Delete all boxes"
+        matTooltipPosition="above"
+        [disabled]="packageForm.boxes.length === 0"
+        (click)="deleteBoxFields()"
+      >
+        <mat-icon svgIcon="tab-close" />
+      </button>
+    </div>
     @for(box of packageInitialModel().boxes; track $index) {
     <pal-box-form-field
       [formValue]="packageForm.boxes[$index]"
@@ -51,10 +80,27 @@
     }
   </fieldset>
 
-  <button
-    type="submit"
-    matButton="elevated"
-  >
-    Submit
-  </button>
+  <div class="package-actions">
+    <button
+      class="reset-btn"
+      type="reset"
+      matFab
+      extended
+      [disabled]="disableReset()"
+    >
+      <mat-icon svgIcon="tab-none" />
+      Reset
+    </button>
+
+    <button
+      class="submit-btn"
+      type="submit"
+      matFab
+      extended
+      [disabled]="disableSubmit()"
+    >
+      <mat-icon svgIcon="tab-check" />
+      Submit
+    </button>
+  </div>
 </form>

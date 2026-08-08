@@ -5,6 +5,9 @@
       matInput
       [formField]="formValue().name"
     >
+    @if(formValue().name().invalid()) {
+    <mat-error>{{ formValue().name().errors()[0]?.message }}</mat-error>
+    }
   </mat-form-field>
 
   <mat-form-field>
@@ -16,19 +19,22 @@
       cdkAutosizeMaxRows="10"
       [formField]="formValue().description"
     ></textarea>
+    @if(formValue().description().invalid()) {
+    <mat-error>{{ formValue().description().errors()[0]?.message }}</mat-error>
+    }
   </mat-form-field>
 </div>
 
-<div class="box-color">
-  <label>Color</label>
-  <mat-radio-group [formField]="formValue().color">
-    @for(color of BOX_COLORS; track color) {
-    <mat-radio-button [value]="color" />
-    }
-  </mat-radio-group>
-</div>
-
 <div class="box-params">
+  <mat-form-field>
+    <mat-label>Color</mat-label>
+    <input
+      matInput
+      type="color"
+      [formField]="formValue().color"
+    >
+  </mat-form-field>
+
   <mat-form-field>
     <mat-label>Amount</mat-label>
     <input
@@ -37,6 +43,9 @@
       inputmode="numeric"
       [formField]="formValue().amount"
     >
+    @if(formValue().amount().invalid()) {
+    <mat-error>{{ formValue().amount().errors()[0]?.message }}</mat-error>
+    }
   </mat-form-field>
 
   <mat-form-field>
@@ -48,6 +57,9 @@
       [formField]="formValue().length"
     >
     <span matTextSuffix>cm</span>
+    @if(formValue().length().invalid()) {
+    <mat-error>{{ formValue().length().errors()[0]?.message }}</mat-error>
+    }
   </mat-form-field>
 
   <mat-form-field>
@@ -59,6 +71,9 @@
       [formField]="formValue().width"
     >
     <span matTextSuffix>cm</span>
+    @if(formValue().width().invalid()) {
+    <mat-error>{{ formValue().width().errors()[0]?.message }}</mat-error>
+    }
   </mat-form-field>
 
   <mat-form-field>
@@ -70,6 +85,9 @@
       [formField]="formValue().height"
     >
     <span matTextSuffix>cm</span>
+    @if(formValue().height().invalid()) {
+    <mat-error>{{ formValue().height().errors()[0]?.message }}</mat-error>
+    }
   </mat-form-field>
 
   <mat-form-field>
@@ -81,18 +99,35 @@
       [formField]="formValue().weight"
     >
     <span matTextSuffix>kg</span>
+    @if(formValue().weight().invalid()) {
+    <mat-error>{{ formValue().weight().errors()[0]?.message }}</mat-error>
+    }
   </mat-form-field>
-</div>
 
-<button
-  matIconButton
-  class="delete-box-btn"
-  type="button"
-  matTooltip="Delete box"
-  matTooltipPosition="before"
-  (click)="emitDeleteEvent()"
->
-  <mat-icon svgIcon="tab-close" />
-</button>
+  <div class="box-actions">
+    <button
+      matIconButton
+      class="reset-box-btn"
+      type="button"
+      matTooltip="Reset box"
+      matTooltipPosition="above"
+      [disabled]="!formValue()().dirty()"
+      (click)="resetValue()"
+    >
+      <mat-icon svgIcon="tab-none" />
+    </button>
+
+    <button
+      matIconButton
+      class="delete-box-btn"
+      type="button"
+      matTooltip="Delete box"
+      matTooltipPosition="above"
+      (click)="emitDeleteEvent()"
+    >
+      <mat-icon svgIcon="tab-close" />
+    </button>
+  </div>
+</div>
 
 <mat-divider />

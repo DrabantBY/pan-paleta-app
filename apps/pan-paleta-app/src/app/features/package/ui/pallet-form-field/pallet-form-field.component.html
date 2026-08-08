@@ -18,6 +18,9 @@
     inputmode="numeric"
     [formField]="formValue().amount"
   >
+  @if(formValue().amount().invalid()) {
+  <mat-error>{{ formValue().amount().errors()[0]?.message }}</mat-error>
+  }
 </mat-form-field>
 
 <mat-form-field>
@@ -29,6 +32,9 @@
     [formField]="formValue().length"
   >
   <span matTextSuffix>cm</span>
+  @if(formValue().length().invalid()) {
+  <mat-error>{{ formValue().length().errors()[0]?.message }}</mat-error>
+  }
 </mat-form-field>
 
 <mat-form-field>
@@ -40,6 +46,9 @@
     [formField]="formValue().width"
   >
   <span matTextSuffix>cm</span>
+  @if(formValue().width().invalid()) {
+  <mat-error>{{ formValue().width().errors()[0]?.message }}</mat-error>
+  }
 </mat-form-field>
 
 <mat-form-field>
@@ -51,6 +60,9 @@
     [formField]="formValue().height"
   >
   <span matTextSuffix>cm</span>
+  @if(formValue().height().invalid()) {
+  <mat-error>{{ formValue().height().errors()[0]?.message }}</mat-error>
+  }
 </mat-form-field>
 
 <mat-form-field>
@@ -62,4 +74,7 @@
     [formField]="formValue().weight"
   >
   <span matTextSuffix>kg</span>
+  @if(formValue().weight().invalid()) {
+  <mat-error>{{ formValue().weight().errors()[0]?.message }}</mat-error>
+  }
 </mat-form-field>

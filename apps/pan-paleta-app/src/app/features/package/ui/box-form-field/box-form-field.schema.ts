@@ -18,6 +18,5 @@ const errorData = { message: 'Field is required' };
 export const boxFormFieldSchema = (path: SchemaPathTree<Package.Box>) => {
   required(path.name, errorData);
   required(path.description, errorData);
-  required(path.color, errorData);
   packageParamsSchema(path);
 };

@@ -7,4 +7,6 @@ export const SVG_ICONS = [
   'chevron-r',
   'tab-add',
   'tab-close',
+  'tab-none',
+  'tab-check',
 ] as const;

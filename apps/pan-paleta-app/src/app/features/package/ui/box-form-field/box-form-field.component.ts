@@ -4,11 +4,10 @@ import { type FieldTree, FormField } from '@angular/forms/signals';
 import { MatIconButton } from '@angular/material/button';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
-import { MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
-import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
+import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
 import { MatTooltip } from '@angular/material/tooltip';
-
 import type { Package } from '../../types';
+import { boxFormFieldInitialValue } from './box-form-field.schema';
 
 @Component({
   selector: 'pal-box-form-field',
@@ -20,13 +19,12 @@ import type { Package } from '../../types';
     MatLabel,
     MatInput,
     MatSuffix,
-    MatRadioGroup,
-    MatRadioButton,
     MatIconButton,
     MatIcon,
     CdkTextareaAutosize,
     MatDivider,
     MatTooltip,
+    MatError,
   ],
 })
 export class BoxFormFieldComponent {
@@ -49,5 +47,9 @@ export class BoxFormFieldComponent {
 
   protected emitDeleteEvent(): void {
     this.deleteEvent.emit();
+  }
+
+  protected resetValue(): void {
+    this.formValue()().reset({ ...boxFormFieldInitialValue });
   }
 }
