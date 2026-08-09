@@ -1,50 +1,31 @@
 <div class="box-title">
   <pal-input-field-string
-    label="Name"
+    label="name"
     [formField]="formValue().name"
   />
 
   <pal-input-field-indent
-    label="Description"
+    label="description"
     [formField]="formValue().description"
   />
 </div>
 
 <div class="box-params">
-  <mat-form-field>
-    <mat-label>Color</mat-label>
-    <input
-      matInput
-      type="color"
-      [formField]="formValue().color"
-    >
-  </mat-form-field>
+  <pal-select-color-field [formField]="formValue().color" />
 
   <pal-params-form-field [formValue]="formValue().params" />
 
-  <div class="box-actions">
-    <button
-      matIconButton
-      class="reset-box-btn"
-      type="button"
-      matTooltip="Reset box"
-      matTooltipPosition="above"
-      [disabled]="!formValue()().dirty()"
-      (click)="resetValue()"
-    >
-      <mat-icon svgIcon="tab-none" />
-    </button>
+  <div>
+    <pal-delete-btn
+      tooltipText="Delete box"
+      (click)="deleteBox()"
+    />
 
-    <button
-      matIconButton
-      class="delete-box-btn"
-      type="button"
-      matTooltip="Delete box"
-      matTooltipPosition="above"
-      (click)="emitDeleteEvent()"
-    >
-      <mat-icon svgIcon="tab-close" />
-    </button>
+    <pal-reset-btn
+      tooltipText="Reset box"
+      [disabled]="!formValue()().dirty()"
+      (click)="resetBox()"
+    />
   </div>
 </div>
 

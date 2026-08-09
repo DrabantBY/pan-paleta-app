@@ -1,6 +1,7 @@
-@for(field of fields; track field) {
+@for(field of fields; track field.name) {
 <pal-input-field-number
-  [label]="field"
-  [formField]="formValue()[field]"
+  [label]="field.name"
+  [formField]="formValue()[field.name]"
+  [textSuffix]="field.textSuffix"
 />
 }

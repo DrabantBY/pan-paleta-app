@@ -13,20 +13,20 @@ import type {
   ValidationError,
   WithOptionalFieldTree,
 } from '@angular/forms/signals';
-import { MatError, MatFormField, MatInput, MatLabel } from '@angular/material/input';
+import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
 
 @Component({
   selector: 'pal-input-field-number',
   templateUrl: './input-field-number.component.html',
   styleUrl: './input-field-number.component.scss',
-  imports: [MatFormField, MatError, MatLabel, MatInput],
+  imports: [MatFormField, MatError, MatLabel, MatInput, MatSuffix],
 })
 export class InputFieldNumberComponent implements FormValueControl<number | undefined> {
   private readonly matInputRef = viewChild.required(MatInput);
 
   readonly name = input<string>('');
-  readonly label = input<string>('');
-  readonly placeholder = input<string>('');
+  readonly label = input<string>();
+  readonly textSuffix = input<string>();
 
   readonly value = model<number | undefined>();
 

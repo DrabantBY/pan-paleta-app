@@ -1,15 +1,23 @@
-import { type ChildFieldContext, disabled, type SchemaPathTree } from '@angular/forms/signals';
+import {
+  type ChildFieldContext,
+  disabled,
+  type SchemaPathTree,
+  validate,
+} from '@angular/forms/signals';
 import { PALLET_SIZE, PALLET_TYPE } from '../../const';
 import type { Package } from '../../types';
 import { paramsFormFieldSchema } from '../params-form-field/params-form-field.schema';
 
 export const palletFormFieldInitialValue: Package.Pallet = {
   type: PALLET_TYPE.EUR,
+  cargoHeight: 0,
   params: {
     ...PALLET_SIZE[PALLET_TYPE.EUR],
     amount: 1,
   },
 };
+
+const errorData = { kind: 'positiveNumber', message: 'Only positive number' };
 
 const isNotOwn =
   ({ type }: SchemaPathTree<Package.Pallet>) =>
@@ -22,5 +30,6 @@ export const palletFormFieldSchema = (path: SchemaPathTree<Package.Pallet>) => {
   disabled(path.params.height, { when: whenIsNotOwn });
   disabled(path.params.width, { when: whenIsNotOwn });
   disabled(path.params.weight, { when: whenIsNotOwn });
+  validate(path.cargoHeight, ({ valueOf }) => (valueOf(path.cargoHeight) > 0 ? null : errorData));
   paramsFormFieldSchema(path.params);
 };

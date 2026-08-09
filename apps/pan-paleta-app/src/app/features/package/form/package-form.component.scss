@@ -1,45 +1,38 @@
 @use '../../../../styles/mixins' as mixin;
 
 :host {
-  mat-divider {
-    margin-block: 0.5rem;
+  fieldset[name="layout"] {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: end;
+    column-gap: 0.5rem;
+
+    @include mixin.mobile-screen {
+      grid-template-columns: initial;
+    }
   }
 
-  .package-title {
-      display: grid;
-      grid-template-columns: 1fr 3fr;
-      column-gap: 0.5rem;
-
-      @include mixin.mobile-screen {
-        grid-template-columns: initial;
-      }
-  }
-
-  .package-boxes {
+  fieldset {
     position: relative;
 
-    &-actions {
+    & > .actions {
       position: absolute;
-      inset-block-start: -28px;
+      inset-block-start: -36px;
       inset-inline-end: 0;
     }
   }
 
-  .package-actions {
+  legend {
+    inline-size: 100%;
+    margin-block-end: 0.25rem;
+    padding-block: 0.25rem;
+    background-color:  var(--mat-sys-surface-container);
+
+  }
+
+  .form-actions {
     display: flex;
     justify-content: flex-end;
     gap: 1rem;
   }
-
-  .insert-box-btn {
-    color: var(--mat-sys-primary);
-  }
-
-  .delete-box-btn {
-    color: var(--mat-sys-error);
-    &:disabled {
-      color: var(--mat-sys-secondary);
-    }
-  }
-
 }

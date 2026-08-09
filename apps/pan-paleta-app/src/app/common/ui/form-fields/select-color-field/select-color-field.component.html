@@ -1,0 +1,25 @@
+<mat-form-field>
+  <mat-label>color</mat-label>
+  <mat-select
+    [value]="value()"
+    [required]="required()"
+    [disabled]="disabled()"
+    (selectionChange)="emitSelectChange($event)"
+    (blur)="emitTouchEvent()"
+  >
+    @for(color of COLORS; track color) {
+    <mat-option
+      [value]="color"
+      [style.color]="color"
+    >
+      {{ color }}
+    </mat-option>
+    }
+  </mat-select>
+
+  <mat-icon
+    matPrefix
+    svgIcon="color"
+    [style.color]="value()"
+  />
+</mat-form-field>

@@ -2,17 +2,14 @@
 
 :host {
 
-  mat-form-field {
-    inline-size: 4rem;
-  }
-
   mat-divider {
-    margin-block-end: 0.5rem;
+    margin-block-end: 1.25rem;
   }
 
   .box-title {
     display: grid;
     grid-template-columns: 1fr 3fr;
+    align-items: end;
     column-gap: 0.5rem;
 
     @include mixin.mobile-screen {
@@ -22,16 +19,7 @@
 
   .box-params {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    grid-template-columns: 1fr 5fr auto;
     column-gap: 0.5rem;
-  }
-
-  .box-actions {
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .delete-box-btn {
-    color: var(--mat-sys-error);
   }
 }

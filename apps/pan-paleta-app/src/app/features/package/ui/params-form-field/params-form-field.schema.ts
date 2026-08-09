@@ -3,6 +3,14 @@ import type { Package } from '../../types';
 
 const errorData = { kind: 'positiveNumber', message: 'Only positive number' };
 
+export const paramsFormFieldInitialValue = {
+  length: 0,
+  height: 0,
+  width: 0,
+  weight: 0,
+  amount: 1,
+};
+
 export const paramsFormFieldSchema = (path: SchemaPathTree<Package.Params>) => {
   validate(path.length, ({ valueOf }) => (valueOf(path.length) > 0 ? null : errorData));
   validate(path.height, ({ valueOf }) => (valueOf(path.height) > 0 ? null : errorData));

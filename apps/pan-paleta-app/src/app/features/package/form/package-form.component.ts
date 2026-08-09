@@ -1,10 +1,14 @@
 import { Component, computed, signal } from '@angular/core';
 import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signals';
-import { MatFabButton, MatIconButton } from '@angular/material/button';
-import { MatDivider } from '@angular/material/divider';
+import { MatFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { MatTooltip } from '@angular/material/tooltip';
-import { InputFieldIndentComponent, InputFieldStringComponent } from '../../../common/ui';
+import {
+  DeleteBtnComponent,
+  InputFieldIndentComponent,
+  InputFieldStringComponent,
+  InsertBtnComponent,
+  ResetBtnComponent,
+} from '../../../common/ui';
 import type { Package } from '../types';
 import { BoxFormFieldComponent, boxFormFieldInitialValue, PalletFormFieldComponent } from '../ui';
 import { packageFormInitialValue, packageFormSchema } from './package-form.schema';
@@ -18,13 +22,13 @@ import { packageFormInitialValue, packageFormSchema } from './package-form.schem
     FormRoot,
     MatFabButton,
     MatIcon,
-    MatIconButton,
-    MatDivider,
     PalletFormFieldComponent,
     BoxFormFieldComponent,
-    MatTooltip,
     InputFieldIndentComponent,
     InputFieldStringComponent,
+    DeleteBtnComponent,
+    InsertBtnComponent,
+    ResetBtnComponent,
   ],
 })
 export class PackageFormComponent {
@@ -42,7 +46,12 @@ export class PackageFormComponent {
   protected insertBoxField(): void {
     this.packageInitialModel.update((prev) => ({
       ...prev,
-      boxes: [...prev.boxes, { ...boxFormFieldInitialValue }],
+      boxes: [
+        ...prev.boxes,
+        {
+          ...boxFormFieldInitialValue,
+        },
+      ],
     }));
   }
 
@@ -60,11 +69,22 @@ export class PackageFormComponent {
     }));
   }
 
+  protected resetLayout(): void {
+    this.packageForm.description().reset(packageFormInitialValue.description);
+    this.packageForm.name().reset(packageFormInitialValue.name);
+  }
+
+  protected resetPallet(): void {
+    this.packageForm.pallet().reset(packageFormInitialValue.pallet);
+  }
+
   protected resetBoxFields(): void {
     const initialValues = this.packageForm
       .boxes()
       .value()
-      .map(() => ({ ...boxFormFieldInitialValue }));
+      .map(() => ({
+        ...boxFormFieldInitialValue,
+      }));
     this.packageForm.boxes().reset(initialValues);
   }
 

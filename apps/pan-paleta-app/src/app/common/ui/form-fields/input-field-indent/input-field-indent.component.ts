@@ -26,8 +26,7 @@ export class InputFieldIndentComponent implements FormValueControl<string | unde
   private readonly matInputRef = viewChild.required(MatInput);
 
   readonly name = input<string>('');
-  readonly label = input<string>('');
-  readonly placeholder = input<string>('');
+  readonly label = input<string>();
 
   readonly value = model<string | undefined>();
 

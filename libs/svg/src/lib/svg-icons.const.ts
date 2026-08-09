@@ -9,4 +9,5 @@ export const SVG_ICONS = [
   'tab-close',
   'tab-none',
   'tab-check',
+  'color',
 ] as const;

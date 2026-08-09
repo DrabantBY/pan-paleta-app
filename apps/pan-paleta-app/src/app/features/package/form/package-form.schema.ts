@@ -10,7 +10,7 @@ import {
 export const packageFormInitialValue = {
   name: '',
   description: '',
-  boxes: [boxFormFieldInitialValue],
+  boxes: [{ ...boxFormFieldInitialValue }],
   pallet: palletFormFieldInitialValue,
 };
 

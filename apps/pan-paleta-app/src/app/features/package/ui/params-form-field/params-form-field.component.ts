@@ -10,12 +10,26 @@ import type { Package } from '../../types';
   imports: [InputFieldNumberComponent, FormField],
 })
 export class ParamsFormFieldComponent {
-  protected readonly fields: Array<keyof Package.Params> = [
-    'amount',
-    'length',
-    'width',
-    'height',
-    'weight',
+  protected readonly fields: Array<{ name: keyof Package.Params; textSuffix?: string }> = [
+    {
+      name: 'amount',
+    },
+    {
+      name: 'length',
+      textSuffix: 'cm',
+    },
+    {
+      name: 'width',
+      textSuffix: 'cm',
+    },
+    {
+      name: 'height',
+      textSuffix: 'cm',
+    },
+    {
+      name: 'weight',
+      textSuffix: 'kg',
+    },
   ];
 
   readonly formValue = input.required<FieldTree<Package.Params>>();

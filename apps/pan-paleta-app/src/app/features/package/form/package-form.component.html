@@ -2,75 +2,69 @@
   [formRoot]="packageForm"
   (reset)="resetForm($event)"
 >
-  <fieldset>
+  <fieldset name="layout">
     <legend>Layout</legend>
-    <mat-divider />
-    <div class="package-title">
-      <pal-input-field-string
-        label="Name"
-        [formField]="packageForm.name"
-      />
-      <pal-input-field-indent
-        label="Description"
-        [formField]="packageForm.description"
+    <pal-input-field-string
+      label="name"
+      [formField]="packageForm.name"
+    />
+    <pal-input-field-indent
+      label="description"
+      [formField]="packageForm.description"
+    />
+
+    <div class="actions">
+      <pal-reset-btn
+        tooltipText="Reset layout"
+        [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
+        (click)="resetLayout()"
       />
     </div>
   </fieldset>
 
-  <fieldset>
+  <fieldset name="pallet">
     <legend>Pallet</legend>
-    <mat-divider />
     <pal-pallet-form-field [formValue]="packageForm.pallet" />
+
+    <div class="actions">
+      <pal-reset-btn
+        tooltipText="Reset pallet"
+        [disabled]="!packageForm.pallet().dirty()"
+        (click)="resetPallet()"
+      />
+    </div>
   </fieldset>
 
-  <fieldset class="package-boxes">
+  <fieldset name="boxes">
     <legend>Boxes</legend>
-    <mat-divider />
-    <div class="package-boxes-actions">
-      <button
-        matIconButton
-        class="insert-box-btn"
-        type="button"
-        matTooltip="Insert box"
-        matTooltipPosition="above"
-        (click)="insertBoxField()"
-      >
-        <mat-icon svgIcon="tab-add" />
-      </button>
-
-      <button
-        matIconButton
-        class="reset-box-btn"
-        type="button"
-        matTooltip="Reset all boxes"
-        matTooltipPosition="above"
-        [disabled]="!packageForm.boxes().dirty()"
-        (click)="resetBoxFields()"
-      >
-        <mat-icon svgIcon="tab-none" />
-      </button>
-
-      <button
-        matIconButton
-        class="delete-box-btn"
-        type="button"
-        matTooltip="Delete all boxes"
-        matTooltipPosition="above"
-        [disabled]="packageForm.boxes.length === 0"
-        (click)="deleteBoxFields()"
-      >
-        <mat-icon svgIcon="tab-close" />
-      </button>
-    </div>
     @for(box of packageInitialModel().boxes; track $index) {
     <pal-box-form-field
       [formValue]="packageForm.boxes[$index]"
       (deleteEvent)="deleteBoxField($index)"
     />
     }
+
+    <div class="actions">
+      <pal-insert-btn
+        tooltipText="Insert box"
+        (click)="insertBoxField()"
+      />
+
+      <pal-delete-btn
+        tooltipText="Delete all boxes"
+        [disabled]="packageForm.boxes.length === 0"
+        (click)="deleteBoxFields()"
+      />
+
+      <pal-reset-btn
+        tooltipText="Reset all boxes"
+        [disabled]="!packageForm.boxes().dirty()"
+        (click)="resetBoxFields()"
+      />
+    </div>
   </fieldset>
 
-  <div class="package-actions">
+  <div class="form-actions">
     <button
       class="reset-btn"
       type="reset"

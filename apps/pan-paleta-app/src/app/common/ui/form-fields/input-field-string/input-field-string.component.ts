@@ -33,8 +33,7 @@ export class InputFieldStringComponent implements FormValueControl<string | unde
   readonly type = input<InputFieldType>(INPUT_FIELD_TYPE.TEXT);
   readonly mode = input<InputFieldMode>(INPUT_FIELD_MODE.TEXT);
   readonly name = input<string>('');
-  readonly label = input<string>('');
-  readonly placeholder = input<string>('');
+  readonly label = input<string>();
 
   readonly value = model<string | undefined>();
 

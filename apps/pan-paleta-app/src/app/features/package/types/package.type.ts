@@ -25,6 +25,7 @@ export namespace Package {
 
   export interface Pallet {
     type: PalletType;
+    cargoHeight: number;
     params: Params;
   }
 }

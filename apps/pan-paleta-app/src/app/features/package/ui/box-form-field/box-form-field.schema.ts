@@ -1,18 +1,15 @@
 import { required, type SchemaPathTree } from '@angular/forms/signals';
-import { packageParamsSchema } from '../../schema';
 import type { Package } from '../../types';
+import {
+  paramsFormFieldInitialValue,
+  paramsFormFieldSchema,
+} from '../params-form-field/params-form-field.schema';
 
 export const boxFormFieldInitialValue: Package.Box = {
   name: '',
   description: '',
   color: '#ae8882',
-  params: {
-    length: 0,
-    width: 0,
-    height: 0,
-    weight: 0,
-    amount: 1,
-  },
+  params: paramsFormFieldInitialValue,
 };
 
 const errorData = { message: 'Field is required' };
@@ -20,5 +17,5 @@ const errorData = { message: 'Field is required' };
 export const boxFormFieldSchema = (path: SchemaPathTree<Package.Box>) => {
   required(path.name, errorData);
   required(path.description, errorData);
-  packageParamsSchema(path.params);
+  paramsFormFieldSchema(path.params);
 };
