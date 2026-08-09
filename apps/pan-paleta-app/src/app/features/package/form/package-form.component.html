@@ -42,6 +42,8 @@
       [formValue]="packageForm.boxes[$index]"
       (deleteEvent)="deleteBoxField($index)"
     />
+    } @empty {
+    <mat-error>{{packageForm.boxes().errors()[0].message}}</mat-error>
     }
 
     <div class="actions">

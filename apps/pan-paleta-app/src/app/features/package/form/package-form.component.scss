@@ -3,12 +3,11 @@
 :host {
   fieldset[name="layout"] {
     display: grid;
-    grid-template-columns: 1fr 3fr;
     align-items: end;
     column-gap: 0.5rem;
 
-    @include mixin.mobile-screen {
-      grid-template-columns: initial;
+    @include mixin.laptop-screen {
+      grid-template-columns: 1fr 3fr;
     }
   }
 

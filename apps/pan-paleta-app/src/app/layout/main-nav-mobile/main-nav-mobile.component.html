@@ -16,6 +16,7 @@
     [routerLink]="link.path"
     #ref="routerLinkActive"
     [activated]="ref.isActive"
+    (click)="toggleMenuState()"
   >
     <mat-icon
       matListItemIcon

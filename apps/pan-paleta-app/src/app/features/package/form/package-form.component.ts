@@ -2,6 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signals';
 import { MatFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { MatError } from '@angular/material/input';
 import {
   DeleteBtnComponent,
   InputFieldIndentComponent,
@@ -29,6 +30,7 @@ import { packageFormInitialValue, packageFormSchema } from './package-form.schem
     DeleteBtnComponent,
     InsertBtnComponent,
     ResetBtnComponent,
+    MatError,
   ],
 })
 export class PackageFormComponent {

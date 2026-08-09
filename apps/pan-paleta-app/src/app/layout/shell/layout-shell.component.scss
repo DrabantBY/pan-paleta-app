@@ -5,12 +5,13 @@
   display: flex;
 
   mat-sidenav {
-    inline-size: 5.5rem;
+    inline-size: 20rem;
+
     border-right: 1px solid var(--mat-sys-outline-variant);
     border-radius: 0;
 
-    @include mixin.mobile-screen {
-      inline-size: 20rem;
+    @include mixin.laptop-screen {
+      inline-size: 5.5rem;
     }
   }
 

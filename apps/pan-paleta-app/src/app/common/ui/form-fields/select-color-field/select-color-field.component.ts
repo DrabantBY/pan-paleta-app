@@ -46,10 +46,6 @@ export class SelectColorFieldComponent implements FormValueControl<string | unde
 
   readonly touch = output<void>();
 
-  protected emitInputEvent(event: Event): void {
-    this.value.set((event.target as HTMLInputElement).value);
-  }
-
   protected emitSelectChange({ value }: MatSelectChange<string>): void {
     this.value.set(value);
   }
