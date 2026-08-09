@@ -20,6 +20,13 @@
     small-touch-target-size: 2.5rem,
     extended-container-height: 3rem,
   ));
+
+  @include mat.dialog-overrides((
+    container-shape: var(--mat-sys-corner-large),
+    headline-padding: 0.5rem 1rem,
+    actions-padding: 0.5rem 1rem,
+    with-actions-content-padding: 0.5rem 1rem,
+  ));
 }
 
 body {

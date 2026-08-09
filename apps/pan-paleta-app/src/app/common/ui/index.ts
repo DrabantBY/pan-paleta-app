@@ -1,3 +1,4 @@
+export * from './confirm-dialog/confirm-dialog.component';
 export * from './form-action/delete-btn/delete-btn.component';
 export * from './form-action/insert-btn/insert-btn.component';
 export * from './form-action/reset-btn/reset-btn.component';

@@ -18,13 +18,13 @@
   <div>
     <pal-delete-btn
       tooltipText="Delete box"
-      (click)="deleteBox()"
+      (clickEvent)="deleteBox()"
     />
 
     <pal-reset-btn
       tooltipText="Reset box"
       [disabled]="!formValue()().dirty()"
-      (click)="resetBox()"
+      (clickEvent)="resetBox()"
     />
   </div>
 </div>

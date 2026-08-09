@@ -1,9 +1,12 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signals';
 import { MatFabButton } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatError } from '@angular/material/input';
+import { firstValueFrom } from 'rxjs';
 import {
+  ConfirmDialogComponent,
   DeleteBtnComponent,
   InputFieldIndentComponent,
   InputFieldStringComponent,
@@ -34,6 +37,8 @@ import { packageFormInitialValue, packageFormSchema } from './package-form.schem
   ],
 })
 export class PackageFormComponent {
+  private readonly dialog = inject(MatDialog);
+
   protected readonly packageInitialModel = signal<Package.FormData>(packageFormInitialValue);
 
   protected readonly packageForm = form(this.packageInitialModel, packageFormSchema, {
@@ -57,14 +62,22 @@ export class PackageFormComponent {
     }));
   }
 
-  protected deleteBoxField(index: number): void {
+  protected async deleteBoxField(index: number): Promise<void> {
+    const confirmed = await this.openDialog();
+
+    if (!confirmed) return;
+
     this.packageInitialModel.update((prev) => ({
       ...prev,
       boxes: prev.boxes.filter((_, i) => i !== index),
     }));
   }
 
-  protected deleteBoxFields(): void {
+  protected async deleteBoxFields(): Promise<void> {
+    const confirmed = await this.openDialog();
+
+    if (!confirmed) return;
+
     this.packageInitialModel.update((prev) => ({
       ...prev,
       boxes: [],
@@ -97,5 +110,16 @@ export class PackageFormComponent {
 
   private async submitForm(form: FieldTree<Package.FormData>): Promise<void> {
     console.log(form().value());
+  }
+
+  private async openDialog(): Promise<boolean> {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      data: {
+        title: 'Warning',
+        message: 'Are you sure you want to confirm deletion?',
+      },
+    });
+
+    return firstValueFrom(dialogRef.afterClosed());
   }
 }

@@ -17,7 +17,7 @@
       <pal-reset-btn
         tooltipText="Reset layout"
         [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
-        (click)="resetLayout()"
+        (clickEvent)="resetLayout()"
       />
     </div>
   </fieldset>
@@ -30,7 +30,7 @@
       <pal-reset-btn
         tooltipText="Reset pallet"
         [disabled]="!packageForm.pallet().dirty()"
-        (click)="resetPallet()"
+        (clickEvent)="resetPallet()"
       />
     </div>
   </fieldset>
@@ -49,19 +49,19 @@
     <div class="actions">
       <pal-insert-btn
         tooltipText="Insert box"
-        (click)="insertBoxField()"
+        (clickEvent)="insertBoxField()"
       />
 
       <pal-delete-btn
         tooltipText="Delete all boxes"
         [disabled]="packageForm.boxes.length === 0"
-        (click)="deleteBoxFields()"
+        (clickEvent)="deleteBoxFields()"
       />
 
       <pal-reset-btn
         tooltipText="Reset all boxes"
         [disabled]="!packageForm.boxes().dirty()"
-        (click)="resetBoxFields()"
+        (clickEvent)="resetBoxFields()"
       />
     </div>
   </fieldset>
