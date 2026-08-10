@@ -7,11 +7,9 @@ import { MatError } from '@angular/material/input';
 import { firstValueFrom } from 'rxjs';
 import {
   ConfirmDialogComponent,
-  DeleteBtnComponent,
+  FormActionComponent,
   InputFieldIndentComponent,
   InputFieldStringComponent,
-  InsertBtnComponent,
-  ResetBtnComponent,
 } from '../../../common/ui';
 import type { Package } from '../types';
 import { BoxFormFieldComponent, boxFormFieldInitialValue, PalletFormFieldComponent } from '../ui';
@@ -30,9 +28,7 @@ import { packageFormInitialValue, packageFormSchema } from './package-form.schem
     BoxFormFieldComponent,
     InputFieldIndentComponent,
     InputFieldStringComponent,
-    DeleteBtnComponent,
-    InsertBtnComponent,
-    ResetBtnComponent,
+    FormActionComponent,
     MatError,
   ],
 })

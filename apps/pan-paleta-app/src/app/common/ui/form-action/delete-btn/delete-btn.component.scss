@@ -1,9 +1,0 @@
-:host {
-  button {
-    color: var(--mat-sys-error);
-
-    &:disabled {
-      color: var(--mat-sys-secondary);
-    }
-  }
-}

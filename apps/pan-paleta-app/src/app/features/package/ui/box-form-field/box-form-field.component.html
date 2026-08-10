@@ -16,12 +16,15 @@
   <pal-params-form-field [formValue]="formValue().params" />
 
   <div>
-    <pal-delete-btn
+    <pal-form-action
+      icon="tab-close"
+      class="delete-btn"
       tooltipText="Delete box"
       (clickEvent)="deleteBox()"
     />
 
-    <pal-reset-btn
+    <pal-form-action
+      icon="tab-none"
       tooltipText="Reset box"
       [disabled]="!formValue()().dirty()"
       (clickEvent)="resetBox()"

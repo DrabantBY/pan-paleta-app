@@ -14,8 +14,9 @@
     />
 
     <div class="actions">
-      <pal-reset-btn
+      <pal-form-action
         tooltipText="Reset layout"
+        icon="tab-none"
         [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
         (clickEvent)="resetLayout()"
       />
@@ -27,8 +28,9 @@
     <pal-pallet-form-field [formValue]="packageForm.pallet" />
 
     <div class="actions">
-      <pal-reset-btn
+      <pal-form-action
         tooltipText="Reset pallet"
+        icon="tab-none"
         [disabled]="!packageForm.pallet().dirty()"
         (clickEvent)="resetPallet()"
       />
@@ -47,18 +49,23 @@
     }
 
     <div class="actions">
-      <pal-insert-btn
+      <pal-form-action
+        icon="tab-add"
+        class="insert-btn"
         tooltipText="Insert box"
         (clickEvent)="insertBoxField()"
       />
 
-      <pal-delete-btn
+      <pal-form-action
+        icon="tab-close"
+        class="delete-btn"
         tooltipText="Delete all boxes"
         [disabled]="packageForm.boxes.length === 0"
         (clickEvent)="deleteBoxFields()"
       />
 
-      <pal-reset-btn
+      <pal-form-action
+        icon="tab-none"
         tooltipText="Reset all boxes"
         [disabled]="!packageForm.boxes().dirty()"
         (clickEvent)="resetBoxFields()"

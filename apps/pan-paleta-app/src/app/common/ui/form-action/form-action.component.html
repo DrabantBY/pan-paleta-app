@@ -4,7 +4,7 @@
   matTooltipPosition="above"
   [matTooltip]="tooltipText()"
   [disabled]="disabled()"
-  (click)="onClick()"
+  (click)="emitClickEvent()"
 >
-  <mat-icon svgIcon="tab-none" />
+  <mat-icon [svgIcon]="icon()" />
 </button>

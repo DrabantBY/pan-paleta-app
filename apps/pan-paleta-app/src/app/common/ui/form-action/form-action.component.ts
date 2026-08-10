@@ -4,17 +4,20 @@ import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 
 @Component({
-  selector: 'pal-delete-btn',
-  templateUrl: './delete-btn.component.html',
-  styleUrl: './delete-btn.component.scss',
+  selector: 'pal-form-action',
+  templateUrl: './form-action.component.html',
+  styleUrl: './form-action.component.scss',
   imports: [MatIcon, MatIconButton, MatTooltip],
 })
-export class DeleteBtnComponent {
+export class FormActionComponent {
+  readonly icon = input.required<string>();
   readonly tooltipText = input.required<string>();
+
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
+
   readonly clickEvent = output<void>();
 
-  protected onClick(): void {
+  protected emitClickEvent(): void {
     this.clickEvent.emit();
   }
 }
