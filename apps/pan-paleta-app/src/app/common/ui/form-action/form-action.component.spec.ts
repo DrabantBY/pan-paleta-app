@@ -11,8 +11,8 @@ describe('FormActionComponent', () => {
   let fixture: ComponentFixture<FormActionComponent>;
   let loader: HarnessLoader;
 
-  const TEST_TEXT = 'Delete btn';
-  const TEST_ICON = 'delete';
+  const TEST_TOOLTIP_TEXT = 'Delete btn';
+  const TEST_BUTTON_ICON = 'delete';
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -22,25 +22,34 @@ describe('FormActionComponent', () => {
     fixture = TestBed.createComponent(FormActionComponent);
     component = fixture.componentInstance;
     loader = TestbedHarnessEnvironment.loader(fixture);
-    fixture.componentRef.setInput('tooltipText', TEST_TEXT);
-    fixture.componentRef.setInput('icon', TEST_ICON);
-    fixture.detectChanges();
+    fixture.componentRef.setInput('tooltipText', TEST_TOOLTIP_TEXT);
+    fixture.componentRef.setInput('icon', TEST_BUTTON_ICON);
+    await fixture.whenStable();
   });
 
   it('should create the button component', () => {
     expect(component).toBeTruthy();
+    expect(component).toBeInstanceOf(FormActionComponent);
   });
 
-  it('should show the tooltip text from input', async () => {
+  it('should have button type and icon variant', async () => {
+    const button = await loader.getHarness(MatButtonHarness);
+    expect(await button.getType()).toBe('button');
+    expect(await button.getVariant()).toBe('icon');
+  });
+
+  it('should show and hide the tooltip', async () => {
     const tooltip = await loader.getHarness(MatTooltipHarness);
     await tooltip.show();
-    expect(await tooltip.getTooltipText()).toBe(TEST_TEXT);
+    expect(await tooltip.isOpen()).toBe(true);
+    expect(await tooltip.getTooltipText()).toBe(TEST_TOOLTIP_TEXT);
     await tooltip.hide();
+    expect(await tooltip.isOpen()).toBe(false);
   });
 
   it('should render the icon from input', async () => {
     const icon = await loader.getHarness(MatIconHarness);
-    expect(await icon.getName()).toBe(TEST_ICON);
+    expect(await icon.getName()).toBe(TEST_BUTTON_ICON);
   });
 
   it('should emit clickEvent output', async () => {
@@ -53,14 +62,14 @@ describe('FormActionComponent', () => {
 
   it('should disable the button', async () => {
     fixture.componentRef.setInput('disabled', true);
-    fixture.detectChanges();
+    await fixture.whenStable();
     const button = await loader.getHarness(MatButtonHarness);
     expect(await button.isDisabled()).toBe(true);
   });
 
   it('should not emit clickEvent output', async () => {
     fixture.componentRef.setInput('disabled', true);
-    fixture.detectChanges();
+    await fixture.whenStable();
     const emitSpy = vi.fn();
     component.clickEvent.subscribe(emitSpy);
     const button = await loader.getHarness(MatButtonHarness);
