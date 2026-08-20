@@ -1,4 +1,12 @@
-import { booleanAttribute, Component, input, model, output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  effect,
+  input,
+  model,
+  output,
+  viewChild,
+} from '@angular/core';
 import type {
   DisabledReason,
   FormValueControl,
@@ -6,16 +14,18 @@ import type {
   WithOptionalFieldTree,
 } from '@angular/forms/signals';
 import { MatIcon } from '@angular/material/icon';
-import { MatFormField, MatLabel, MatPrefix } from '@angular/material/input';
+import { MatError, MatFormField, MatLabel, MatPrefix } from '@angular/material/input';
 import { MatOption, MatSelect, type MatSelectChange } from '@angular/material/select';
 
 @Component({
   selector: 'pal-select-color-field',
   templateUrl: './select-color-field.component.html',
   styleUrl: './select-color-field.component.scss',
-  imports: [MatSelect, MatOption, MatFormField, MatLabel, MatPrefix, MatIcon],
+  imports: [MatError, MatSelect, MatOption, MatFormField, MatLabel, MatPrefix, MatIcon],
 })
 export class SelectColorFieldComponent implements FormValueControl<string | undefined> {
+  private readonly matSelectRef = viewChild.required(MatSelect);
+
   protected readonly COLORS = [
     '#ff5540',
     '#02e600',
@@ -45,6 +55,13 @@ export class SelectColorFieldComponent implements FormValueControl<string | unde
   readonly errors = input<readonly WithOptionalFieldTree<ValidationError>[]>([]);
 
   readonly touch = output<void>();
+
+  constructor() {
+    effect(() => {
+      this.matSelectRef().errorState = this.invalid() && this.touched();
+      this.matSelectRef().stateChanges.next();
+    });
+  }
 
   protected emitSelectChange({ value }: MatSelectChange<string>): void {
     this.value.set(value);

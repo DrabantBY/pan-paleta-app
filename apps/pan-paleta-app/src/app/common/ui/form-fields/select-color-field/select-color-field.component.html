@@ -22,4 +22,7 @@
     svgIcon="color"
     [style.color]="value()"
   />
+  @if(invalid()) {
+  <mat-error>{{ errors()[0]?.message }}</mat-error>
+  }
 </mat-form-field>

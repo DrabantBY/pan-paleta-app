@@ -44,7 +44,6 @@ export class PackageFormComponent {
   });
 
   protected readonly disableReset = computed(() => !this.packageForm().dirty());
-  protected readonly disableSubmit = computed(() => this.packageForm().invalid());
 
   protected insertBoxField(): void {
     this.packageInitialModel.update((prev) => ({
