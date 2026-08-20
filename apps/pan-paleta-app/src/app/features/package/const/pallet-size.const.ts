@@ -1,4 +1,4 @@
-import { PALLET_TYPE } from './pallet-type.const';
+import { PALLET_TYPE } from '../../../common/const/pallet-type.const';
 
 export const PALLET_SIZE = {
   [PALLET_TYPE.EUR]: {

@@ -5,13 +5,13 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatError } from '@angular/material/input';
 import { firstValueFrom } from 'rxjs';
+import type { Package } from '../../../common/types';
 import {
   ConfirmDialogComponent,
   FormActionComponent,
   InputFieldIndentComponent,
   InputFieldStringComponent,
 } from '../../../common/ui';
-import type { Package } from '../types';
 import { BoxFormFieldComponent, boxFormFieldInitialValue, PalletFormFieldComponent } from '../ui';
 import { packageFormInitialValue, packageFormSchema } from './package-form.schema';
 

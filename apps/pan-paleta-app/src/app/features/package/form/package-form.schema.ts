@@ -5,7 +5,7 @@ import {
   type ValidationError,
   validateTree,
 } from '@angular/forms/signals';
-import type { Package } from '../types';
+import type { Package } from '../../../common/types';
 import {
   boxFormFieldInitialValue,
   boxFormFieldSchema,

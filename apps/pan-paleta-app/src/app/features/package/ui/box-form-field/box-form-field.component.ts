@@ -1,13 +1,13 @@
 import { Component, input, output } from '@angular/core';
 import { type FieldTree, FormField } from '@angular/forms/signals';
 import { MatDivider } from '@angular/material/divider';
+import type { Package } from '../../../../common/types';
 import {
   FormActionComponent,
   InputFieldIndentComponent,
   InputFieldStringComponent,
   SelectColorFieldComponent,
 } from '../../../../common/ui';
-import type { Package } from '../../types';
 import { ParamsFormFieldComponent } from '../params-form-field/params-form-field.component';
 import { boxFormFieldInitialValue } from './box-form-field.schema';
 

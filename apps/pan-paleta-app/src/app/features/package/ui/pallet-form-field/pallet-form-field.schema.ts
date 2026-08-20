@@ -4,8 +4,9 @@ import {
   type SchemaPathTree,
   validate,
 } from '@angular/forms/signals';
-import { PALLET_SIZE, PALLET_TYPE } from '../../const';
-import type { Package } from '../../types';
+import { PALLET_TYPE } from '../../../../common/const';
+import type { Package } from '../../../../common/types';
+import { PALLET_SIZE } from '../../const';
 import { paramsFormFieldSchema } from '../params-form-field/params-form-field.schema';
 
 export const palletFormFieldInitialValue: Package.Pallet = {

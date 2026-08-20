@@ -1,5 +1,5 @@
 import { required, type SchemaPathTree } from '@angular/forms/signals';
-import type { Package } from '../../types';
+import type { Package } from '../../../../common/types';
 import {
   paramsFormFieldInitialValue,
   paramsFormFieldSchema,
