@@ -7,7 +7,7 @@
     (selectionChange)="emitSelectChange($event)"
     (blur)="emitTouchEvent()"
   >
-    @for(color of COLORS; track color) {
+    @for(color of colors; track color) {
     <mat-option
       [value]="color"
       [style.color]="color"

@@ -16,6 +16,7 @@ import type {
 import { MatIcon } from '@angular/material/icon';
 import { MatError, MatFormField, MatLabel, MatPrefix } from '@angular/material/input';
 import { MatOption, MatSelect, type MatSelectChange } from '@angular/material/select';
+import { INPUT_COLORS } from '../../../const';
 
 @Component({
   selector: 'pal-select-color-field',
@@ -26,19 +27,7 @@ import { MatOption, MatSelect, type MatSelectChange } from '@angular/material/se
 export class SelectColorFieldComponent implements FormValueControl<string | undefined> {
   private readonly matSelectRef = viewChild.required(MatSelect);
 
-  protected readonly COLORS = [
-    '#ff5540',
-    '#02e600',
-    '#5a64ff',
-    '#cdcd00',
-    '#00dddd',
-    '#fe00fe',
-    '#ff8e36',
-    '#8891a5',
-    '#944aff',
-    '#ff4a8e',
-    '#ae8882',
-  ];
+  protected readonly colors = INPUT_COLORS;
 
   readonly value = model<string | undefined>();
 
