@@ -1,6 +1,5 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, computed, input } from '@angular/core';
-import { NgtArgs } from 'angular-three';
-import { NgtsEdges } from 'angular-three-soba/abstractions';
+import { NgtsRoundedBox } from 'angular-three-soba/abstractions';
 import type { Package } from '../../../../common/types';
 
 @Component({
@@ -8,13 +7,13 @@ import type { Package } from '../../../../common/types';
   templateUrl: './box-shape.component.html',
   styleUrl: './box-shape.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [NgtArgs, NgtsEdges],
+  imports: [NgtsRoundedBox],
 })
 export class BoxShapeComponent {
   readonly box = input.required<Package.Box>();
 
-  protected readonly boxGeometry = computed(() => {
-    const { width, height, length } = this.box().params;
-    return [width, height, length];
+  protected readonly roundedBoxOptions = computed(() => {
+    const { width, height, length: depth } = this.box().params;
+    return { width, height, depth, radius: 0.1 };
   });
 }

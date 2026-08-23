@@ -1,8 +1,3 @@
-<ngt-mesh [position]="[0, 0, 0]">
-  <ngt-box-geometry *args="boxGeometry()" />
-  <ngt-mesh-basic-material [color]="box().color" />
-  <ngts-edges
-    color="black"
-    [lineWidth]="1.5"
-  />
-</ngt-mesh>
+<ngts-rounded-box [options]="roundedBoxOptions()">
+  <ngt-mesh-standard-material [color]="box().color" />
+</ngts-rounded-box>

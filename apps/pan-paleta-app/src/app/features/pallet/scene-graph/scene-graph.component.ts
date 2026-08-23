@@ -28,4 +28,6 @@ export class SceneGraphComponent {
   protected readonly orbitControlOptions: Partial<NgtsOrbitControlsOptions> = {
     maxPolarAngle: Math.PI / 2,
   };
+
+  protected readonly intensity = { intensity: 0.5 };
 }
