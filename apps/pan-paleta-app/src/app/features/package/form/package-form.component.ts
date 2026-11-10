@@ -100,6 +100,12 @@ export class PackageFormComponent {
     this.packageForm.boxes().reset(initialValues);
   }
 
+  protected resetBoxField(index: number): void {
+    const controlField = this.packageForm.boxes[index]();
+    controlField.controlValue.update((prev) => ({ ...prev, ...boxFormFieldInitialValue }));
+    controlField.reset();
+  }
+
   protected resetForm(event: Event): void {
     event.preventDefault();
     this.packageForm().reset(packageFormInitialValue);

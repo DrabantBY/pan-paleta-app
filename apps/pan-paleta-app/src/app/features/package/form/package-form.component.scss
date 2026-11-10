@@ -1,23 +1,17 @@
 @use '../../../../styles/mixins' as mixin;
 
 :host {
-  fieldset[name="layout"] {
-    display: grid;
-    align-items: end;
-    column-gap: 0.5rem;
-
-    @include mixin.laptop-screen {
-      grid-template-columns: 1fr 3fr;
-    }
-  }
-
   fieldset {
     position: relative;
 
-    & > .actions {
-      position: absolute;
-      inset-block-start: -36px;
-      inset-inline-end: 0;
+    &[name="layout"] {
+      display: grid;
+      align-items: end;
+      column-gap: 0.5rem;
+
+      @include mixin.laptop-screen {
+        grid-template-columns: 1fr 3fr;
+      }
     }
   }
 
@@ -26,12 +20,20 @@
     margin-block-end: 0.25rem;
     padding-block: 0.25rem;
     background-color:  var(--mat-sys-surface-container);
+  }
 
+  .form-actions, .box-actions {
+    display: flex;
   }
 
   .form-actions {
-    display: flex;
     justify-content: flex-end;
     gap: 1rem;
+  }
+
+  .fieldset-actions {
+    position: absolute;
+    inset-block-start: -36px;
+    inset-inline-end: 0;
   }
 }

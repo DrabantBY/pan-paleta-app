@@ -1,15 +1,12 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { type FieldTree, FormField } from '@angular/forms/signals';
-import { MatDivider } from '@angular/material/divider';
 import type { Package } from '../../../../common/types';
 import {
-  FormActionComponent,
   InputFieldColorComponent,
   InputFieldIndentComponent,
   InputFieldStringComponent,
 } from '../../../../common/ui';
 import { ParamsFormFieldComponent } from '../params-form-field/params-form-field.component';
-import { boxFormFieldInitialValue } from './box-form-field.schema';
 
 @Component({
   selector: 'pal-box-form-field',
@@ -17,25 +14,12 @@ import { boxFormFieldInitialValue } from './box-form-field.schema';
   styleUrl: './box-form-field.component.scss',
   imports: [
     FormField,
-    MatDivider,
     InputFieldStringComponent,
-    ParamsFormFieldComponent,
     InputFieldIndentComponent,
-    FormActionComponent,
     InputFieldColorComponent,
+    ParamsFormFieldComponent,
   ],
 })
 export class BoxFormFieldComponent {
   readonly formValue = input.required<FieldTree<Package.Box>>();
-  readonly deleteEvent = output<void>();
-
-  protected deleteBox(): void {
-    this.deleteEvent.emit();
-  }
-
-  protected resetBox(): void {
-    this.formValue()().reset({
-      ...boxFormFieldInitialValue,
-    });
-  }
 }

@@ -10,29 +10,12 @@
   />
 </div>
 
-<div class="box-params">
+<div class="box-body">
   <pal-params-form-field [formValue]="formValue().params">
     <pal-input-field-color
       label="color"
       [formField]="formValue().color"
     />
   </pal-params-form-field>
-
-  <div>
-    <pal-form-action
-      icon="tab-close"
-      class="delete-btn"
-      tooltipText="Delete box"
-      (clickEvent)="deleteBox()"
-    />
-
-    <pal-form-action
-      icon="tab-none"
-      tooltipText="Reset box"
-      [disabled]="!formValue()().dirty()"
-      (clickEvent)="resetBox()"
-    />
-  </div>
+  <ng-content />
 </div>
-
-<mat-divider />

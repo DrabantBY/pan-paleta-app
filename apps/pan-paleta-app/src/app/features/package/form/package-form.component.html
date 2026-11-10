@@ -13,7 +13,7 @@
       [formField]="packageForm.description"
     />
 
-    <div class="actions">
+    <div class="fieldset-actions">
       <pal-form-action
         tooltipText="Reset layout"
         icon="tab-none"
@@ -27,7 +27,7 @@
     <legend>Pallet</legend>
     <pal-pallet-form-field [formValue]="packageForm.pallet" />
 
-    <div class="actions">
+    <div class="fieldset-actions">
       <pal-form-action
         tooltipText="Reset pallet"
         icon="tab-none"
@@ -40,15 +40,28 @@
   <fieldset name="boxes">
     <legend>Boxes</legend>
     @for(box of packageInitialModel().boxes; track $index) {
-    <pal-box-form-field
-      [formValue]="packageForm.boxes[$index]"
-      (deleteEvent)="deleteBoxField($index)"
-    />
+    <pal-box-form-field [formValue]="packageForm.boxes[$index]">
+      <div class="box-actions">
+        <pal-form-action
+          icon="tab-close"
+          class="delete-btn"
+          tooltipText="Delete box"
+          (clickEvent)="deleteBoxField($index)"
+        />
+
+        <pal-form-action
+          icon="tab-none"
+          tooltipText="Reset box"
+          [disabled]="!packageForm.boxes[$index]().dirty()"
+          (clickEvent)="resetBoxField($index)"
+        />
+      </div>
+    </pal-box-form-field>
     } @empty {
     <mat-error>{{packageForm.boxes().errors()[0].message}}</mat-error>
     }
 
-    <div class="actions">
+    <div class="fieldset-actions">
       <pal-form-action
         icon="tab-add"
         class="insert-btn"
