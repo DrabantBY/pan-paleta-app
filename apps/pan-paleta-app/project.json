@@ -8,7 +8,9 @@
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/pan-paleta-app",
@@ -26,7 +28,9 @@
             "output": "icons"
           }
         ],
-        "styles": ["apps/pan-paleta-app/src/styles.scss"]
+        "styles": [
+          "apps/pan-paleta-app/src/styles.scss"
+        ]
       },
       "configurations": {
         "production": {
@@ -62,6 +66,9 @@
         "development": {
           "buildTarget": "pan-paleta-app:build:development"
         }
+      },
+      "readyWhen": {
+        "signal": true
       }
     },
     "test": {
@@ -73,6 +80,12 @@
     "serve-static": {
       "continuous": true,
       "executor": "@nx/web:file-server",
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": [
+        "build"
+      ],
       "options": {
         "buildTarget": "pan-paleta-app:build",
         "port": 4200,
