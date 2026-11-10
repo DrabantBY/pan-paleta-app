@@ -11,9 +11,12 @@
 </div>
 
 <div class="box-params">
-  <pal-select-color-field [formField]="formValue().color" />
-
-  <pal-params-form-field [formValue]="formValue().params" />
+  <pal-params-form-field [formValue]="formValue().params">
+    <pal-input-field-color
+      label="color"
+      [formField]="formValue().color"
+    />
+  </pal-params-form-field>
 
   <div>
     <pal-form-action

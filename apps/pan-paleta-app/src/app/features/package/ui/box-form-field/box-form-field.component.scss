@@ -1,7 +1,6 @@
 @use '../../../../../styles/mixins' as mixin;
 
 :host {
-
   mat-divider {
     margin-block-end: 1.25rem;
   }
@@ -18,7 +17,7 @@
 
   .box-params {
     display: grid;
-    grid-template-columns: 1fr 5fr auto;
+    grid-template-columns: 1fr auto;
     column-gap: 0.5rem;
   }
 }

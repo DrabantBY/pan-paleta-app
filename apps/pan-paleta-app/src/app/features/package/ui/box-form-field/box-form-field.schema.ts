@@ -1,5 +1,6 @@
 import { required, type SchemaPathTree } from '@angular/forms/signals';
 import type { Package } from '../../../../common/types';
+import { randomHexColor } from '../../../../common/utils';
 import {
   paramsFormFieldInitialValue,
   paramsFormFieldSchema,
@@ -8,7 +9,7 @@ import {
 export const boxFormFieldInitialValue: Package.Box = {
   name: '',
   description: '',
-  color: '#ae8882',
+  color: randomHexColor(),
   params: paramsFormFieldInitialValue,
 };
 

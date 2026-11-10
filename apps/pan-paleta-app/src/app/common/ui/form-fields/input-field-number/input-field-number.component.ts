@@ -24,11 +24,11 @@ import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/
 export class InputFieldNumberComponent implements FormValueControl<number | undefined> {
   private readonly matInputRef = viewChild.required(MatInput);
 
+  readonly value = model<number | undefined>();
+
   readonly name = input<string>('');
   readonly label = input<string>();
   readonly textSuffix = input<string>();
-
-  readonly value = model<number | undefined>();
 
   readonly touched = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly readonly = input<boolean, unknown>(false, { transform: booleanAttribute });
@@ -39,8 +39,8 @@ export class InputFieldNumberComponent implements FormValueControl<number | unde
   readonly pending = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   readonly pattern = input<readonly RegExp[]>([]);
-  readonly disabledReasons = input<readonly WithOptionalFieldTree<DisabledReason>[]>([]);
   readonly errors = input<readonly WithOptionalFieldTree<ValidationError>[]>([]);
+  readonly disabledReasons = input<readonly WithOptionalFieldTree<DisabledReason>[]>([]);
 
   readonly touch = output<void>();
 

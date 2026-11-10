@@ -14,24 +14,22 @@ import type {
   WithOptionalFieldTree,
 } from '@angular/forms/signals';
 import { MatIcon } from '@angular/material/icon';
-import { MatError, MatFormField, MatLabel, MatPrefix } from '@angular/material/input';
-import { MatOption, MatSelect, type MatSelectChange } from '@angular/material/select';
-import { INPUT_COLORS } from '../../../const';
+import { MatError, MatFormField, MatInput, MatLabel, MatPrefix } from '@angular/material/input';
 
 @Component({
-  selector: 'pal-select-color-field',
-  templateUrl: './select-color-field.component.html',
-  styleUrl: './select-color-field.component.scss',
-  imports: [MatError, MatSelect, MatOption, MatFormField, MatLabel, MatPrefix, MatIcon],
+  selector: 'pal-input-field-color',
+  templateUrl: './input-field-color.component.html',
+  styleUrl: './input-field-color.component.scss',
+  imports: [MatError, MatInput, MatFormField, MatLabel, MatPrefix, MatIcon],
 })
-export class SelectColorFieldComponent implements FormValueControl<string | undefined> {
-  private readonly matSelectRef = viewChild.required(MatSelect);
-
-  protected readonly colors = INPUT_COLORS;
+export class InputFieldColorComponent implements FormValueControl<string | undefined> {
+  private readonly matInputRef = viewChild.required(MatInput);
 
   readonly value = model<string | undefined>();
 
   readonly name = input<string>('');
+  readonly label = input<string>('');
+
   readonly touched = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly readonly = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly invalid = input<boolean, unknown>(false, { transform: booleanAttribute });
@@ -40,20 +38,20 @@ export class SelectColorFieldComponent implements FormValueControl<string | unde
   readonly dirty = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly pending = input<boolean, unknown>(false, { transform: booleanAttribute });
 
-  readonly disabledReasons = input<readonly WithOptionalFieldTree<DisabledReason>[]>([]);
   readonly errors = input<readonly WithOptionalFieldTree<ValidationError>[]>([]);
+  readonly disabledReasons = input<readonly WithOptionalFieldTree<DisabledReason>[]>([]);
 
   readonly touch = output<void>();
 
   constructor() {
     effect(() => {
-      this.matSelectRef().errorState = this.invalid() && this.touched();
-      this.matSelectRef().stateChanges.next();
+      this.matInputRef().errorState = this.invalid() && this.touched();
+      this.matInputRef().stateChanges.next();
     });
   }
 
-  protected emitSelectChange({ value }: MatSelectChange<string>): void {
-    this.value.set(value);
+  protected emitInputEvent({ target }: Event): void {
+    this.value.set((target as HTMLInputElement).value);
   }
 
   protected emitTouchEvent(): void {

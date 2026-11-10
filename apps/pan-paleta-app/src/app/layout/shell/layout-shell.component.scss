@@ -32,4 +32,13 @@
       margin-inline: 1rem;
     }
   }
+
+  main + mat-divider {
+    margin-block-start: 0.5rem;
+  }
+
+  mat-divider:has(+ main) {
+    margin-block-end: 0.5rem;
+  }
+
 }

@@ -12,9 +12,11 @@
   </mat-sidenav>
   <mat-sidenav-content>
     <pal-layout-header [(menuStateModel)]="menuState" />
+    <mat-divider />
     <main>
       <ng-content />
     </main>
+    <mat-divider />
     <pal-layout-footer />
   </mat-sidenav-content>
 </mat-sidenav-container>

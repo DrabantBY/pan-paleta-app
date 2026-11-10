@@ -1,5 +1,6 @@
 import { Component, model } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
+import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import {
   MatListItem,
@@ -23,6 +24,7 @@ import { NAV_LINKS } from '../const';
     MatListItemIcon,
     MatListItemTitle,
     MatListItemMeta,
+    MatDivider,
     MatNavList,
     MatToolbar,
     RouterLink,

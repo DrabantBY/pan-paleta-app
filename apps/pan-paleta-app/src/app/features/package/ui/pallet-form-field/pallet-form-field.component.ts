@@ -11,7 +11,6 @@ import { ParamsFormFieldComponent } from '../params-form-field/params-form-field
 @Component({
   selector: 'pal-pallet-form-field',
   templateUrl: './pallet-form-field.component.html',
-  styleUrl: './pallet-form-field.component.scss',
   imports: [
     FormField,
     MatFormField,

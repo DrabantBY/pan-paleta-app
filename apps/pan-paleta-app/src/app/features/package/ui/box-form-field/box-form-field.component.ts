@@ -4,9 +4,9 @@ import { MatDivider } from '@angular/material/divider';
 import type { Package } from '../../../../common/types';
 import {
   FormActionComponent,
+  InputFieldColorComponent,
   InputFieldIndentComponent,
   InputFieldStringComponent,
-  SelectColorFieldComponent,
 } from '../../../../common/ui';
 import { ParamsFormFieldComponent } from '../params-form-field/params-form-field.component';
 import { boxFormFieldInitialValue } from './box-form-field.schema';
@@ -22,7 +22,7 @@ import { boxFormFieldInitialValue } from './box-form-field.schema';
     ParamsFormFieldComponent,
     InputFieldIndentComponent,
     FormActionComponent,
-    SelectColorFieldComponent,
+    InputFieldColorComponent,
   ],
 })
 export class BoxFormFieldComponent {
