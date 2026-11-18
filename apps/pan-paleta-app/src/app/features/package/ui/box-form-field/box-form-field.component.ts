@@ -21,5 +21,5 @@ import { ParamsFormFieldComponent } from '../params-form-field/params-form-field
   ],
 })
 export class BoxFormFieldComponent {
-  readonly formValue = input.required<FieldTree<Package.Box>>();
+  readonly formValue = input.required<FieldTree<Package.BoxData>>();
 }

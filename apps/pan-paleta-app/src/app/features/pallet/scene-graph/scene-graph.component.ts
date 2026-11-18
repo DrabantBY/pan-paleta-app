@@ -1,33 +1,31 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-
+import { Component, CUSTOM_ELEMENTS_SCHEMA, computed, effect, inject } from '@angular/core';
 import { NgtsOrbitControls, type NgtsOrbitControlsOptions } from 'angular-three-soba/controls';
-
-import { BoxShapeComponent } from '../ui/box-shape/box-shape.component';
+// import { NgtsBounds } from 'angular-three-soba/staging';
+import { PackageService } from '../../../common/services';
+import { BoxShapeComponent, PalletShapeComponent } from '../ui';
 
 @Component({
   selector: 'pal-scene-graph',
   templateUrl: './scene-graph.component.html',
   styleUrl: './scene-graph.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [BoxShapeComponent, NgtsOrbitControls],
+  imports: [BoxShapeComponent, PalletShapeComponent, NgtsOrbitControls],
 })
 export class SceneGraphComponent {
-  protected readonly boxData = {
-    name: '',
-    description: '',
-    color: '#5a64ff',
-    params: {
-      length: 2,
-      height: 4,
-      width: 6,
-      weight: 4,
-      amount: 1,
-    },
-  };
+  private readonly packageService = inject(PackageService);
+
+  protected readonly boxes = computed(() => this.packageService.palletState()?.placed ?? []);
+  protected readonly pallet = computed(() => this.packageService.palletState()?.pallet);
 
   protected readonly orbitControlOptions: Partial<NgtsOrbitControlsOptions> = {
     maxPolarAngle: Math.PI / 2,
   };
+  constructor() {
+    effect(() => {
+      console.log(this.packageService.palletState()?.placed);
+    });
+  }
 
-  protected readonly intensity = { intensity: 0.5 };
+  // protected readonly boundOptions = { fit: true };
+  // protected readonly intensity = { intensity: 0.5 };
 }

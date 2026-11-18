@@ -22,13 +22,17 @@
     background-color:  var(--mat-sys-surface-container);
   }
 
+  mat-divider {
+    margin-block-end: 0.5rem;
+  }
+
   .form-actions, .box-actions {
     display: flex;
   }
 
   .form-actions {
     justify-content: flex-end;
-    gap: 1rem;
+    gap: 0.5rem;
   }
 
   .fieldset-actions {

@@ -9,9 +9,9 @@ import type { Package } from '../../../../common/types';
 import { PALLET_SIZE } from '../../const';
 import { paramsFormFieldSchema } from '../params-form-field/params-form-field.schema';
 
-export const palletFormFieldInitialValue: Package.Pallet = {
+export const palletFormFieldInitialValue: Package.PalletData = {
   type: PALLET_TYPE.EUR,
-  cargoHeight: 0,
+  cargoHeight: 250,
   params: {
     ...PALLET_SIZE[PALLET_TYPE.EUR],
     amount: 1,
@@ -21,11 +21,11 @@ export const palletFormFieldInitialValue: Package.Pallet = {
 const errorData = { kind: 'positiveNumber', message: 'Only positive number' };
 
 const isNotOwn =
-  ({ type }: SchemaPathTree<Package.Pallet>) =>
+  ({ type }: SchemaPathTree<Package.PalletData>) =>
   ({ valueOf }: ChildFieldContext<number>) =>
     valueOf(type) !== PALLET_TYPE.OWN;
 
-export const palletFormFieldSchema = (path: SchemaPathTree<Package.Pallet>) => {
+export const palletFormFieldSchema = (path: SchemaPathTree<Package.PalletData>) => {
   const whenIsNotOwn = isNotOwn(path);
   disabled(path.params.length, { when: whenIsNotOwn });
   disabled(path.params.height, { when: whenIsNotOwn });

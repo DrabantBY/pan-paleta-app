@@ -1,4 +1,15 @@
-<pal-box-shape [box]="boxData" />
+<ngt-group>
+  @let palletData = pallet(); @if(palletData) {
+  <pal-pallet-shape [pallet]="palletData" />
+
+  @for (box of boxes(); track box.id) {
+  <pal-box-shape
+    [box]="box"
+    [palletParams]="palletData.params"
+  />
+  } }
+</ngt-group>
+
 <ngts-orbit-controls [options]="orbitControlOptions" />
 <ngt-ambient-light [intensity]="0.5" />
 <ngt-directional-light

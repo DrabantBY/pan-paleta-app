@@ -2,9 +2,12 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signals';
 import { MatFabButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
+import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatError } from '@angular/material/input';
+import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { PackageService } from '../../../common/services';
 import type { Package } from '../../../common/types';
 import {
   ConfirmDialogComponent,
@@ -25,6 +28,7 @@ import { packageFormInitialValue, packageFormSchema } from './package-form.schem
     FormRoot,
     MatFabButton,
     MatIcon,
+    MatDivider,
     PalletFormFieldComponent,
     BoxFormFieldComponent,
     InputFieldIndentComponent,
@@ -35,12 +39,14 @@ import { packageFormInitialValue, packageFormSchema } from './package-form.schem
 })
 export class PackageFormComponent {
   private readonly dialog = inject(MatDialog);
+  private readonly router = inject(Router);
+  private readonly packageService = inject(PackageService);
 
   protected readonly packageInitialModel = signal<Package.FormData>(packageFormInitialValue);
 
   protected readonly packageForm = form(this.packageInitialModel, packageFormSchema, {
     submission: {
-      action: this.submitForm,
+      action: this.submitForm.bind(this),
     },
   });
 
@@ -112,7 +118,8 @@ export class PackageFormComponent {
   }
 
   private async submitForm(form: FieldTree<Package.FormData>): Promise<void> {
-    console.log(form().value());
+    this.packageService.setPalletState(form().value());
+    this.router.navigate(['/pallet']);
   }
 
   private async openDialog(): Promise<boolean> {

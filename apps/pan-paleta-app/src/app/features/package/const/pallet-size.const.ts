@@ -6,6 +6,7 @@ export const PALLET_SIZE = {
     width: 80,
     height: 14.5,
     weight: 20,
+    volume: (120 * 80 * 14.5) / 1000000,
   },
 
   [PALLET_TYPE.FIN]: {
@@ -13,6 +14,7 @@ export const PALLET_SIZE = {
     width: 100,
     height: 14.5,
     weight: 25,
+    volume: (120 * 100 * 14.5) / 1000000,
   },
 
   [PALLET_TYPE.USA]: {
@@ -20,6 +22,7 @@ export const PALLET_SIZE = {
     width: 100,
     height: 14.5,
     weight: 20,
+    volume: (120 * 100 * 14.5) / 1000000,
   },
 
   [PALLET_TYPE.OWN]: {
@@ -27,5 +30,6 @@ export const PALLET_SIZE = {
     width: 0,
     height: 0,
     weight: 0,
+    volume: 0,
   },
 } as const;

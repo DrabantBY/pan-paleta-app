@@ -7,23 +7,24 @@ export namespace Package {
     width: number;
     weight: number;
     amount: number;
+    volume: number;
   }
 
   export interface FormData {
     name: string;
     description: string;
-    boxes: Box[];
-    pallet: Pallet;
+    boxes: BoxData[];
+    pallet: PalletData;
   }
 
-  export interface Box {
+  export interface BoxData {
     name: string;
     description: string;
     color: string;
     params: Params;
   }
 
-  export interface Pallet {
+  export interface PalletData {
     type: PalletType;
     cargoHeight: number;
     params: Params;
