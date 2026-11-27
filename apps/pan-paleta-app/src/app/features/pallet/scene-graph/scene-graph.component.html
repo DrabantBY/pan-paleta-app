@@ -1,13 +1,22 @@
 <ngt-group>
   @let palletData = pallet(); @if(palletData) {
-  <pal-pallet-shape [pallet]="palletData" />
+  <pal-pallet-shape
+    [palletData]="palletData"
+    palletColor="gold"
+  />
 
   @for (box of boxes(); track box.id) {
+
   <pal-box-shape
+
     [box]="box"
+
     [palletParams]="palletData.params"
+
   />
-  } }
+
+  }
+  }
 </ngt-group>
 
 <ngts-orbit-controls [options]="orbitControlOptions" />

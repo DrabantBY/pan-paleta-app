@@ -1,3 +1,7 @@
-<ngts-rounded-box [options]="roundedBoxOptions()">
-  <ngt-mesh-standard-material color="gold" />
-</ngts-rounded-box>
+<ngt-group>
+  @for(options of palletData(); track $index) {
+  <ngts-rounded-box [options]="options">
+    <ngt-mesh-standard-material [color]="palletColor()" />
+  </ngts-rounded-box>
+  }
+</ngt-group>

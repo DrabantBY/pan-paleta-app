@@ -19,10 +19,10 @@ export const PALLET_SIZE = {
 
   [PALLET_TYPE.USA]: {
     length: 120,
-    width: 100,
+    width: 120,
     height: 14.5,
     weight: 20,
-    volume: (120 * 100 * 14.5) / 1000000,
+    volume: (120 * 120 * 14.5) / 1000000,
   },
 
   [PALLET_TYPE.OWN]: {

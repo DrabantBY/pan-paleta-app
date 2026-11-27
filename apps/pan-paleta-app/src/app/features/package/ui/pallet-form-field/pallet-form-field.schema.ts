@@ -30,7 +30,6 @@ export const palletFormFieldSchema = (path: SchemaPathTree<Package.PalletData>) 
   disabled(path.params.length, { when: whenIsNotOwn });
   disabled(path.params.height, { when: whenIsNotOwn });
   disabled(path.params.width, { when: whenIsNotOwn });
-  disabled(path.params.weight, { when: whenIsNotOwn });
   validate(path.cargoHeight, ({ valueOf }) => (valueOf(path.cargoHeight) > 0 ? null : errorData));
   paramsFormFieldSchema(path.params);
 };
