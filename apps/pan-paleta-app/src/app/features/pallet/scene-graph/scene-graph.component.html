@@ -5,6 +5,11 @@
     palletColor="gold"
   />
 
+  <pal-cargo-filling-border
+    [pointsData]="palletData"
+    color="red"
+  />
+
   @for (box of boxes(); track box.id) {
 
   <pal-box-shape
