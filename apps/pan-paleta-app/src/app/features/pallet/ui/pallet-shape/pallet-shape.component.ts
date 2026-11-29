@@ -3,7 +3,6 @@ import { NgtsRoundedBox, type NgtsRoundedBoxOptions } from 'angular-three-soba/a
 import { PALLET_SHAPE } from '../../../../common/const';
 import type { Package } from '../../../../common/types';
 
-
 @Component({
   selector: 'pal-pallet-shape',
   templateUrl: './pallet-shape.component.html',
@@ -16,11 +15,18 @@ export class PalletShapeComponent {
   });
   readonly palletColor = input.required<string>();
 
-
-  private buildOwnPalletOptions({width, height, length: depth}: Package.Params): Partial<NgtsRoundedBoxOptions>[]{
-    return [{
-      width, height, depth,
-      position: [0, -height/2, 0]
-    }]
+  private buildOwnPalletOptions({
+    width,
+    height,
+    length: depth,
+  }: Package.Params): Partial<NgtsRoundedBoxOptions>[] {
+    return [
+      {
+        width,
+        height,
+        depth,
+        position: [0, -height / 2, 0],
+      },
+    ];
   }
 }

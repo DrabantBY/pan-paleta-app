@@ -27,6 +27,7 @@ const isNotOwn =
 
 export const palletFormFieldSchema = (path: SchemaPathTree<Package.PalletData>) => {
   const whenIsNotOwn = isNotOwn(path);
+  disabled(path.params.amount);
   disabled(path.params.length, { when: whenIsNotOwn });
   disabled(path.params.height, { when: whenIsNotOwn });
   disabled(path.params.width, { when: whenIsNotOwn });

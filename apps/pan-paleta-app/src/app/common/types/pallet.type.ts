@@ -18,8 +18,6 @@ export namespace Pallet {
     color: string;
     weight: number;
     volume: number;
-
-    // Original dimensions
     originalWidth: number;
     originalHeight: number;
     originalLength: number;
