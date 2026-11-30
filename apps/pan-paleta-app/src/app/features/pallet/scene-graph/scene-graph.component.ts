@@ -1,6 +1,6 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, computed, effect, inject } from '@angular/core';
 import { NgtsOrbitControls, type NgtsOrbitControlsOptions } from 'angular-three-soba/controls';
-// import { NgtsBounds } from 'angular-three-soba/staging';
+import { NgtsBounds } from 'angular-three-soba/staging';
 import { PackageService } from '../../../common/services';
 import { BoxShapeComponent, CargoFillingBorderComponent, PalletShapeComponent } from '../ui';
 
@@ -14,6 +14,7 @@ import { BoxShapeComponent, CargoFillingBorderComponent, PalletShapeComponent } 
     CargoFillingBorderComponent,
     PalletShapeComponent,
     NgtsOrbitControls,
+    NgtsBounds,
   ],
 })
 export class SceneGraphComponent {
@@ -24,13 +25,11 @@ export class SceneGraphComponent {
 
   protected readonly orbitControlOptions: Partial<NgtsOrbitControlsOptions> = {
     maxPolarAngle: Math.PI / 2,
+    makeDefault: true,
   };
   constructor() {
     effect(() => {
       console.log(this.packageService.palletState()?.placed);
     });
   }
-
-  // protected readonly boundOptions = { fit: true };
-  // protected readonly intensity = { intensity: 0.5 };
 }

@@ -11,7 +11,7 @@ import type { Package } from '../../../../common/types';
 })
 export class CargoFillingBorderComponent {
   readonly color = input.required<Partial<NgtsLineOptions>, string>({
-    transform: (color) => ({ color }),
+    transform: (color) => ({ color, dashed: true }),
   });
   readonly pointsData = input.required<[number, number, number][][], Package.PalletData>({
     transform: ({ cargoHeight, params }) => [

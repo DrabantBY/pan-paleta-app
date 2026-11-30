@@ -1,24 +1,26 @@
-<ngt-group>
-  @let palletData = pallet(); @if(palletData) {
-  <pal-pallet-shape
-    [palletData]="palletData"
-    palletColor="gold"
-  />
+<ngts-bounds [options]="{ fit: true, clip: true, observe: true }">
+  <ngt-group>
+    @let palletData = pallet(); @if(palletData) {
+    <pal-pallet-shape
+      [palletData]="palletData"
+      palletColor="gold"
+    />
 
-  <pal-cargo-filling-border
-    [pointsData]="palletData"
-    color="red"
-  />
+    <pal-cargo-filling-border
+      [pointsData]="palletData"
+      color="red"
+    />
 
-  @for (box of boxes(); track box.id) {
+    @for (box of boxes(); track box.id) {
 
-  <pal-box-shape
-    [box]="box"
-    [palletParams]="palletData.params"
-  />
+    <pal-box-shape
+      [box]="box"
+      [palletParams]="palletData.params"
+    />
 
-  } }
-</ngt-group>
+    } }
+  </ngt-group>
+</ngts-bounds>
 
 <ngts-orbit-controls [options]="orbitControlOptions" />
 <ngt-ambient-light [intensity]="0.5" />
