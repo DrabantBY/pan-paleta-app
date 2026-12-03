@@ -6,7 +6,6 @@ import { SceneGraphComponent } from '../scene-graph/scene-graph.component';
   selector: 'pal-pallet-shell',
   templateUrl: './pallet-shell.component.html',
   styleUrl: './pallet-shell.component.scss',
-
   imports: [NgtCanvas, SceneGraphComponent],
 })
 export class PalletShellComponent {}

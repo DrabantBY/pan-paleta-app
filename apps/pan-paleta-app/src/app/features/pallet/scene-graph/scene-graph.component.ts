@@ -1,13 +1,23 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, computed, effect, inject } from '@angular/core';
+import {
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  computed,
+  effect,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { NgtsOrbitControls, type NgtsOrbitControlsOptions } from 'angular-three-soba/controls';
-import { NgtsBounds } from 'angular-three-soba/staging';
+import { NgtsBounds, type NgtsBoundsOptions } from 'angular-three-soba/staging';
 import { PackageService } from '../../../common/services';
-import { BoxShapeComponent, CargoFillingBorderComponent, PalletShapeComponent } from '../ui';
+import {
+  BoxShapeComponent,
+  CargoFillingBorderComponent,
+  PalletShapeComponent,
+} from '../components';
 
 @Component({
   selector: 'pal-scene-graph',
   templateUrl: './scene-graph.component.html',
-  styleUrl: './scene-graph.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [
     BoxShapeComponent,
@@ -19,17 +29,28 @@ import { BoxShapeComponent, CargoFillingBorderComponent, PalletShapeComponent } 
 })
 export class SceneGraphComponent {
   private readonly packageService = inject(PackageService);
-
-  protected readonly boxes = computed(() => this.packageService.palletState()?.placed ?? []);
-  protected readonly pallet = computed(() => this.packageService.palletState()?.pallet);
+  private readonly ngtsBounds = viewChild.required<NgtsBounds>(NgtsBounds);
 
   protected readonly orbitControlOptions: Partial<NgtsOrbitControlsOptions> = {
     maxPolarAngle: Math.PI / 2,
     makeDefault: true,
   };
+
+  protected readonly boundsOptions: Partial<NgtsBoundsOptions> = {
+    fit: true,
+    clip: true,
+    observe: true,
+    maxDuration: 1,
+  };
+
+  protected readonly boxes = computed(() => this.packageService.palletState()?.placed ?? []);
+  protected readonly pallet = computed(() => this.packageService.palletState()?.pallet);
+
   constructor() {
     effect(() => {
-      console.log(this.packageService.palletState()?.placed);
+      requestAnimationFrame(() => {
+        this.ngtsBounds().refresh().fit();
+      });
     });
   }
 }
