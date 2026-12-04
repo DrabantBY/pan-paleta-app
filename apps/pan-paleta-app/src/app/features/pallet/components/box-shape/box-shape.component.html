@@ -1,3 +1,5 @@
-<ngts-rounded-box [options]="roundedBoxOptions()">
-  <ngt-mesh-standard-material [color]="box().color" />
+@for (box of boxOptions(); track $index) {
+<ngts-rounded-box [options]="box.options">
+  <ngt-mesh-standard-material [color]="box.color" />
 </ngts-rounded-box>
+}

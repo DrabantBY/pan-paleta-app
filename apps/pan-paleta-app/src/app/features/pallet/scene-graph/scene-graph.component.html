@@ -1,6 +1,6 @@
+@let palletData = pallet(); @if(palletData) {
 <ngts-bounds [options]="boundsOptions">
   <ngt-group>
-    @let palletData = pallet(); @if(palletData) {
     <pal-pallet-shape
       [palletData]="palletData"
       palletColor="gold"
@@ -11,14 +11,13 @@
       color="red"
     />
 
-    @for (box of boxes(); track box.id) {
     <pal-box-shape
-      [box]="box"
-      [palletParams]="palletData.params"
+      [boxes]="boxes()"
+      [pallet]="palletData"
     />
-    } }
   </ngt-group>
 </ngts-bounds>
+}
 
 <ngt-ambient-light [intensity]="0.5" />
 <ngts-orbit-controls [options]="orbitControlOptions" />

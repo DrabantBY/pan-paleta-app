@@ -1,31 +1,25 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, input } from '@angular/core';
-import { NgtsRoundedBox, type NgtsRoundedBoxOptions } from 'angular-three-soba/abstractions';
+import { NgtsInstance, NgtsInstances } from 'angular-three-soba/performances';
 import { PALLET_SHAPE } from '../../../../common/const';
-import type { Package } from '../../../../common/types';
+import type { InstanceOptions, Package } from '../../../../common/types';
 
 @Component({
   selector: 'pal-pallet-shape',
   templateUrl: './pallet-shape.component.html',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [NgtsRoundedBox],
+  imports: [NgtsInstance, NgtsInstances],
 })
 export class PalletShapeComponent {
-  readonly palletData = input.required<Partial<NgtsRoundedBoxOptions>[], Package.PalletData>({
+  readonly palletColor = input.required<string>();
+  readonly palletData = input.required<InstanceOptions[], Package.PalletData>({
     transform: ({ type, params }) => PALLET_SHAPE[type] ?? this.buildOwnPalletOptions(params),
   });
-  readonly palletColor = input.required<string>();
 
-  private buildOwnPalletOptions({
-    width,
-    height,
-    length: depth,
-  }: Package.Params): Partial<NgtsRoundedBoxOptions>[] {
+  private buildOwnPalletOptions({ width, height, length }: Package.Params): InstanceOptions[] {
     return [
       {
-        width,
-        height,
-        depth,
         position: [0, -height / 2, 0],
+        scale: [width, height, length],
       },
     ];
   }

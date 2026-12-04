@@ -29,7 +29,7 @@ import {
 })
 export class SceneGraphComponent {
   private readonly packageService = inject(PackageService);
-  private readonly ngtsBounds = viewChild.required<NgtsBounds>(NgtsBounds);
+  private readonly ngtsBounds = viewChild<NgtsBounds>(NgtsBounds);
 
   protected readonly orbitControlOptions: Partial<NgtsOrbitControlsOptions> = {
     maxPolarAngle: Math.PI / 2,
@@ -49,7 +49,7 @@ export class SceneGraphComponent {
   constructor() {
     effect(() => {
       requestAnimationFrame(() => {
-        this.ngtsBounds().refresh().fit();
+        this.ngtsBounds()?.refresh().fit();
       });
     });
   }
