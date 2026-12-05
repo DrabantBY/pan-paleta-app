@@ -5,6 +5,7 @@
   "scripts": {
     "serve": "nx serve pan-paleta-app",
     "build": "nx build pan-paleta-app",
+    "prod": "nx build pan-paleta-app --configuration=production --base-href=/pan-paleta-app/",
     "graph": "nx show project pan-paleta-app",
     "biome": "biome check --write",
     "test": "nx test pan-paleta-app",
