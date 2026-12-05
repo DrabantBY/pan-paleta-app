@@ -1,0 +1,61 @@
+import {
+  booleanAttribute,
+  Component,
+  effect,
+  input,
+  model,
+  output,
+  viewChild,
+} from '@angular/core';
+import type {
+  DisabledReason,
+  FormValueControl,
+  ValidationError,
+  WithOptionalFieldTree,
+} from '@angular/forms/signals';
+import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
+
+@Component({
+  selector: 'pal-input-field-number',
+  templateUrl: './input-field-number.component.html',
+  styleUrl: './input-field-number.component.scss',
+  imports: [MatFormField, MatError, MatLabel, MatInput, MatSuffix],
+})
+export class InputFieldNumberComponent implements FormValueControl<number | undefined> {
+  private readonly matInputRef = viewChild.required(MatInput);
+
+  readonly value = model<number | undefined>();
+
+  readonly name = input<string>('');
+  readonly label = input<string>();
+  readonly textSuffix = input<string>();
+
+  readonly touched = input<boolean, unknown>(false, { transform: booleanAttribute });
+  readonly readonly = input<boolean, unknown>(false, { transform: booleanAttribute });
+  readonly invalid = input<boolean, unknown>(false, { transform: booleanAttribute });
+  readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
+  readonly required = input<boolean, unknown>(false, { transform: booleanAttribute });
+  readonly dirty = input<boolean, unknown>(false, { transform: booleanAttribute });
+  readonly pending = input<boolean, unknown>(false, { transform: booleanAttribute });
+
+  readonly pattern = input<readonly RegExp[]>([]);
+  readonly errors = input<readonly WithOptionalFieldTree<ValidationError>[]>([]);
+  readonly disabledReasons = input<readonly WithOptionalFieldTree<DisabledReason>[]>([]);
+
+  readonly touch = output<void>();
+
+  constructor() {
+    effect(() => {
+      this.matInputRef().errorState = this.invalid() && this.touched();
+      this.matInputRef().stateChanges.next();
+    });
+  }
+
+  protected emitInputEvent(event: Event): void {
+    this.value.set((event.target as HTMLInputElement).valueAsNumber);
+  }
+
+  protected emitTouchEvent(): void {
+    this.touch.emit();
+  }
+}

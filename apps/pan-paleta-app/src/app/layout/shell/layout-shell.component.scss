@@ -1,0 +1,44 @@
+@use "../../../styles/mixins" as mixin;
+
+:host {
+  min-block-size: 100%;
+  display: flex;
+
+  mat-sidenav {
+    inline-size: 20rem;
+
+    border-right: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 0;
+
+    @include mixin.laptop-screen {
+      inline-size: 5.5rem;
+    }
+  }
+
+  mat-sidenav-container {
+    flex-grow: 1;
+    display: flex;
+  }
+
+  mat-sidenav-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+
+    & > main {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      margin-inline: 1rem;
+    }
+  }
+
+  main + mat-divider {
+    margin-block-start: 0.5rem;
+  }
+
+  mat-divider:has(+ main) {
+    margin-block-end: 0.5rem;
+  }
+
+}

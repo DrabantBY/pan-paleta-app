@@ -1,0 +1,10 @@
+<button
+  matIconButton
+  type="button"
+  matTooltipPosition="above"
+  [matTooltip]="tooltipText()"
+  [disabled]="disabled()"
+  (click)="emitClickEvent()"
+>
+  <mat-icon [svgIcon]="icon()" />
+</button>

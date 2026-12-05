@@ -1,0 +1,14 @@
+:host {
+  mat-label {
+    text-transform: uppercase;
+  }
+
+  mat-form-field {
+    inline-size: 100%;
+  }
+
+  mat-icon[matPrefix] {
+    padding-inline-start: 0;
+    padding-inline-end: 0.25rem;
+  }
+}

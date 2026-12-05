@@ -1,0 +1,8 @@
+@let instanceOptions = palletData();
+<ngts-instances [options]="{ limit: instanceOptions.length }">
+  <ngt-box-geometry />
+  <ngt-mesh-standard-material [color]="palletColor()" />
+  @for (options of instanceOptions; track $index) {
+  <ngts-instance [options]="options" />
+  }
+</ngts-instances>

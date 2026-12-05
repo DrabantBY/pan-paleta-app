@@ -1,0 +1,19 @@
+<pal-params-form-field [formValue]="formValue().params">
+  <mat-form-field>
+    <mat-label>TYPE</mat-label>
+    <mat-select
+      [formField]="formValue().type"
+      (selectionChange)="changePalletType($event)"
+    >
+      @for(type of PACKAGE_TYPES; track type) {
+      <mat-option [value]="type"> {{ type }} </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <pal-input-field-number
+    label="cargo"
+    textSuffix="cm"
+    [formField]="formValue().cargoHeight"
+  />
+</pal-params-form-field>

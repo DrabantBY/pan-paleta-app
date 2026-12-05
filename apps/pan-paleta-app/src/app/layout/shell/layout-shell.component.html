@@ -1,0 +1,22 @@
+<mat-sidenav-container>
+  <mat-sidenav
+    [(opened)]="menuState"
+    [mode]="mode()"
+    [autoFocus]="false"
+  >
+    @if (isMobile()) { @defer(when isMobile()) {
+    <pal-main-nav-mobile [(menuStateModel)]="menuState" />
+    } } @else { @defer(when !isMobile()) {
+    <pal-main-nav-laptop />
+    } }
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <pal-layout-header [(menuStateModel)]="menuState" />
+    <mat-divider />
+    <main>
+      <ng-content />
+    </main>
+    <mat-divider />
+    <pal-layout-footer />
+  </mat-sidenav-content>
+</mat-sidenav-container>

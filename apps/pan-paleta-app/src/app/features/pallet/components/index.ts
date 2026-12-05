@@ -1,0 +1,3 @@
+export * from './box-shape/box-shape.component';
+export * from './cargo-filling-border/cargo-filling-border.component';
+export * from './pallet-shape/pallet-shape.component';

@@ -1,0 +1,55 @@
+:host {
+  mat-toolbar + mat-divider {
+    margin-block-end: 0.5rem;
+  }
+
+  li + li {
+    margin-block-start: 1rem;
+  }
+
+  a {
+    inline-size: 5rem;
+    display: grid;
+    place-items: center;
+    row-gap: 0.25rem;
+    margin-inline: auto;
+
+    & > .icon {
+      block-size: 2rem;
+      inline-size: 3.5rem;
+      display: grid;
+      place-items: center;
+      border-radius: var(--mat-sys-corner-large);
+      transition: background 0.3s ease;
+    }
+
+    & > .label {
+      max-inline-size: 100%;
+      padding-inline: 0.25rem;
+      font-size: var(--mat-sys-body-medium-font);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &.active {
+      color: var(--mat-sys-on-secondary-container);
+      & > .icon {
+        background-color: var(--mat-sys-secondary-container);
+      }
+      & > .label {
+        font-weight: 500;
+      }
+    }
+
+    &:not(.active):hover {
+      color: var(--mat-sys-on-surface-variant);
+      & > .icon {
+        background-color: var(--mat-sys-surface-variant);
+      }
+      & > .label {
+        font-weight: 500;
+      }
+    }
+  }
+}

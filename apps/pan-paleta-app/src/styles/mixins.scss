@@ -1,0 +1,5 @@
+@mixin laptop-screen() {
+  @media (min-width: 599.99px) {
+    @content
+  }
+}

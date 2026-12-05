@@ -1,0 +1,21 @@
+<mat-toolbar />
+
+<mat-divider />
+
+<nav>
+  <ul>
+    @for(link of navLinks; track link.label) {
+    <li>
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="active"
+      >
+        <span class="icon">
+          <mat-icon [svgIcon]="link.icon" />
+        </span>
+        <span class="label"> {{ link.label }} </span>
+      </a>
+    </li>
+    }
+  </ul>
+</nav>

@@ -1,0 +1,112 @@
+<form
+  [formRoot]="packageForm"
+  (reset)="resetForm($event)"
+>
+  <fieldset name="layout">
+    <legend>Layout</legend>
+    <pal-input-field-string
+      label="name"
+      [formField]="packageForm.name"
+    />
+    <pal-input-field-indent
+      label="description"
+      [formField]="packageForm.description"
+    />
+
+    <div class="fieldset-actions">
+      <pal-form-action
+        tooltipText="Reset layout"
+        icon="tab-none"
+        [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
+        (clickEvent)="resetLayout()"
+      />
+    </div>
+  </fieldset>
+
+  <fieldset name="pallet">
+    <legend>Pallet</legend>
+    <pal-pallet-form-field [formValue]="packageForm.pallet" />
+
+    <div class="fieldset-actions">
+      <pal-form-action
+        tooltipText="Reset pallet"
+        icon="tab-none"
+        [disabled]="!packageForm.pallet().dirty()"
+        (clickEvent)="resetPallet()"
+      />
+    </div>
+  </fieldset>
+
+  <fieldset name="boxes">
+    <legend>Boxes</legend>
+    @for(box of packageInitialModel().boxes; track $index) {
+    <pal-box-form-field [formValue]="packageForm.boxes[$index]">
+      <div class="box-actions">
+        <pal-form-action
+          icon="tab-close"
+          class="delete-btn"
+          tooltipText="Delete box"
+          (clickEvent)="deleteBoxField($index)"
+        />
+
+        <pal-form-action
+          icon="tab-none"
+          tooltipText="Reset box"
+          [disabled]="!packageForm.boxes[$index]().dirty()"
+          (clickEvent)="resetBoxField($index)"
+        />
+      </div>
+    </pal-box-form-field>
+    <mat-divider />
+    } @empty {
+    <mat-error>{{packageForm.boxes().errors()[0].message}}</mat-error>
+    }
+
+    <div class="fieldset-actions">
+      <pal-form-action
+        icon="tab-add"
+        class="insert-btn"
+        tooltipText="Insert box"
+        (clickEvent)="insertBoxField()"
+      />
+
+      <pal-form-action
+        icon="tab-close"
+        class="delete-btn"
+        tooltipText="Delete all boxes"
+        [disabled]="packageForm.boxes.length === 0"
+        (clickEvent)="deleteBoxFields()"
+      />
+
+      <pal-form-action
+        icon="tab-none"
+        tooltipText="Reset all boxes"
+        [disabled]="!packageForm.boxes().dirty()"
+        (clickEvent)="resetBoxFields()"
+      />
+    </div>
+  </fieldset>
+
+  <div class="form-actions">
+    <button
+      class="reset-btn"
+      type="reset"
+      matFab
+      extended
+      [disabled]="disableReset()"
+    >
+      <mat-icon svgIcon="tab-none" />
+      Reset
+    </button>
+
+    <button
+      class="submit-btn"
+      type="submit"
+      matFab
+      extended
+    >
+      <mat-icon svgIcon="tab-check" />
+      Submit
+    </button>
+  </div>
+</form>

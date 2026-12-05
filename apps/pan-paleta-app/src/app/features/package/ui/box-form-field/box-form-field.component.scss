@@ -1,0 +1,19 @@
+@use '../../../../../styles/mixins' as mixin;
+
+:host {
+  .box-title {
+    display: grid;
+    align-items: end;
+    column-gap: 0.5rem;
+
+    @include mixin.laptop-screen {
+      grid-template-columns: 1fr 3fr;
+    }
+  }
+
+  .box-body {
+    display: flex;
+    column-gap: 0.5rem;
+  }
+
+}

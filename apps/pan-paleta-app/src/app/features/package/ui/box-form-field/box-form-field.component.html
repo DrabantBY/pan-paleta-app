@@ -1,0 +1,21 @@
+<div class="box-title">
+  <pal-input-field-string
+    label="name"
+    [formField]="formValue().name"
+  />
+
+  <pal-input-field-indent
+    label="description"
+    [formField]="formValue().description"
+  />
+</div>
+
+<div class="box-body">
+  <pal-params-form-field [formValue]="formValue().params">
+    <pal-input-field-color
+      label="color"
+      [formField]="formValue().color"
+    />
+  </pal-params-form-field>
+  <ng-content />
+</div>

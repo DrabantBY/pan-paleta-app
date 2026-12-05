@@ -1,0 +1,9 @@
+<ngts-segments [options]="{ lineWidth: 1, limit: 10, dashed: true }">
+  @for (points of pointsData(); track $index) {
+  <ngts-segment
+    [start]="points.start"
+    [end]="points.end"
+    [color]="color()"
+  />
+  }
+</ngts-segments>
