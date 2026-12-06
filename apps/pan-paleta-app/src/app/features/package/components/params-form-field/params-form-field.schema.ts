@@ -4,12 +4,12 @@ import type { Package } from '../../../../common/types';
 const errorData = { kind: 'positiveNumber', message: 'Only positive number' };
 
 export const paramsFormFieldInitialValue = {
-  length: 50,
-  height: 10,
-  width: 20,
+  length: 53,
+  height: 40,
+  width: 36,
   weight: 1,
   volume: 0,
-  amount: 1,
+  amount: 18,
 };
 
 export const paramsFormFieldSchema = (path: SchemaPathTree<Package.Params>) => {
