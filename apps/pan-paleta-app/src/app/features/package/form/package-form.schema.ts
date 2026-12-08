@@ -11,7 +11,7 @@ import {
   boxFormFieldSchema,
   palletFormFieldInitialValue,
   palletFormFieldSchema,
-} from '../ui';
+} from '../components';
 
 export const packageFormInitialValue = {
   name: '',

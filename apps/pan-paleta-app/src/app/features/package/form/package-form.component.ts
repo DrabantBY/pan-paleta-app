@@ -16,7 +16,11 @@ import {
   InputFieldStringComponent,
 } from '../../../common/ui';
 import { randomHexColor } from '../../../common/utils';
-import { BoxFormFieldComponent, boxFormFieldInitialValue, PalletFormFieldComponent } from '../ui';
+import {
+  BoxFormFieldComponent,
+  boxFormFieldInitialValue,
+  PalletFormFieldComponent,
+} from '../components';
 import { packageFormInitialValue, packageFormSchema } from './package-form.schema';
 
 @Component({

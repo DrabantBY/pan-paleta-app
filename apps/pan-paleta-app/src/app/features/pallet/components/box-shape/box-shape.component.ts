@@ -1,7 +1,7 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, computed, input } from '@angular/core';
 import type { NgtsRoundedBoxOptions } from 'angular-three-soba/abstractions';
 import { NgtsRoundedBox } from 'angular-three-soba/abstractions';
-import type { Package, Pallet } from '../../../../common/types';
+import type { Package } from '../../../../common/types';
 
 @Component({
   selector: 'pal-box-shape',
@@ -10,7 +10,7 @@ import type { Package, Pallet } from '../../../../common/types';
   imports: [NgtsRoundedBox],
 })
 export class BoxShapeComponent {
-  readonly boxes = input.required<Pallet.Placement[]>();
+  readonly boxes = input.required<Package.BoxShape[]>();
   readonly pallet = input.required<Package.PalletData>();
 
   protected readonly boxOptions = computed<
