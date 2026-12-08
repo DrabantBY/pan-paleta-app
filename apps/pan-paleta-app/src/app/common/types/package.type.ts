@@ -17,6 +17,12 @@ export namespace Package {
     pallet: PalletData;
   }
 
+  export interface PalletData {
+    type: PalletType;
+    cargoHeight: number;
+    params: Params;
+  }
+
   export interface BoxData {
     name: string;
     description: string;
@@ -24,9 +30,23 @@ export namespace Package {
     params: Params;
   }
 
-  export interface PalletData {
-    type: PalletType;
-    cargoHeight: number;
-    params: Params;
+  export interface BoxOrientation {
+    w: number;
+    h: number;
+    l: number;
+  }
+
+  export interface Space extends BoxOrientation {
+    x: number;
+    y: number;
+    z: number;
+  }
+
+  export interface BoxShape extends Space, BoxData {}
+
+  export interface Result {
+    pallet: PalletData;
+    placed: BoxShape[];
+    unplaced: BoxData[];
   }
 }
