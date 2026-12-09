@@ -11,6 +11,7 @@ import {
 } from '@angular/material/list';
 import { MatToolbar } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { LogoComponent } from '../../common/ui';
 import { NAV_LINKS } from '../const';
 
 @Component({
@@ -29,6 +30,7 @@ import { NAV_LINKS } from '../const';
     MatToolbar,
     RouterLink,
     RouterLinkActive,
+    LogoComponent,
   ],
 })
 export class MainNavMobileComponent {
