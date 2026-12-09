@@ -62,7 +62,7 @@ interface Start {
   lengthUsed: number;
 }
 
-@Service({autoProvided: false})
+@Service({ autoProvided: false })
 export class PackageService {
   calculate({ pallet, boxes }: Package.FormData): Package.Result {
     const swap = pallet.params.width > pallet.params.length;

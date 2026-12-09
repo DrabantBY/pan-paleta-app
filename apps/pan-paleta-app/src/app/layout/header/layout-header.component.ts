@@ -7,7 +7,6 @@ import { BreakpointService } from '@libs/services';
 @Component({
   selector: 'pal-layout-header',
   templateUrl: './layout-header.component.html',
-  styleUrl: './layout-header.component.scss',
   imports: [MatToolbar, MatIconButton, MatIcon],
 })
 export class LayoutHeaderComponent {
