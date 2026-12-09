@@ -1,13 +1,7 @@
-import {
-  Component,
-  CUSTOM_ELEMENTS_SCHEMA,
-  effect,
-  inject,
-  viewChild,
-} from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, effect, inject, viewChild } from '@angular/core';
 import { NgtsOrbitControls, type NgtsOrbitControlsOptions } from 'angular-three-soba/controls';
 import { NgtsBounds, type NgtsBoundsOptions } from 'angular-three-soba/staging';
-import {  PackageStoreService } from '../../../common/services';
+import { PackageStoreService } from '../../../common/services';
 import {
   BoxShapeComponent,
   CargoFillingBorderComponent,

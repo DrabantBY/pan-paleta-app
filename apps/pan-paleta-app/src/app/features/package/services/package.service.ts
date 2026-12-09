@@ -1,5 +1,5 @@
 import { Service } from '@angular/core';
-import type { Package } from '../types';
+import type { Package } from '../../../common/types';
 
 interface Source {
   box: Package.BoxData;
@@ -62,7 +62,7 @@ interface Start {
   lengthUsed: number;
 }
 
-@Service()
+@Service({autoProvided: false})
 export class PackageService {
   calculate({ pallet, boxes }: Package.FormData): Package.Result {
     const swap = pallet.params.width > pallet.params.length;
