@@ -4,15 +4,9 @@ import {
   type SchemaPathTree,
   validate,
 } from '@angular/forms/signals';
-import { PALLET_PARAMS, PALLET_TYPE } from '../../../../common/const';
+import { PALLET_TYPE } from '../../../../common/const';
 import type { Package } from '../../../../common/types';
 import { paramsFormFieldSchema } from '../params-form-field/params-form-field.schema';
-
-export const palletFormFieldInitialValue: Package.PalletData = {
-  type: PALLET_TYPE.EUR,
-  cargoHeight: 190,
-  params: PALLET_PARAMS[PALLET_TYPE.EUR],
-};
 
 const errorData = { kind: 'positiveNumber', message: 'Only positive number' };
 

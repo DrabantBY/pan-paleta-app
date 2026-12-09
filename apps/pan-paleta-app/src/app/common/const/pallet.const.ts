@@ -47,6 +47,12 @@ export const PALLET_PARAMS: Record<PalletType, Package.Params> = {
   },
 };
 
+export const PALLET_INITIAL_VALUE: Package.PalletData = {
+  type: PALLET_TYPE.EUR,
+  cargoHeight: 0,
+  params: PALLET_PARAMS[PALLET_TYPE.EUR],
+};
+
 export const PALLET_SHAPE: Partial<Record<PalletType, InstanceOptions[]>> = {
   [PALLET_TYPE.EUR]: [
     { position: [0, -1, 0], scale: [14.5, 2, 120] },
