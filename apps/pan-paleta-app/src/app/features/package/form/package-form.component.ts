@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, injectAsync, signal } from '@angular/core';
 import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signals';
 import { MatFabButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -7,7 +7,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatError } from '@angular/material/input';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { PackageService } from '../../../common/services';
+import { PackageStoreService } from '../../../common/services';
 import type { Package } from '../../../common/types';
 import {
   ConfirmDialogComponent,
@@ -21,12 +21,14 @@ import {
   boxFormFieldInitialValue,
   PalletFormFieldComponent,
 } from '../components';
+import { PackageService } from '../services';
 import { packageFormInitialValue, packageFormSchema } from './package-form.schema';
 
 @Component({
   selector: 'pal-package-form',
   templateUrl: './package-form.component.html',
   styleUrl: './package-form.component.scss',
+  providers: [PackageService],
   imports: [
     FormField,
     FormRoot,
@@ -44,7 +46,10 @@ import { packageFormInitialValue, packageFormSchema } from './package-form.schem
 export class PackageFormComponent {
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
-  private readonly packageService = inject(PackageService);
+  private readonly lazyPackageService = injectAsync(() =>
+    import('../services').then((s) => s.PackageService),
+  );
+  private readonly packageStoreService = inject(PackageStoreService);
 
   protected readonly packageInitialModel = signal<Package.FormData>(packageFormInitialValue);
 
@@ -122,7 +127,9 @@ export class PackageFormComponent {
   }
 
   private async submitForm(form: FieldTree<Package.FormData>): Promise<void> {
-    this.packageService.setPalletState(form().value());
+    const packageService = await this.lazyPackageService();
+    const data = packageService.calculate(form().value());
+    this.packageStoreService.setPalletStore(data);
     this.router.navigate(['/pallet']);
   }
 
