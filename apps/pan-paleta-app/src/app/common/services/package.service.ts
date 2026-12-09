@@ -1,4 +1,4 @@
-import { Service, signal } from '@angular/core';
+import { Service } from '@angular/core';
 import type { Package } from '../types';
 
 interface Source {
@@ -64,14 +64,7 @@ interface Start {
 
 @Service()
 export class PackageService {
-  private readonly state = signal<Package.Result | null>(null);
-  readonly palletState = this.state.asReadonly();
-
-  setPalletState(data: Package.FormData): void {
-    this.state.set(this.calculate(data));
-  }
-
-  private calculate({ pallet, boxes }: Package.FormData): Package.Result {
+  calculate({ pallet, boxes }: Package.FormData): Package.Result {
     const swap = pallet.params.width > pallet.params.length;
     const floor: Package.Space = {
       x: 0,

@@ -7,7 +7,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatError } from '@angular/material/input';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { PackageService } from '../../../common/services';
+import { PackageService, PackageStoreService } from '../../../common/services';
 import type { Package } from '../../../common/types';
 import {
   ConfirmDialogComponent,
@@ -45,6 +45,7 @@ export class PackageFormComponent {
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
   private readonly packageService = inject(PackageService);
+  private readonly packageStoreService = inject(PackageStoreService);
 
   protected readonly packageInitialModel = signal<Package.FormData>(packageFormInitialValue);
 
@@ -122,7 +123,8 @@ export class PackageFormComponent {
   }
 
   private async submitForm(form: FieldTree<Package.FormData>): Promise<void> {
-    this.packageService.setPalletState(form().value());
+    const data = this.packageService.calculate(form().value());
+    this.packageStoreService.setPalletStore(data);
     this.router.navigate(['/pallet']);
   }
 
