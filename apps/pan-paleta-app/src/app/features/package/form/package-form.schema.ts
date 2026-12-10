@@ -6,19 +6,7 @@ import {
   validateTree,
 } from '@angular/forms/signals';
 import type { Package } from '../../../common/types';
-import {
-  boxFormFieldInitialValue,
-  boxFormFieldSchema,
-  palletFormFieldInitialValue,
-  palletFormFieldSchema,
-} from '../components';
-
-export const packageFormInitialValue = {
-  name: '',
-  description: '',
-  boxes: [{ ...boxFormFieldInitialValue }],
-  pallet: palletFormFieldInitialValue,
-};
+import { boxFormFieldSchema, palletFormFieldSchema } from '../components';
 
 export const packageFormSchema = ({ pallet, boxes }: SchemaPathTree<Package.FormData>) => {
   palletFormFieldSchema(pallet);

@@ -1,7 +1,8 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, effect, inject, viewChild } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, effect, input, viewChild } from '@angular/core';
 import { NgtsOrbitControls, type NgtsOrbitControlsOptions } from 'angular-three-soba/controls';
 import { NgtsBounds, type NgtsBoundsOptions } from 'angular-three-soba/staging';
-import { PackageStoreService } from '../../../common/services';
+import type { Package } from '../../../common/types';
+
 import {
   BoxShapeComponent,
   CargoFillingBorderComponent,
@@ -21,8 +22,10 @@ import {
   ],
 })
 export class SceneGraphComponent {
-  private readonly packageStoreService = inject(PackageStoreService);
   private readonly ngtsBounds = viewChild<NgtsBounds>(NgtsBounds);
+
+  readonly palletData = input.required<Package.PalletData>();
+  readonly placedBoxes = input.required<Package.BoxShape[]>();
 
   protected readonly orbitControlOptions: Partial<NgtsOrbitControlsOptions> = {
     maxPolarAngle: Math.PI / 2,
@@ -35,9 +38,6 @@ export class SceneGraphComponent {
     observe: true,
     maxDuration: 1,
   };
-
-  protected readonly boxes = this.packageStoreService.packageBoxes;
-  protected readonly pallet = this.packageStoreService.packagePallet;
 
   constructor() {
     effect(() => {

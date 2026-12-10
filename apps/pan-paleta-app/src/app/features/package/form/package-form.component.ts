@@ -1,4 +1,4 @@
-import { Component, computed, inject, injectAsync, signal } from '@angular/core';
+import { Component, computed, inject, injectAsync, linkedSignal } from '@angular/core';
 import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signals';
 import { MatFabButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -7,6 +7,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatError } from '@angular/material/input';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { BOX_INITIAL_VALUE, PACKAGE_INITIAL_VALUE } from '../../../common/const';
 import { PackageStoreService } from '../../../common/services';
 import type { Package } from '../../../common/types';
 import {
@@ -16,13 +17,9 @@ import {
   InputFieldStringComponent,
 } from '../../../common/ui';
 import { randomHexColor } from '../../../common/utils';
-import {
-  BoxFormFieldComponent,
-  boxFormFieldInitialValue,
-  PalletFormFieldComponent,
-} from '../components';
+import { BoxFormFieldComponent, PalletFormFieldComponent } from '../components';
 import { PackageService } from '../services';
-import { packageFormInitialValue, packageFormSchema } from './package-form.schema';
+import { packageFormSchema } from './package-form.schema';
 
 @Component({
   selector: 'pal-package-form',
@@ -51,7 +48,9 @@ export class PackageFormComponent {
   );
   private readonly packageStoreService = inject(PackageStoreService);
 
-  protected readonly packageInitialModel = signal<Package.FormData>(packageFormInitialValue);
+  protected readonly packageInitialModel = linkedSignal<Package.FormData>(
+    this.packageStoreService.packageInitial,
+  );
 
   protected readonly packageForm = form(this.packageInitialModel, packageFormSchema, {
     submission: {
@@ -67,7 +66,7 @@ export class PackageFormComponent {
       boxes: [
         ...prev.boxes,
         {
-          ...boxFormFieldInitialValue,
+          ...BOX_INITIAL_VALUE,
           color: randomHexColor(),
         },
       ],
@@ -97,12 +96,12 @@ export class PackageFormComponent {
   }
 
   protected resetLayout(): void {
-    this.packageForm.description().reset(packageFormInitialValue.description);
-    this.packageForm.name().reset(packageFormInitialValue.name);
+    this.packageForm.description().reset(PACKAGE_INITIAL_VALUE.description);
+    this.packageForm.name().reset(PACKAGE_INITIAL_VALUE.name);
   }
 
   protected resetPallet(): void {
-    this.packageForm.pallet().reset(packageFormInitialValue.pallet);
+    this.packageForm.pallet().reset(PACKAGE_INITIAL_VALUE.pallet);
   }
 
   protected resetBoxFields(): void {
@@ -110,26 +109,28 @@ export class PackageFormComponent {
       .boxes()
       .value()
       .map(() => ({
-        ...boxFormFieldInitialValue,
+        ...BOX_INITIAL_VALUE,
       }));
     this.packageForm.boxes().reset(initialValues);
   }
 
   protected resetBoxField(index: number): void {
     const controlField = this.packageForm.boxes[index]();
-    controlField.controlValue.update((prev) => ({ ...prev, ...boxFormFieldInitialValue }));
+    controlField.controlValue.update((prev) => ({ ...prev, ...BOX_INITIAL_VALUE }));
     controlField.reset();
   }
 
   protected resetForm(event: Event): void {
     event.preventDefault();
-    this.packageForm().reset(packageFormInitialValue);
+    this.packageForm().reset(PACKAGE_INITIAL_VALUE);
   }
 
   private async submitForm(form: FieldTree<Package.FormData>): Promise<void> {
+    const formData = form().value();
+    this.packageStoreService.setPackageValue(formData);
     const packageService = await this.lazyPackageService();
-    const data = packageService.calculate(form().value());
-    this.packageStoreService.setPalletStore(data);
+    const packageResult = packageService.calculate(formData);
+    this.packageStoreService.setPackageState(packageResult);
     this.router.navigate(['/pallet']);
   }
 

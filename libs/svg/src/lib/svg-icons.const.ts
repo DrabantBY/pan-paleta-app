@@ -1,4 +1,5 @@
 export const SVG_ICONS = [
+  'package',
   'pallet',
   'box-edit',
   'copyright',
@@ -10,4 +11,5 @@ export const SVG_ICONS = [
   'tab-none',
   'tab-check',
   'color',
+  'logo',
 ] as const;

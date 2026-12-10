@@ -11,12 +11,12 @@ import type { Package } from '../../../../common/types';
 })
 export class BoxShapeComponent {
   readonly boxes = input.required<Package.BoxShape[]>();
-  readonly pallet = input.required<Package.PalletData>();
+  readonly palletData = input.required<Package.PalletData>();
 
   protected readonly boxOptions = computed<
     { options: Partial<NgtsRoundedBoxOptions>; color: string }[]
   >(() => {
-    const { width: palletWidth, length: palletLength } = this.pallet().params;
+    const { width: palletWidth, length: palletLength } = this.palletData().params;
 
     return this.boxes().map(({ w: width, h: height, l: depth, x, y, z, color }) => ({
       options: {

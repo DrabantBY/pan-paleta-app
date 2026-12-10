@@ -3,6 +3,10 @@
     padding-inline: 1rem;
   };
 
+  mat-toolbar {
+    justify-content: space-between;
+  }
+
   mat-toolbar + mat-divider {
     margin-block-end: 0.5rem;
   }

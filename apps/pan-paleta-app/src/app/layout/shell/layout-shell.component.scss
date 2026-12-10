@@ -1,9 +1,8 @@
 @use "../../../styles/mixins" as mixin;
 
 :host {
-  min-block-size: 100%;
   display: flex;
-
+  min-block-size: 100%;
   mat-sidenav {
     inline-size: 20rem;
 
