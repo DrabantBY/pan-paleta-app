@@ -1,4 +1,15 @@
 :host {
-  display: block;
+  display: flex;
+  flex-grow: 1;
+  flex-basis: 0;
+  min-block-size: 0;
+}
+
+.canvas-shell {
   block-size: 100%;
+  flex-grow: 1;
+}
+
+.report-shell {
+  overflow: auto;
 }

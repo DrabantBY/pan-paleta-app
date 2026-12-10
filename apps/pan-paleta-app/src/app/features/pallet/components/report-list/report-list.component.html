@@ -1,0 +1,41 @@
+<mat-list>
+  <mat-list-item> Placed: {{ palletTotal() }} </mat-list-item>
+  <mat-divider />
+  @if(palletTotal() > 0) { @for(item of palletBoxes() | keyvalue; track item.key) { @let box =
+  item.value?.[0]; @if(box) {
+  <mat-list-item>
+    <mat-icon
+      [style.color]="box.color"
+      matListItemIcon
+      svgIcon="package"
+    />
+    <h4 matListItemTitle>{{ box.name }}</h4>
+    <p matListItemLine>{{ box.description }}</p>
+    <p matListItemLine>
+      length: {{ box.params.length}}, width: {{box.params.width}}, height: {{box.params.height}},
+      weight: {{box.params.weight}}
+    </p>
+    <span matListItemMeta>{{item.value?.length}}</span>
+  </mat-list-item>
+  } } }
+
+  <mat-list-item> Reminder: {{ remainTotal() }} </mat-list-item>
+  <mat-divider />
+  @if(remainTotal() > 0) { @for(item of remainBoxes() | keyvalue; track item.key) { @let box =
+  item.value?.[0]; @if(box) {
+  <mat-list-item>
+    <mat-icon
+      [style.color]="box.color"
+      matListItemIcon
+      svgIcon="package"
+    />
+    <h4 matListItemTitle>{{ box.name }}</h4>
+    <p matListItemLine>{{ box.description }}</p>
+    <p matListItemLine>
+      length: {{ box.params.length}}, width: {{box.params.width}}, height: {{box.params.height}},
+      weight: {{box.params.weight}}
+    </p>
+    <span matListItemMeta>{{item.value?.length}}</span>
+  </mat-list-item>
+  } } }
+</mat-list>

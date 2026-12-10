@@ -1,3 +1,16 @@
-<ngt-canvas [camera]="{ position: [80, 80, 80] }">
-  <pal-scene-graph *canvasContent />
-</ngt-canvas>
+<div class="canvas-shell">
+  <ngt-canvas [camera]="{ position: [80, 80, 80] }">
+    <pal-scene-graph
+      *canvasContent
+      [palletData]="palletData()"
+      [placedBoxes]="placedBoxes()"
+    />
+  </ngt-canvas>
+</div>
+
+<div class="report-shell">
+  <pal-report-list
+    [remainder]="remainder()"
+    [placedBoxes]="placedBoxes()"
+  />
+</div>

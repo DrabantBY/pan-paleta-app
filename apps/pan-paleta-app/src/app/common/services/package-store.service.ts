@@ -10,6 +10,7 @@ export class PackageStoreService {
   readonly packageInitial = this.packageValue.asReadonly();
   readonly packagePallet = computed(() => this.packageState()?.pallet ?? PALLET_INITIAL_VALUE);
   readonly packageBoxes = computed(() => this.packageState()?.placed ?? []);
+  readonly remaindBoxes = computed(() => this.packageState()?.unplaced ?? []);
 
   setPackageState(data: Package.Result): void {
     this.packageState.set(data);
