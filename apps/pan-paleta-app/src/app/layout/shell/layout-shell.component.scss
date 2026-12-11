@@ -1,11 +1,13 @@
 @use "../../../styles/mixins" as mixin;
 
 :host {
-  display: flex;
   min-block-size: 100%;
+  display: flex;
+  max-inline-size: 120rem;
+  margin-inline: auto;
+
   mat-sidenav {
     inline-size: 20rem;
-
     border-right: 1px solid var(--mat-sys-outline-variant);
     border-radius: 0;
 
