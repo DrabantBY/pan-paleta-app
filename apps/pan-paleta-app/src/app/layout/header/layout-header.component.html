@@ -1,13 +1,18 @@
 <mat-toolbar>
   @if(isMobile()) {
   <pal-logo />
-
-  <button
-    type="button"
-    matIconButton
-    (click)="toggleMenuState()"
-  >
-    <mat-icon svgIcon="menu" />
-  </button>
   }
+
+  <div class="actions">
+    @if(isMobile()) {
+    <button
+      type="button"
+      matIconButton
+      (click)="toggleMenuState()"
+    >
+      <mat-icon svgIcon="menu" />
+    </button>
+    }
+    <pal-theme-menu />
+  </div>
 </mat-toolbar>

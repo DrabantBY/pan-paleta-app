@@ -1,0 +1,23 @@
+@use 'sass:map';
+@use 'mixins' as mixin;
+@use '@angular/material' as mat;
+
+$themes: (
+  ('rose',   mat.$rose-palette,    mat.$red-palette),
+  ('cyan',   mat.$cyan-palette,    mat.$orange-palette),
+  ('azure',  mat.$azure-palette,   mat.$blue-palette),
+  ('magenta', mat.$magenta-palette, mat.$violet-palette)
+);
+
+:root {
+  @each $name, $primary, $tertiary in $themes {
+    --#{$name}-primary: #{map.get($primary, 40)};
+    --#{$name}-tertiary: #{map.get($tertiary, 40)};
+  }
+}
+
+@each $name, $primary, $tertiary in $themes {
+  body[data-theme='#{$name}'] {
+    @include mixin.palette($primary, $tertiary);
+  }
+}

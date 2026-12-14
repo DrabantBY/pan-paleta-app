@@ -1,5 +1,7 @@
 export const SVG_ICONS = [
+  'brush',
   'package',
+  'palette',
   'pallet',
   'box-edit',
   'copyright',
