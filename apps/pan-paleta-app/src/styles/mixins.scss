@@ -1,5 +1,17 @@
+@use '@angular/material' as mat;
+
 @mixin laptop-screen() {
   @media (min-width: 599.99px) {
     @content
   }
+}
+
+
+@mixin palette($primary, $tertiary) {
+  @include mat.theme((
+    color: (
+      primary: $primary,
+      tertiary: $tertiary,
+    )
+  ));
 }

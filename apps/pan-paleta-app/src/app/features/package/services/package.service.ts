@@ -251,7 +251,6 @@ export class PackageService {
       groups.push(i);
       total += item.count;
       minSide = Math.min(minSide, item.sides[0]);
-      // При равенстве объёмов сохраняем первый максимум и последний минимум.
       if (largest === undefined || item.volume > stock[largest].volume) largest = i;
       if (smallest === undefined || item.volume <= stock[smallest].volume) smallest = i;
       if (item.count >= 4) {
