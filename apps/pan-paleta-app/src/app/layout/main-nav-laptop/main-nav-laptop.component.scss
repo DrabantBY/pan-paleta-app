@@ -19,6 +19,7 @@
       inline-size: 3.5rem;
       display: grid;
       place-items: center;
+      color: var(--mat-sys-primary);
       border-radius: var(--mat-sys-corner-large);
       transition: background 0.3s ease;
     }
