@@ -3,16 +3,21 @@
 @use '@angular/material' as mat;
 
 $themes: (
-  ('rose',   mat.$rose-palette,    mat.$red-palette),
-  ('cyan',   mat.$cyan-palette,    mat.$orange-palette),
   ('azure',  mat.$azure-palette,   mat.$blue-palette),
+  ('cyan',   mat.$cyan-palette,    mat.$orange-palette),
   ('magenta', mat.$magenta-palette, mat.$violet-palette)
 );
 
 :root {
   @each $name, $primary, $tertiary in $themes {
-    --#{$name}-primary: #{map.get($primary, 40)};
-    --#{$name}-tertiary: #{map.get($tertiary, 40)};
+    --#{$name}-primary: light-dark(
+        #{map.get($primary, 40)},
+        #{map.get($primary, 80)}
+    );
+    --#{$name}-tertiary: light-dark(
+        #{map.get($tertiary, 40)},
+        #{map.get($tertiary, 80)}
+      );
   }
 }
 

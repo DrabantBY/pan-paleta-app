@@ -12,13 +12,14 @@
     <button
       type="button"
       mat-menu-item
+      [style.color]="theme.color"
       (click)="changeTheme(theme.name)"
     >
       <mat-icon
         [svgIcon]="theme.icon"
         [style.color]="theme.color"
       />
-      {{theme.label }}
+      {{ theme.label }}
     </button>
     }
   </ng-template>

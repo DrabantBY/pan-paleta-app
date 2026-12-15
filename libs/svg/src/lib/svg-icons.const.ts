@@ -1,4 +1,7 @@
 export const SVG_ICONS = [
+  'drops',
+  'light',
+  'dark',
   'brush',
   'package',
   'palette',

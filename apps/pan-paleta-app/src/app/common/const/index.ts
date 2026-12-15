@@ -1,3 +1,4 @@
+export * from './color.const';
 export * from './input-field-mode.const';
 export * from './input-field-type.const';
 export * from './package.const';
