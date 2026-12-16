@@ -1,0 +1,27 @@
+<button
+  type="button"
+  [matMenuTriggerFor]="settingsMenu"
+>
+  <span class="icon">
+    <mat-icon svgIcon="settings" />
+  </span>
+  <span class="label"> Settings </span>
+</button>
+
+<mat-menu
+  #settingsMenu
+  xPosition="after"
+  overlapTrigger
+  class="settings-menu"
+>
+  <ng-template matMenuContent>
+    <pal-color-theme
+      [theme]="colorTheme()"
+      (themeEvent)="updateColorTheme($event)"
+    />
+    <pal-color-mode
+      [mode]="colorMode()"
+      (modeEvent)="updateColorMode($event)"
+    />
+  </ng-template>
+</mat-menu>

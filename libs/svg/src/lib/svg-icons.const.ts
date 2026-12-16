@@ -1,5 +1,5 @@
 export const SVG_ICONS = [
-  'drops',
+  'drop',
   'light',
   'dark',
   'brush',
@@ -17,4 +17,5 @@ export const SVG_ICONS = [
   'tab-check',
   'color',
   'logo',
+  'settings',
 ] as const;
