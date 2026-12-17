@@ -1,20 +1,12 @@
 :host {
   a {
     display: grid;
-    place-content: center;
-    block-size: 3.25rem;
-    inline-size: 3.5rem;
-    margin-inline: auto;
-    border-radius: 50%;
+    place-items: center;
     cursor: pointer;
 
-    &:hover {
-      background-color: var(--mat-sys-secondary-container);
-    }
-
     mat-icon {
-      color: var(--mat-sys-primary);
-      scale: 2;
+      width: 3rem;
+      height: 3rem;
     }
   }
 }
