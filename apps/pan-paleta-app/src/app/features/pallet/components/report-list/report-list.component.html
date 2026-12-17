@@ -11,10 +11,23 @@
     />
     <h4 matListItemTitle>{{ box.name }}</h4>
     <p matListItemLine>{{ box.description }}</p>
-    <p matListItemLine>
-      length: {{ box.params.length}}, width: {{box.params.width}}, height: {{box.params.height}},
-      weight: {{box.params.weight}}
-    </p>
+    <mat-chip-set matListItemLine>
+      <mat-chip>
+        <mat-icon
+          svgIcon="params"
+          matChipLeadingIcon
+        />
+        {{box.params.length}}x{{box.params.width}}x{{box.params.height}}
+      </mat-chip>
+      <mat-chip>
+        <mat-icon
+          svgIcon="weight"
+          matChipLeadingIcon
+        />
+        {{box.params.weight}}
+      </mat-chip>
+    </mat-chip-set>
+
     <span matListItemMeta>{{item.value?.length}}</span>
   </mat-list-item>
   } } }
@@ -31,10 +44,22 @@
     />
     <h4 matListItemTitle>{{ box.name }}</h4>
     <p matListItemLine>{{ box.description }}</p>
-    <p matListItemLine>
-      length: {{ box.params.length}}, width: {{box.params.width}}, height: {{box.params.height}},
-      weight: {{box.params.weight}}
-    </p>
+    <mat-chip-set matListItemLine>
+      <mat-chip>
+        <mat-icon
+          svgIcon="params"
+          matChipLeadingIcon
+        />
+        {{box.params.length}}x{{box.params.width}}x{{box.params.height}}
+      </mat-chip>
+      <mat-chip>
+        <mat-icon
+          svgIcon="weight"
+          matChipLeadingIcon
+        />
+        {{box.params.weight}}
+      </mat-chip>
+    </mat-chip-set>
     <span matListItemMeta>{{item.value?.length}}</span>
   </mat-list-item>
   } } }
