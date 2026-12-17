@@ -1,5 +1,5 @@
 :host {
-  button {
+  button:not([mat-list-item]) {
     inline-size: 5rem;
     display: grid;
     place-items: center;

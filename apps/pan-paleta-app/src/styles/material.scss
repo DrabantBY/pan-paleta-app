@@ -22,11 +22,6 @@
     actions-padding: 0.5rem 1rem,
     with-actions-content-padding: 0.5rem 1rem,
   ));
-
-  @include mat.icon-button-overrides((
-    icon-color: var(--mat-sys-primary),
-    state-layer-color: var(--mat-sys-primary)
-  ))
 }
 
 body {
@@ -43,4 +38,9 @@ body {
   &[data-mode='dark'] {
     color-scheme: dark;
   }
+
+  @include mat.icon-button-overrides((
+    icon-color: var(--mat-sys-primary),
+    state-layer-color: var(--mat-sys-primary)
+  ))
 }

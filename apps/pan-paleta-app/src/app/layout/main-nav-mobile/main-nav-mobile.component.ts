@@ -3,6 +3,7 @@ import { MatIconButton } from '@angular/material/button';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import {
+  MatActionList,
   MatListItem,
   MatListItemIcon,
   MatListItemMeta,
@@ -13,6 +14,7 @@ import { MatToolbar } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LogoComponent } from '../../common/ui';
 import { NAV_LINKS } from '../const';
+import { SettingsMenuComponent } from '../settings-menu/settings-menu.component';
 
 @Component({
   selector: 'pal-main-nav-mobile',
@@ -27,10 +29,12 @@ import { NAV_LINKS } from '../const';
     MatListItemMeta,
     MatDivider,
     MatNavList,
+    MatActionList,
     MatToolbar,
     RouterLink,
     RouterLinkActive,
     LogoComponent,
+    SettingsMenuComponent,
   ],
 })
 export class MainNavMobileComponent {

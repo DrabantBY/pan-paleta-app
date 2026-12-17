@@ -1,7 +1,19 @@
 :host {
-  mat-nav-list {
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+
+  a[mat-list-item] + a[mat-list-item] {
+    margin-block-start: 0.25rem;
+  }
+
+  mat-nav-list, mat-action-list {
     padding-inline: 1rem;
   };
+
+  mat-nav-list {
+    flex-grow:1;
+  }
 
   mat-toolbar {
     justify-content: space-between;
@@ -9,5 +21,9 @@
 
   mat-toolbar + mat-divider {
     margin-block-end: 0.5rem;
+  }
+
+  mat-divider:has(+ mat-toolbar) {
+    margin-block-start: 0.5rem;
   }
 }
