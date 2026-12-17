@@ -1,9 +1,7 @@
 <mat-toolbar>
   <pal-logo />
 </mat-toolbar>
-
 <mat-divider />
-
 <nav>
   <ul>
     @for(link of navLinks; track link.label) {
@@ -21,7 +19,8 @@
     }
   </ul>
 </nav>
-
 <pal-settings-menu />
-
-<mat-toolbar />
+<mat-divider />
+<mat-toolbar>
+  <mat-icon svgIcon="kozel" />
+</mat-toolbar>

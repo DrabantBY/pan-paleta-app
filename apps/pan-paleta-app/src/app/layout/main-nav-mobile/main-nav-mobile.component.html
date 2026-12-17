@@ -1,6 +1,5 @@
 <mat-toolbar>
   <pal-logo (click)="toggleMenuState()" />
-
   <button
     type="button"
     matIconButton
@@ -9,9 +8,7 @@
     <mat-icon svgIcon="menu-open" />
   </button>
 </mat-toolbar>
-
 <mat-divider />
-
 <mat-nav-list>
   @for (link of navLinks; track link.label) {
   <a
@@ -33,3 +30,12 @@
   </a>
   }
 </mat-nav-list>
+<mat-action-list>
+  <pal-settings-menu />
+</mat-action-list>
+<mat-divider />
+<mat-toolbar>
+  <mat-icon svgIcon="kozel"/>
+ <span>Deo, Patriae, Familiae</span>
+</mat-toolbar>
+

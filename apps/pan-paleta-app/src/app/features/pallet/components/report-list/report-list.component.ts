@@ -1,5 +1,6 @@
 import { KeyValuePipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
+import { MatChip, MatChipLeadingIcon, MatChipSet } from '@angular/material/chips';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import {
@@ -26,6 +27,9 @@ import type { Package } from '../../../../common/types';
     MatListItemMeta,
     KeyValuePipe,
     MatDivider,
+    MatChip,
+    MatChipSet,
+    MatChipLeadingIcon,
   ],
 })
 export class ReportListComponent {

@@ -1,0 +1,14 @@
+<button
+  type="button"
+  matIconButton
+  (click)="openBottomSheet(reportList)"
+>
+  <mat-icon svgIcon="legend" />
+</button>
+
+<ng-template #reportList>
+  <pal-report-list
+    [remainder]="remainder()"
+    [placedBoxes]="placedBoxes()"
+  />
+</ng-template>

@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use './mixins.scss' as mixin;
 
 [mat-menu-item].active-menu-item {
   background-color: var(--mat-sys-primary-container);
@@ -9,5 +10,7 @@
 }
 
 .settings-menu {
-  translate: 5.5rem 0;
+  @include mixin.laptop-screen {
+    translate: 5.3rem 0;
+  }
 }

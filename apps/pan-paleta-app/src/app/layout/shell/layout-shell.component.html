@@ -4,14 +4,16 @@
     [mode]="mode()"
     [autoFocus]="false"
   >
-    @if (isMobile()) { @defer(when isMobile()) {
+    @if (isMobile()) { @defer(on immediate) {
     <pal-main-nav-mobile [(menuStateModel)]="menuState" />
-    } } @else { @defer(when !isMobile()) {
+    } } @else { @defer(on immediate) {
     <pal-main-nav-laptop />
     } }
   </mat-sidenav>
   <mat-sidenav-content>
-    <pal-layout-header [(menuStateModel)]="menuState" />
+    <pal-layout-header [(menuStateModel)]="menuState">
+      <router-outlet name="actions" />
+    </pal-layout-header>
     <mat-divider />
     <main>
       <ng-content />

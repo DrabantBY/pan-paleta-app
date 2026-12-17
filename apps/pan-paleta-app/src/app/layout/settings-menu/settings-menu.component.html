@@ -1,3 +1,19 @@
+@if(isMobile()) {
+<button
+  type="button"
+  mat-list-item
+  [matMenuTriggerFor]="settingsMenu"
+>
+  <mat-icon
+    matListItemIcon
+    svgIcon="settings"
+  />
+  <span matListItemTitle> Settings </span>
+  <span matListItemMeta>
+    <mat-icon svgIcon="chevron-r" />
+  </span>
+</button>
+} @else {
 <button
   type="button"
   [matMenuTriggerFor]="settingsMenu"
@@ -8,10 +24,12 @@
   <span class="label"> Settings </span>
 </button>
 
+}
+
 <mat-menu
   #settingsMenu
   xPosition="after"
-  overlapTrigger
+  [overlapTrigger]="!isMobile()"
   class="settings-menu"
 >
   <ng-template matMenuContent>
