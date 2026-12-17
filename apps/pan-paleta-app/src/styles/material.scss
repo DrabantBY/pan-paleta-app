@@ -22,6 +22,10 @@
     actions-padding: 0.5rem 1rem,
     with-actions-content-padding: 0.5rem 1rem,
   ));
+
+  @include mat.list-overrides((
+    list-item-three-line-container-height: auto,
+  ));
 }
 
 body {

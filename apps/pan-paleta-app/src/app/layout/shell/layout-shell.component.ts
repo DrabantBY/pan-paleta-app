@@ -1,6 +1,7 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { MatDivider } from '@angular/material/divider';
 import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
+import { RouterOutlet } from '@angular/router';
 import { BreakpointService } from '@libs/services';
 import { LayoutFooterComponent } from '../footer/layout-footer.component';
 import { LayoutHeaderComponent } from '../header/layout-header.component';
@@ -20,6 +21,7 @@ import { MainNavMobileComponent } from '../main-nav-mobile/main-nav-mobile.compo
     MatSidenavContainer,
     MatSidenavContent,
     MatDivider,
+    RouterOutlet,
   ],
 })
 export class LayoutShellComponent {
