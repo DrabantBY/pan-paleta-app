@@ -26,4 +26,18 @@
   mat-divider:has(+ mat-toolbar) {
     margin-block-start: 0.5rem;
   }
+
+  mat-divider + mat-toolbar {
+    justify-content: center;
+    gap: 0.5rem;
+
+    mat-icon {
+      width: 2.5rem;
+      height: 3.25rem;
+    }
+
+    span {
+      font-size: var(--mat-sys-title-medium-size);
+    }
+  }
 }

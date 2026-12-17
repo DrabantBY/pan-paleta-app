@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="52" viewBox="0 0 80 104">
+  <title>Герб с тремя стрелами и полумесяцем</title>
+  <defs>
+    <g id="mantle">
+      <path fill="#ed060a" d="M25 42C16 39 23 25 14 24C9 23 8 29 13 28C11 34 4 33 2 28C6 29 3 19 13 18C23 17 26 29 25 34L34 32Z"/>
+      <path fill="#fff" d="M30 43C21 42 21 34 19 29C18 33 12 35 13 40C8 36 4 40 4 44C8 42 10 46 12 47C5 45 1 50 1 55C5 52 7 55 11 55C6 57 7 63 10 65C10 58 22 62 25 54Z"/>
+      <path fill="#ed060a" d="M35 37C27 44 24 40 25 36C19 38 20 44 22 45C18 45 16 49 17 53C21 48 27 54 35 43Z"/>
+      <path fill="#fff" d="M16 65C16 73 4 69 5 78C5 82 8 83 11 82C7 77 17 79 21 73Z"/>
+      <path fill="#ed060a" d="M17 53C15 61 11 67 7 63C5 61 5 59 5 57C-2 63 4 68 2 72C6 72 8 70 9 68C11 75 20 69 19 81L24 72Z"/>
+    </g>
+    <path id="plume" fill="#fff" d="M39 24C38 14 37 7 30 7C26 7 26 10 26 10C21 11 20 17 24 19C25 16 27 15 28 15C25 20 28 22 31 22C30 17 35 18 36 25Z"/>
+    <path id="arrow" d="M24 61L22 74L25.4 71.4L28.45 87L32.45 86L29.4 70.6L33.6 71.8Z"/>
+    <path id="visor" d="M32 32Q40 30 48 32Q48 40 40 41.5Q32 40 32 32Z"/>
+    <clipPath id="bars"><use xlink:href="#visor"/></clipPath>
+  </defs>
+  <g stroke="#131115" stroke-width="1.7" stroke-linejoin="round" fill="#fff">
+    <path d="M37 24C37 17 30 13 32 7C32 4 35 3 36 3C37 .3 43 .3 44 3C47 3 49 6 48 10C47 14 43 15 43 24Z"/>
+    <use xlink:href="#plume"/>
+    <use xlink:href="#plume" transform="translate(80 0) scale(-1 1)"/>
+    <use xlink:href="#mantle"/>
+    <use xlink:href="#mantle" transform="translate(80 0) scale(-1 1)"/>
+    <path fill="#e4060a" d="M40 43Q24 43 14 50C21 69 9 75 16 89C22 101 34 98 40 103C46 98 58 101 64 89C71 75 59 69 66 50Q56 43 40 43Z"/>
+    <g stroke-width="1.25">
+      <path d="M40 53.6L34.6 66.4L38 64.5V84H42V64.5L45.4 66.4Z"/>
+      <use xlink:href="#arrow"/>
+      <use xlink:href="#arrow" transform="translate(80 0) scale(-1 1)"/>
+      <path d="M26.6 94C25 72.6 55 72.6 53.4 94C47 84.4 33 84.4 26.6 94Z"/>
+    </g>
+    <path fill="#b9c3cf" d="M34 38Q35 44 26 44Q40 56 54 44Q45 44 46 38Z"/>
+    <path fill="none" stroke="#ffcd1b" stroke-width="2.1" stroke-linecap="round" d="M27 45Q40 56 53 45"/>
+    <path fill="#cbd3dd" d="M30 30C27 38 33 44 40 45C47 44 53 38 50 30Z"/>
+    <use xlink:href="#visor" fill="#c7080c"/>
+    <path clip-path="url(#bars)" fill="none" stroke="#ffcc15" stroke-width="2.6" d="M35 30V42M40 30V42M45 30V42"/>
+    <use xlink:href="#visor" stroke-width="1.25" fill="none"/>
+    <path fill="#ffce1d" d="M30 32L26 21Q26 18 29 20C34 25 37 25 38 20Q35 18 38 17Q40 13 42 17Q45 18 42 20C43 25 46 25 51 20Q54 18 54 21L50 32Q40 30 30 32Z"/>
+    <path fill="none" stroke-width="1.4" d="M29 28Q40 25.8 51 28"/>
+  </g>
+</svg>
