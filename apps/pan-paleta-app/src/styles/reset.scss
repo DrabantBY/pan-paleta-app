@@ -37,6 +37,7 @@ a {
 }
 
 input[type="number"] {
+  appearance: textfield;
   &::-webkit-outer-spin-button,
   &::-webkit-inner-spin-button {
     display: none;
@@ -50,6 +51,15 @@ fieldset {
 legend {
   font-size: var(--mat-sys-title-medium-size);
   font-weight: var(--mat-sys-title-medium-weight);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+  cursor: pointer;
 }
 
 .mdc-text-field, .mat-mdc-option {

@@ -1,0 +1,33 @@
+:host {
+  button {
+    inline-size: 5rem;
+    display: grid;
+    place-items: center;
+    row-gap: 0.25rem;
+    margin-inline: auto;
+
+    & > .icon {
+      block-size: 2rem;
+      inline-size: 3.5rem;
+      display: grid;
+      place-items: center;
+      color: var(--mat-sys-primary);
+      border-radius: var(--mat-sys-corner-large);
+      transition: background 0.3s ease;
+    }
+
+    & > .label {
+      max-inline-size: 100%;
+      padding-inline: 0.25rem;
+      font-size: var(--mat-sys-body-medium-font);
+      font-weight: var(--mat-sys-label-large-weight);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &:hover > .icon {
+      background-color: var(--mat-sys-secondary-container);
+    }
+  }
+}

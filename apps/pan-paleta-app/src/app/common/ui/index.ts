@@ -1,5 +1,3 @@
-export * from './color-mode/color-mode.component';
-export * from './color-theme/color-theme.component';
 export * from './confirm-dialog/confirm-dialog.component';
 export * from './form-action/form-action.component';
 export * from './form-fields/input-field-color/input-field-color.component';

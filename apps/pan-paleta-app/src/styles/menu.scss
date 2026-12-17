@@ -1,0 +1,13 @@
+@use '@angular/material' as mat;
+
+[mat-menu-item].active-menu-item {
+  background-color: var(--mat-sys-primary-container);
+
+  @include mat.menu-overrides((
+    item-hover-state-layer-color: var(--mat-sys-primary-container),
+  ));
+}
+
+.settings-menu {
+  translate: 5.5rem 0;
+}

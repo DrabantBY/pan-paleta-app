@@ -1,0 +1,28 @@
+<button
+  type="button"
+  mat-menu-item
+  [matMenuTriggerFor]="colorMenu"
+>
+  <mat-icon svgIcon="palette" />
+  Color theme
+</button>
+
+<mat-menu #colorMenu>
+  <ng-template matMenuContent>
+    @for(item of themes; track item.name) {
+    <button
+      type="button"
+      mat-menu-item
+      [style.color]="item.color"
+      [class.active-menu-item]="item.name === theme()"
+      (click)="emitThemeEvent(item.name)"
+    >
+      <mat-icon
+        [svgIcon]="item.icon"
+        [style.color]="item.color"
+      />
+      {{ item.name }}
+    </button>
+    }
+  </ng-template>
+</mat-menu>
