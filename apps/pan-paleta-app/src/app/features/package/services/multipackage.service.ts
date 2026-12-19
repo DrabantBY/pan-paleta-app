@@ -1,4 +1,5 @@
 import { Service } from '@angular/core';
+import { TOL } from '../../../common/const';
 import type { Package } from '../../../common/types';
 
 interface Source {
@@ -63,7 +64,7 @@ interface Start {
 }
 
 @Service({ autoProvided: false })
-export class PackageService {
+export class MultiPackageService {
   calculate({ pallet, boxes }: Package.FormData): Package.Result {
     const swap = pallet.params.width > pallet.params.length;
     const floor: Package.Space = {
@@ -162,19 +163,13 @@ export class PackageService {
       { w: width, l: height, h: length },
       { w: height, l: length, h: width },
       { w: height, l: width, h: length },
-    ].reduce<Package.BoxOrientation[]>((acc, { w, l, h }) => {
-      if (
-        !acc.some(
-          (boxOrientation) =>
-            boxOrientation.w === w && boxOrientation.l === l && boxOrientation.h === h,
-        ) &&
-        this.fits(floor.w, w) >= 1 &&
-        this.fits(floor.l, l) >= 1 &&
-        this.fits(floor.h, h) >= 1
-      )
-        acc.push({ w, l, h });
-      return acc;
-    }, []);
+    ].filter(
+      ({ w, l, h }, i, turns) =>
+        turns.findIndex((t) => t.w === w && t.l === l && t.h === h) === i &&
+        (floor.w / w) * TOL >= 1 &&
+        (floor.l / l) * TOL >= 1 &&
+        (floor.h / h) * TOL >= 1,
+    );
   }
 
   private addBlock(plan: Plan, block: Block): void {
@@ -208,8 +203,7 @@ export class PackageService {
       remaining: stock.map(({ count }) => count),
     };
     while (spaces.length && plan.active.size) {
-      const space = spaces[spaces.length - 1];
-      spaces.pop();
+      const space = spaces.pop()!;
       const first = plan.blocks.length === 0 ? start : undefined;
       if (!first) {
         if (plan.active.size === 1) {
@@ -217,10 +211,9 @@ export class PackageService {
           const layer = this.finalLayer(space, stock[group], group, plan.remaining[group]);
           if (layer) {
             for (const grid of layer) this.addBlock(plan, grid);
-            if (plan.remaining[group] === 0) break;
             continue;
           }
-        } else if (wheelPriority && this.fits(Math.min(space.w, space.l), minWheelSide)) {
+        } else if (wheelPriority && (Math.min(space.w, space.l) / minWheelSide) * TOL >= 1) {
           const free = this.placeMixedWheel(space, stock, plan, wheelPriority);
           if (free) {
             this.queueSpaces(spaces, free, minSide);
@@ -241,6 +234,7 @@ export class PackageService {
   private planLoad(floor: Package.Space, stock: Stock[]): Layout {
     const groups: number[] = [];
     let total = 0;
+    let volume = 0;
     let minSide = Infinity;
     let largest: number | undefined;
     let smallest: number | undefined;
@@ -250,6 +244,7 @@ export class PackageService {
       if (!item.turns.length || !item.count) continue;
       groups.push(i);
       total += item.count;
+      volume += item.count * item.volume;
       minSide = Math.min(minSide, item.sides[0]);
       if (largest === undefined || item.volume > stock[largest].volume) largest = i;
       if (smallest === undefined || item.volume <= stock[smallest].volume) smallest = i;
@@ -265,9 +260,8 @@ export class PackageService {
       if (group === undefined) continue;
       const choices: Start[] = [];
       for (const turn of stock[group].turns) {
-        const nx = this.fits(floor.w, turn.w);
-        const nz = this.fits(floor.l, turn.l);
-        if (!nx || !nz || !this.fits(floor.h, turn.h)) continue;
+        const nx = Math.floor((floor.w / turn.w) * TOL);
+        const nz = Math.floor((floor.l / turn.l) * TOL);
         choices.push({ group, turn, area: nx * turn.w * nz * turn.l, lengthUsed: nz * turn.l });
       }
       choices.sort((a, b) => b.area - a.area || b.lengthUsed - a.lengthUsed);
@@ -275,37 +269,38 @@ export class PackageService {
     }
 
     let best: Layout = { blocks: [], count: 0, height: 0 };
+    let space = floor;
+    let step: number | undefined;
+    const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 
-    const canMix = groups.length > 1 && this.fits(Math.min(floor.w, floor.l), minWheelSide) > 0;
+    const run = (start?: Start, priority?: WheelPriority): Layout =>
+      this.pack(space, stock, groups, minSide, minWheelSide, start, priority);
+
+    const canMix = groups.length > 1 && (Math.min(floor.w, floor.l) / minWheelSide) * TOL >= 1;
     for (const mixedWheels of canMix ? [false, true] : [false]) {
       const attempts = mixedWheels ? [undefined, ...starts] : [...starts, undefined];
       for (const start of attempts) {
-        const plan = this.pack(
-          floor,
-          stock,
-          groups,
-          minSide,
-          minWheelSide,
-          start,
-          mixedWheels ? 'area' : undefined,
-        );
-        if (plan.count > best.count || (plan.count === best.count && plan.height < best.height)) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          if (start && (space.h / start.turn.h) * TOL < 1) break;
+          const plan = run(start, mixedWheels ? 'area' : undefined);
+          if (plan.count < best.count || (plan.count === best.count && plan.height >= best.height))
+            break;
           best = plan;
+          if (best.count < total) break;
+
+          // Keep the next ceiling strictly lower even after applying TOL.
+          const h = best.height * (1 - 4 * (TOL - 1));
+          if (h * floor.w * floor.l < volume) return best;
+          step ??= groups.reduce((n, g) => stock[g].sides.reduce(gcd, n), 0);
+          if (Number.isInteger(step) && (best.height - step) * floor.w * floor.l < volume)
+            return best;
+          space = { ...floor, h };
         }
-        if (best.count === total) return best;
       }
     }
 
-    if (canMix) {
-      const alternative = this.pack(
-        floor,
-        stock,
-        groups,
-        minSide,
-        minWheelSide,
-        undefined,
-        'capacity',
-      );
+    if (canMix && best.count < total) {
+      const alternative = run(undefined, 'capacity');
       if (alternative.count > best.count) best = alternative;
     }
     return best.count === total ? best : this.searchPlacements(floor, stock, groups, best);
@@ -328,7 +323,8 @@ export class PackageService {
     let freeVolume = floorVolume;
     let upperBound = 0;
     for (const { group, size } of bySize) {
-      const units = Math.min(stock[group].count, this.fits(Math.max(0, freeVolume), size));
+      const available = Math.floor((Math.max(0, freeVolume) / size) * TOL);
+      const units = Math.min(stock[group].count, available);
       upperBound += units;
       if (units < stock[group].count) break;
       freeVolume -= units * size;
@@ -349,7 +345,7 @@ export class PackageService {
     const largest = stock[bySize[bySize.length - 1].group];
     const repeats = new Set([
       divisor,
-      ...largest.turns.map((t) => Math.min(largest.count, this.fits(floor.h, t.h))),
+      ...largest.turns.map((t) => Math.min(largest.count, Math.floor((floor.h / t.h) * TOL))),
     ]);
     const factors = [...repeats]
       .filter((n) => n > 1)
@@ -367,7 +363,7 @@ export class PackageService {
       if (best.count >= pass.limit) continue;
       const remaining = stock.map((item) => Math.floor(item.count / pass.copies));
       const ceiling = floor.h / pass.copies;
-      const usable = choices.filter((t) => remaining[t.group] && this.fits(ceiling, t.h));
+      const usable = choices.filter((t) => remaining[t.group] && (ceiling / t.h) * TOL >= 1);
       const result = this.searchSurfacePass(floor, usable, remaining, pass, best);
       best = result.best;
       if (best.count >= upperBound) return best;
@@ -407,7 +403,7 @@ export class PackageService {
     }
     const limit = Math.min(pass.limit, units * copies);
     if (limit <= best.count) return { best, limit, truncated: false };
-    const tolerance = 16 * Number.EPSILON * choices.length * capacity;
+    const tolerance = 4 * (TOL - 1) * choices.length * capacity;
     const layers = new Map<number, LayerChoices>();
     const alignEdges =
       layered &&
@@ -459,7 +455,7 @@ export class PackageService {
         const options = [];
         for (const [h, layer] of layers) {
           if (workLeft <= 0) return;
-          if (!this.fits(ceiling - y, h)) continue;
+          if (((ceiling - y) / h) * TOL < 1) continue;
           let area = 0;
           for (const [group, footprint] of layer.areas) area += remaining[group] * footprint;
           workLeft -= layer.areas.size;
@@ -481,8 +477,12 @@ export class PackageService {
       for (let i = 0; i < turns.length; i++) {
         if (best.count >= limit || --workLeft <= 0) return;
         const { group, w, h, l } = turns[i];
-        if (!remaining[group] || !this.fits(floor.w - x, w) || !this.fits(floor.l - z, l)) continue;
-        const levels = Math.min(layerTurns ? 1 : remaining[group], this.fits(ceiling - y, h));
+        if (!remaining[group]) continue;
+        if (((floor.w - x) / w) * TOL < 1 || ((floor.l - z) / l) * TOL < 1) continue;
+        const levels = Math.min(
+          layerTurns ? 1 : remaining[group],
+          Math.floor(((ceiling - y) / h) * TOL),
+        );
         if (!levels) continue;
         workLeft -= surface.length;
         const right = alignEdges ? this.alignLayerEdge(x + w, surface, 'x', 'right') : x + w;
@@ -548,15 +548,6 @@ export class PackageService {
     rest: Surface[],
   ): boolean {
     const { x, y, z } = anchor;
-
-    for (const s of surface) {
-      if (
-        s.y !== y &&
-        Math.min(right, s.right) > Math.max(x, s.x) &&
-        Math.min(back, s.back) > Math.max(z, s.z)
-      )
-        return false;
-    }
     let written = 0;
     for (const s of surface) {
       const x0 = Math.max(x, s.x);
@@ -567,6 +558,7 @@ export class PackageService {
         rest[written++] = s;
         continue;
       }
+      if (s.y !== y) return false;
       if (s.x < x0) rest[written++] = { x: s.x, z: s.z, right: x0, back: s.back, y };
       if (x1 < s.right) rest[written++] = { x: x1, z: s.z, right: s.right, back: s.back, y };
       if (s.z < z0) rest[written++] = { x: x0, z: s.z, right: x1, back: z0, y };
@@ -582,7 +574,7 @@ export class PackageService {
     start: 'x' | 'z',
     end: 'right' | 'back',
   ): number {
-    let distance = 8 * Number.EPSILON * Math.abs(edge);
+    let distance = 2 * (TOL - 1) * Math.abs(edge);
     let nearest = edge;
     for (const piece of surface) {
       const a = piece[start];
@@ -600,7 +592,7 @@ export class PackageService {
 
   private queueSpaces(queue: Package.Space[], additions: Package.Space[], minSide: number): void {
     for (const space of additions) {
-      if (!this.fits(Math.min(space.w, space.h, space.l), minSide)) continue;
+      if ((Math.min(space.w, space.h, space.l) / minSide) * TOL < 1) continue;
       const area = space.w * space.l;
       let lo = 0;
       let hi = queue.length;
@@ -649,8 +641,8 @@ export class PackageService {
     const narrow = Math.min(space.w, space.l);
     for (const group of plan.active) {
       const [short, middle, long] = stock[group].sides;
-      if (!this.fits(space.h, short)) continue;
-      const side = this.fits(space.h, long) ? middle : long;
+      if ((space.h / short) * TOL < 1) continue;
+      const side = (space.h / long) * TOL >= 1 ? middle : long;
       if (side < firstSide) {
         secondSide = firstSide;
         firstSide = side;
@@ -665,14 +657,15 @@ export class PackageService {
       if (rings < 1) continue;
       const [short, middle, long] = item.sides;
       const centerSide = group === firstGroup ? secondSide : firstSide;
-      if (!this.fits(narrow, short + middle) || !this.fits(long - short, centerSide)) continue;
+      if ((narrow / (short + middle)) * TOL < 1) continue;
+      if (((long - short) / centerSide) * TOL < 1) continue;
       for (const { w, h, l } of item.turns) {
         if (w <= l || (priority === 'area' && w * l <= bestScore)) continue;
-        if (!this.fits(w - l, centerSide)) continue;
+        if (((w - l) / centerSide) * TOL < 1) continue;
         const side = w + l;
-        const tiles = this.fits(space.w, side) * this.fits(space.l, side);
+        const tiles = Math.floor((space.w / side) * TOL) * Math.floor((space.l / side) * TOL);
         if (!tiles) continue;
-        const levels = this.fits(space.h, h);
+        const levels = Math.floor((space.h / h) * TOL);
         if (!levels) continue;
         const ny = Math.min(levels, Math.ceil(rings / tiles));
         const score = priority === 'area' ? w * l : Math.min(rings, tiles * levels);
@@ -701,9 +694,9 @@ export class PackageService {
     const fill = this.chooseGrid(center, stock, plan);
     if (
       fill &&
-      this.fits(fill.nx * fill.w, gap) >= 1 &&
-      this.fits(fill.nz * fill.l, gap) >= 1 &&
-      this.fits(fill.ny * fill.h, height) >= 1
+      ((fill.nx * fill.w) / gap) * TOL >= 1 &&
+      ((fill.nz * fill.l) / gap) * TOL >= 1 &&
+      ((fill.ny * fill.h) / height) * TOL >= 1
     ) {
       this.addBlock(plan, fill);
       return this.splitSpace(space, side, height, side);
@@ -711,16 +704,10 @@ export class PackageService {
 
     const free = this.splitSpace(space, side, space.h, side);
     free.push({ ...center, h: space.h });
-    if (space.h > height) {
-      for (const grid of arms) {
-        free.push({
-          x: grid.x,
-          y: grid.y + height,
-          z: grid.z,
-          w: grid.w,
-          h: space.h - height,
-          l: grid.l,
-        });
+    const freeHeight = space.h - height;
+    if (freeHeight > 0) {
+      for (const { x, y, z, w, l } of arms) {
+        free.push({ x, y: y + height, z, w, h: freeHeight, l });
       }
     }
     return free;
@@ -737,16 +724,16 @@ export class PackageService {
     let minFootprint = Infinity;
     let shape: Package.BoxOrientation | undefined;
     for (const turn of turns) {
-      if (!this.fits(space.h, turn.h)) continue;
+      if ((space.h / turn.h) * TOL < 1) continue;
       shape ??= turn;
       minHeight = Math.min(minHeight, turn.h);
       minFootprint = Math.min(minFootprint, turn.w * turn.l);
     }
     if (!shape) return;
     const maxCount =
-      this.fits(space.h, minHeight) === 1
-        ? this.fits(space.w * space.l, minFootprint)
-        : this.fits(space.w * space.l * space.h, shape.w * shape.l * shape.h);
+      (space.h / minHeight) * TOL < 2
+        ? Math.floor(((space.w * space.l) / minFootprint) * TOL)
+        : Math.floor(((space.w * space.l * space.h) / (shape.w * shape.l * shape.h)) * TOL);
     const count = Math.min(remaining, maxCount);
     if (!count) return;
 
@@ -754,17 +741,17 @@ export class PackageService {
     let bestCapacity = 0;
     let bestFirst = 0;
     let rowTurn: Package.BoxOrientation | undefined;
-    let rowLength = 0;
     let stripWidth = 0;
     for (const t of turns) {
-      if (!this.fits(space.h, t.h) || t.h > bestHeight) continue;
-      const rows = Math.min(count, this.fits(space.l, t.l));
+      if ((space.h / t.h) * TOL < 1 || t.h > bestHeight) continue;
+      const rows = Math.min(count, Math.floor((space.l / t.l) * TOL));
       if (!rows) continue;
-      const maxCols = Math.min(this.fits(space.w, t.w), Math.ceil(count / rows));
-      const rotatedRows = Math.min(count, this.fits(space.l, t.w));
+      const maxCols = Math.min(Math.floor((space.w / t.w) * TOL), Math.ceil(count / rows));
+      const rotatedRows = Math.min(count, Math.floor((space.l / t.w) * TOL));
       for (let cols = 1; cols <= maxCols; cols++) {
         const usedWidth = cols * t.w;
-        const rotatedCols = Math.min(count, this.fits(Math.max(0, space.w - usedWidth), t.l));
+        const freeWidth = Math.max(0, space.w - usedWidth);
+        const rotatedCols = Math.min(count, Math.floor((freeWidth / t.l) * TOL));
         const first = cols * rows;
         const capacity = first + rotatedCols * rotatedRows;
         if (capacity < count) continue;
@@ -775,7 +762,6 @@ export class PackageService {
           continue;
 
         rowTurn = t;
-        rowLength = rows;
         stripWidth = usedWidth;
         bestHeight = t.h;
         bestCapacity = capacity;
@@ -788,12 +774,12 @@ export class PackageService {
       for (const t of turns) {
         if (t.w <= t.l || t.h >= bestHeight) continue;
         const side = t.w + t.l;
-        const columns = this.fits(space.w, side);
-        const perLevel = 4 * columns * this.fits(space.l, side);
+        const columns = Math.floor((space.w / side) * TOL);
+        const perLevel = 4 * columns * Math.floor((space.l / side) * TOL);
         if (!perLevel) continue;
         const levels = Math.ceil(count / perLevel);
         const height = levels * t.h;
-        if (levels <= this.fits(space.h, t.h) && height < bestHeight) {
+        if (levels <= (space.h / t.h) * TOL && height < bestHeight) {
           wheel = { x: space.x, y: space.y, z: space.z, ...t, group, count, columns, perLevel };
           bestHeight = height;
         }
@@ -804,28 +790,19 @@ export class PackageService {
 
     const { w, h, l } = rowTurn;
     const grids: Grid[] = [];
-    const addRows = (
-      x: number,
-      width: number,
-      length: number,
-      n: number,
-      perColumn: number,
-    ): void => {
+    const addRows = (x: number, width: number, length: number, n: number): void => {
       if (!n) return;
+      const perColumn = Math.min(count, Math.floor((space.l / length) * TOL));
       const nx = Math.floor(n / perColumn);
       const tail = n % perColumn;
       const base = { x, y: space.y, z: space.z, w: width, h, l: length, group, ny: 1 };
       if (nx) grids.push({ ...base, nx, nz: perColumn });
       if (tail) grids.push({ ...base, x: x + nx * width, nx: 1, nz: tail });
     };
-    addRows(space.x, w, l, Math.min(count, bestFirst), rowLength);
-    addRows(
-      space.x + stripWidth,
-      l,
-      w,
-      Math.max(0, count - bestFirst),
-      Math.min(count, this.fits(space.l, w)),
-    );
+
+    const first = Math.min(count, bestFirst);
+    addRows(space.x, w, l, first);
+    addRows(space.x + stripWidth, l, w, count - first);
     return grids;
   }
 
@@ -854,17 +831,17 @@ export class PackageService {
       const count = plan.remaining[group];
       if (count * item.volume < bestVolume) continue;
       if (
-        !this.fits(short, item.sides[0]) ||
-        !this.fits(middle, item.sides[1]) ||
-        !this.fits(long, item.sides[2])
+        (short / item.sides[0]) * TOL < 1 ||
+        (middle / item.sides[1]) * TOL < 1 ||
+        (long / item.sides[2]) * TOL < 1
       )
         continue;
       for (const turn of start ? [start.turn] : item.turns) {
-        const cols = Math.min(count, this.fits(space.w, turn.w));
+        const cols = Math.min(count, Math.floor((space.w / turn.w) * TOL));
         if (!cols) continue;
-        const rows = Math.min(count, this.fits(space.l, turn.l));
+        const rows = Math.min(count, Math.floor((space.l / turn.l) * TOL));
         if (!rows) continue;
-        const levels = this.fits(space.h, turn.h);
+        const levels = Math.floor((space.h / turn.h) * TOL);
         if (!levels) continue;
         const orders = cols * rows <= count ? 1 : 2;
         for (let order = 0; order < orders; order++) {
@@ -896,10 +873,5 @@ export class PackageService {
       ny: bestY,
       nz: bestZ,
     };
-  }
-
-  private fits(span: number, size: number): number {
-    const ratio = span / size;
-    return Math.floor(ratio + 4 * Number.EPSILON * ratio);
   }
 }

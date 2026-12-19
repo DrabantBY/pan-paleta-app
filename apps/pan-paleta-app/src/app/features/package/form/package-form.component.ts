@@ -1,13 +1,13 @@
 import { Component, computed, inject, injectAsync, linkedSignal } from '@angular/core';
 import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signals';
-import { MatFabButton } from '@angular/material/button';
+import { MatCheckbox } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
-import { MatIcon } from '@angular/material/icon';
 import { MatError } from '@angular/material/input';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { BOX_INITIAL_VALUE, PACKAGE_INITIAL_VALUE } from '../../../common/const';
+import { FooterSlotDirective } from '../../../common/directives';
 import { PackageStoreService } from '../../../common/services';
 import type { Package } from '../../../common/types';
 import {
@@ -18,19 +18,17 @@ import {
 } from '../../../common/ui';
 import { randomHexColor } from '../../../common/utils';
 import { BoxFormFieldComponent, PalletFormFieldComponent } from '../components';
-import { PackageService } from '../services';
+import { MonoPackageService, MultiPackageService } from '../services';
 import { packageFormSchema } from './package-form.schema';
 
 @Component({
   selector: 'pal-package-form',
   templateUrl: './package-form.component.html',
   styleUrl: './package-form.component.scss',
-  providers: [PackageService],
+  providers: [MultiPackageService, MonoPackageService],
   imports: [
     FormField,
     FormRoot,
-    MatFabButton,
-    MatIcon,
     MatDivider,
     PalletFormFieldComponent,
     BoxFormFieldComponent,
@@ -38,15 +36,20 @@ import { packageFormSchema } from './package-form.schema';
     InputFieldStringComponent,
     FormActionComponent,
     MatError,
+    MatCheckbox,
+    FooterSlotDirective,
   ],
 })
 export class PackageFormComponent {
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
-  private readonly lazyPackageService = injectAsync(() =>
-    import('../services').then((s) => s.PackageService),
-  );
   private readonly packageStoreService = inject(PackageStoreService);
+  private readonly lazyMultiPackageService = injectAsync(() =>
+    import('../services').then((s) => s.MultiPackageService),
+  );
+  private readonly lazyMonoPackageService = injectAsync(() =>
+    import('../services').then((s) => s.MonoPackageService),
+  );
 
   protected readonly packageInitialModel = linkedSignal<Package.FormData>(
     this.packageStoreService.packageInitial,
@@ -128,7 +131,9 @@ export class PackageFormComponent {
   private async submitForm(form: FieldTree<Package.FormData>): Promise<void> {
     const formData = form().value();
     this.packageStoreService.setPackageValue(formData);
-    const packageService = await this.lazyPackageService();
+    const packageService = await (formData.mono
+      ? this.lazyMonoPackageService()
+      : this.lazyMultiPackageService());
     const packageResult = packageService.calculate(formData);
     this.packageStoreService.setPackageState(packageResult);
     this.router.navigate(['/pallet']);

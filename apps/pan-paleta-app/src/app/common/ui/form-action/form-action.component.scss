@@ -1,19 +1,29 @@
-:host-context(.delete-btn) {
-  button {
-    color: var(--mat-sys-error);
+@use '@angular/material' as mat;
 
-    &:disabled {
-      color: var(--mat-sys-secondary);
-    }
-  }
+:host-context(.error-btn) {
+  @include mat.fab-overrides((
+    small-foreground-color: var(--mat-sys-on-error-container),
+    small-container-color: var(--mat-sys-error-container)
+  ))
 }
 
-:host-context(.insert-btn) {
-  button {
-    color: var(--mat-sys-primary);
+:host-context(.primary-btn) {
+  @include mat.fab-overrides((
+    small-foreground-color: var(--mat-sys-on-primary-container),
+    small-container-color: var(--mat-sys-primary-container)
+  ))
+}
 
-    &:disabled {
-      color: var(--mat-sys-secondary);
-    }
-  }
+:host-context(.secondary-btn) {
+  @include mat.fab-overrides((
+    small-foreground-color: var(--mat-sys-on-secondary-container),
+    small-container-color: var(--mat-sys-secondary-container)
+  ))
+}
+
+:host-context(.tertiary-btn) {
+  @include mat.fab-overrides((
+    small-foreground-color: var(--mat-sys-on-tertiary-container),
+    small-container-color: var(--mat-sys-tertiary-container)
+  ))
 }

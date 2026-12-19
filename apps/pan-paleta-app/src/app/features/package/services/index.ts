@@ -1,1 +1,2 @@
-export * from './package.service';
+export * from './monopackage.service';
+export * from './multipackage.service';
