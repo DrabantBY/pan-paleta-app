@@ -27,13 +27,22 @@
   <fieldset name="pallet">
     <legend>
       Pallet
-      <pal-form-action
-        class="secondary-btn"
-        tooltipText="Reset pallet"
-        icon="box-reset"
-        [disabled]="!packageForm.pallet().dirty()"
-        (clickEvent)="resetPallet()"
-      />
+      <div class="actions-row">
+        <mat-checkbox
+          labelPosition="before"
+          [formField]="packageForm.mono"
+        >
+          mono
+        </mat-checkbox>
+        <mat-divider vertical />
+        <pal-form-action
+          class="secondary-btn"
+          tooltipText="Reset pallet"
+          icon="box-reset"
+          [disabled]="!packageForm.pallet().dirty()"
+          (clickEvent)="resetPallet()"
+        />
+      </div>
     </legend>
     <pal-pallet-form-field [formValue]="packageForm.pallet" />
   </fieldset>

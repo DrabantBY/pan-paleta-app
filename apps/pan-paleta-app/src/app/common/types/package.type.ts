@@ -15,6 +15,7 @@ export namespace Package {
     description: string;
     boxes: BoxData[];
     pallet: PalletData;
+    mono: boolean;
   }
 
   export interface PalletData {

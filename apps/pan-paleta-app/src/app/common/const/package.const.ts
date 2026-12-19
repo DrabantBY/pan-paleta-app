@@ -23,4 +23,5 @@ export const PACKAGE_INITIAL_VALUE: Package.FormData = {
   description: '',
   boxes: [{ ...BOX_INITIAL_VALUE }],
   pallet: PALLET_INITIAL_VALUE,
+  mono: false,
 };
