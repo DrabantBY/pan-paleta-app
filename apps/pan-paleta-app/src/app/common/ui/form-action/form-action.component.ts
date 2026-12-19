@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, input, output } from '@angular/core';
-import { MatIconButton } from '@angular/material/button';
+import { MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 
@@ -7,14 +7,14 @@ import { MatTooltip } from '@angular/material/tooltip';
   selector: 'pal-form-action',
   templateUrl: './form-action.component.html',
   styleUrl: './form-action.component.scss',
-  imports: [MatIcon, MatIconButton, MatTooltip],
+  imports: [MatIcon, MatMiniFabButton, MatTooltip],
 })
 export class FormActionComponent {
   readonly icon = input.required<string>();
   readonly tooltipText = input.required<string>();
-
+  readonly type = input<'submit' | 'reset' | 'button'>('button');
+  readonly formId = input<string>();
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
-
   readonly clickEvent = output<void>();
 
   protected emitClickEvent(): void {

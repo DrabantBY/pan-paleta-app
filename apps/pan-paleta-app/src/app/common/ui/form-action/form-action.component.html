@@ -1,7 +1,8 @@
 <button
-  matIconButton
-  type="button"
+  [attr.form]="formId()"
+  matMiniFab
   matTooltipPosition="above"
+  [type]="type()"
   [matTooltip]="tooltipText()"
   [disabled]="disabled()"
   (click)="emitClickEvent()"

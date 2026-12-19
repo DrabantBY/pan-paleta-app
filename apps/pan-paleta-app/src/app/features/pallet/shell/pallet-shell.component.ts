@@ -1,15 +1,22 @@
 import { Component, inject } from '@angular/core';
 import { BreakpointService } from '@libs/services';
 import { NgtCanvas } from 'angular-three/dom';
+import { HeaderSlotDirective } from '../../../common/directives';
 import { PackageStoreService } from '../../../common/services';
-import { ReportListComponent } from '../components';
+import { ReportListComponent, ReportSheetComponent } from '../components';
 import { SceneGraphComponent } from '../scene-graph/scene-graph.component';
 
 @Component({
   selector: 'pal-pallet-shell',
   templateUrl: './pallet-shell.component.html',
   styleUrl: './pallet-shell.component.scss',
-  imports: [NgtCanvas, SceneGraphComponent, ReportListComponent],
+  imports: [
+    NgtCanvas,
+    HeaderSlotDirective,
+    SceneGraphComponent,
+    ReportListComponent,
+    ReportSheetComponent,
+  ],
 })
 export class PalletShellComponent {
   private readonly packageStoreService = inject(PackageStoreService);

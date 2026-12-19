@@ -1,9 +1,8 @@
-import type { TemplateRef } from '@angular/core';
-import { Component, inject } from '@angular/core';
+import { Component, inject, input, type TemplateRef } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { PackageStoreService } from '../../../../common/services';
+import type { Package } from '../../../../common/types';
 import { ReportListComponent } from '../report-list/report-list.component';
 
 @Component({
@@ -14,10 +13,9 @@ import { ReportListComponent } from '../report-list/report-list.component';
 })
 export class ReportSheetComponent {
   private readonly bottomSheet = inject(MatBottomSheet);
-  private readonly packageStoreService = inject(PackageStoreService);
 
-  protected readonly placedBoxes = this.packageStoreService.packageBoxes;
-  protected readonly remainder = this.packageStoreService.remaindBoxes;
+  readonly placedBoxes = input.required<Package.BoxShape[]>();
+  readonly remainder = input.required<Package.BoxData[]>();
 
   protected openBottomSheet(template: TemplateRef<ReportListComponent>): void {
     this.bottomSheet.open(template);

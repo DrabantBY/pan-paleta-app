@@ -15,4 +15,11 @@
     [placedBoxes]="placedBoxes()"
   />
 </div>
+} } @else { @defer(on immediate) {
+<ng-container *headerSlot>
+  <pal-report-sheet
+    [remainder]="remainder()"
+    [placedBoxes]="placedBoxes()"
+  />
+</ng-container>
 } }

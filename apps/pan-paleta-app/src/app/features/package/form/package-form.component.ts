@@ -1,13 +1,12 @@
 import { Component, computed, inject, injectAsync, linkedSignal } from '@angular/core';
 import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signals';
-import { MatFabButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
-import { MatIcon } from '@angular/material/icon';
 import { MatError } from '@angular/material/input';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { BOX_INITIAL_VALUE, PACKAGE_INITIAL_VALUE } from '../../../common/const';
+import { FooterSlotDirective } from '../../../common/directives';
 import { PackageStoreService } from '../../../common/services';
 import type { Package } from '../../../common/types';
 import {
@@ -29,8 +28,6 @@ import { packageFormSchema } from './package-form.schema';
   imports: [
     FormField,
     FormRoot,
-    MatFabButton,
-    MatIcon,
     MatDivider,
     PalletFormFieldComponent,
     BoxFormFieldComponent,
@@ -38,6 +35,7 @@ import { packageFormSchema } from './package-form.schema';
     InputFieldStringComponent,
     FormActionComponent,
     MatError,
+    FooterSlotDirective,
   ],
 })
 export class PackageFormComponent {
