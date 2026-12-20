@@ -3,6 +3,7 @@
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
   interpolate-size: allow-keywords;
+  view-transition-name: none;
   // user-select: none;
 
   *,
@@ -68,4 +69,26 @@ button {
 
 .mat-mdc-form-field-error-wrapper {
   padding-inline: 0 !important;
+}
+
+::view-transition-old(page) {
+  animation: page-enter 0.5s linear both;
+}
+
+::view-transition-new(page) {
+  animation: page-leave 0.5s linear both
+}
+
+@keyframes page-enter {
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes page-leave {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
 }

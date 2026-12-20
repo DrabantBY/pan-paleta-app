@@ -6,7 +6,7 @@ import { appRoutes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(appRoutes, withViewTransitions()),
+    provideRouter(appRoutes, withViewTransitions({ skipInitialTransition: true })),
     provideSvgIcons(),
   ],
 };
