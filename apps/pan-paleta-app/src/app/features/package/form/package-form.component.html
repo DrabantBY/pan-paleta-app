@@ -75,28 +75,38 @@
         />
       </div>
     </legend>
-    @for(box of packageInitialModel().boxes; track $index) {
-    <pal-box-form-field [formValue]="packageForm.boxes[$index]">
-      <div class="actions-col">
-        <pal-form-action
-          class="secondary-btn"
-          icon="box-reset"
-          tooltipText="Reset box"
-          [disabled]="!packageForm.boxes[$index]().dirty()"
-          (clickEvent)="resetBoxField($index)"
-        />
-        <pal-form-action
-          class="error-btn"
-          icon="box-remove"
-          tooltipText="Delete box"
-          (clickEvent)="deleteBoxField($index)"
-        />
-      </div>
-    </pal-box-form-field>
-    <mat-divider />
-    } @empty {
-    <mat-error>{{packageForm.boxes().errors()[0].message}}</mat-error>
-    }
+
+    <ul class="scroll-list">
+      @for(box of packageInitialModel().boxes; track $index) {
+      <li>
+        <pal-box-form-field [formValue]="packageForm.boxes[$index]">
+          <div class="actions-col">
+            <pal-form-action
+              class="secondary-btn"
+              icon="box-reset"
+              tooltipText="Reset box"
+              [disabled]="!packageForm.boxes[$index]().dirty()"
+              (clickEvent)="resetBoxField($index)"
+            />
+            <pal-form-action
+              class="error-btn"
+              icon="box-remove"
+              tooltipText="Delete box"
+              (clickEvent)="deleteBoxField($index)"
+            />
+          </div>
+        </pal-box-form-field>
+
+        @if($index < $count) {
+        <mat-divider />
+        }
+      </li>
+      } @empty {
+      <li>
+        <mat-error> {{ packageForm.boxes().errors()[0].message }} </mat-error>
+      </li>
+      }
+    </ul>
   </fieldset>
 </form>
 
