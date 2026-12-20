@@ -52,24 +52,63 @@
     text-transform: uppercase;
   }
 
-  .actions-row {
+  .actions-row,
+  .actions-col {
     display: flex;
-    align-items: center;
     gap: 0.5rem;
   }
 
+  .actions-row {
+    align-items: center;
+  }
+
   .actions-col {
-    display:  flex;
     flex-direction: column;
-    gap: 0.5rem;
   }
 
   .scroll-list {
     flex-grow: 1;
     overflow-y: auto;
+    scroll-snap-type: y mandatory;
+
+    li {
+      overflow: clip;
+      &.insert-animation:last-child {
+        scroll-snap-align: end;
+      }
+    }
 
     li + li {
       margin-block-start: 0.5rem;
+    }
+
+    .insert-animation {
+      animation-name: insert-field;
+    }
+
+    .delete-animation {
+      animation-name: delete-field;
+    }
+
+    .insert-animation,
+    .delete-animation {
+      animation-duration: .3s;
+      animation-timing-function: ease-in-out;
+      max-block-size: max-content;
+    }
+
+    @keyframes insert-field {
+      from {
+        max-block-size: 0;
+        margin-block-start: 0;
+      }
+    }
+
+    @keyframes delete-field {
+      to {
+        max-block-size: 0;
+        margin-block-start: 0;
+      }
     }
   }
 }

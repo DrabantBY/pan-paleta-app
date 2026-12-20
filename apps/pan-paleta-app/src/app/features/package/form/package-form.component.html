@@ -78,7 +78,10 @@
 
     <ul class="scroll-list">
       @for(box of packageInitialModel().boxes; track $index) {
-      <li>
+      <li
+        animate.enter="insert-animation"
+        animate.leave="delete-animation"
+      >
         <pal-box-form-field [formValue]="packageForm.boxes[$index]">
           <div class="actions-col">
             <pal-form-action
@@ -96,10 +99,7 @@
             />
           </div>
         </pal-box-form-field>
-
-        @if($index < $count) {
         <mat-divider />
-        }
       </li>
       } @empty {
       <li>
