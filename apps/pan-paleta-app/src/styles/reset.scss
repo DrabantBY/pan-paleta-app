@@ -71,24 +71,24 @@ button {
   padding-inline: 0 !important;
 }
 
-::view-transition-old(page) {
-  animation: page-enter 0.5s linear both;
-}
-
-::view-transition-new(page) {
-  animation: page-leave 0.5s linear both
-}
-
-@keyframes page-enter {
-  to {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-}
-
-@keyframes page-leave {
-  from {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-}
+// ::view-transition-old(page) {
+//   animation: page-enter 0.3s linear both;
+// }
+//
+// ::view-transition-new(page) {
+//   animation: page-leave 0.3s linear both;
+// }
+//
+// @keyframes page-enter {
+//   to {
+//     opacity: 0;
+//     translate: 2% 2%;
+//   }
+// }
+//
+// @keyframes page-leave {
+//   from {
+//     opacity: 0;
+//     translate: -2% -2%;
+//   }
+// }
