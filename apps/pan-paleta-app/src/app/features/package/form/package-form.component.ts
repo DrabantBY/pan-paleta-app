@@ -61,41 +61,35 @@ export class PackageFormComponent {
     },
   });
 
-  protected readonly disableReset = computed(() => !this.packageForm().dirty());
+  protected readonly disableReset = computed<boolean>(() => !this.packageForm().dirty());
+  protected readonly disableResetBoxFields = computed<boolean>(
+    () => !this.packageForm.boxes().dirty(),
+  );
 
   protected insertBoxField(): void {
-    this.packageInitialModel.update((prev) => ({
+    this.packageForm.boxes().value.update((prev) => [
       ...prev,
-      boxes: [
-        ...prev.boxes,
-        {
-          ...BOX_INITIAL_VALUE,
-          color: randomHexColor(),
-        },
-      ],
-    }));
+      {
+        ...BOX_INITIAL_VALUE,
+        color: randomHexColor(),
+      },
+    ]);
+
+    this.packageForm.boxes().markAsDirty();
   }
 
-  protected async deleteBoxField(index: number): Promise<void> {
-    const confirmed = await this.openDialog();
-
-    if (!confirmed) return;
-
-    this.packageInitialModel.update((prev) => ({
-      ...prev,
-      boxes: prev.boxes.filter((_, i) => i !== index),
-    }));
+  protected async deleteBoxField(box: FieldTree<Package.BoxData, number>): Promise<void> {
+    const hasConfirm = await this.openDialog();
+    if (!hasConfirm) return;
+    this.packageForm.boxes().value.update((prev) => prev.filter((item) => item !== box().value()));
+    this.packageForm.boxes().markAsDirty();
   }
 
   protected async deleteBoxFields(): Promise<void> {
-    const confirmed = await this.openDialog();
-
-    if (!confirmed) return;
-
-    this.packageInitialModel.update((prev) => ({
-      ...prev,
-      boxes: [],
-    }));
+    const hasConfirm = await this.openDialog();
+    if (!hasConfirm) return;
+    this.packageForm.boxes().value.set([]);
+    this.packageForm.boxes().markAsDirty();
   }
 
   protected resetLayout(): void {
@@ -108,24 +102,16 @@ export class PackageFormComponent {
   }
 
   protected resetBoxFields(): void {
-    const initialValues = this.packageForm
-      .boxes()
-      .value()
-      .map(() => ({
-        ...BOX_INITIAL_VALUE,
-      }));
-    this.packageForm.boxes().reset(initialValues);
+    this.packageForm.boxes().reset(this.resetBoxValue());
   }
 
-  protected resetBoxField(index: number): void {
-    const controlField = this.packageForm.boxes[index]();
-    controlField.controlValue.update((prev) => ({ ...prev, ...BOX_INITIAL_VALUE }));
-    controlField.reset();
+  protected resetBoxField(box: FieldTree<Package.BoxData, number>): void {
+    box().reset({ ...box().value(), ...BOX_INITIAL_VALUE });
   }
 
   protected resetForm(event: Event): void {
     event.preventDefault();
-    this.packageForm().reset(PACKAGE_INITIAL_VALUE);
+    this.packageForm().reset({ ...PACKAGE_INITIAL_VALUE, boxes: this.resetBoxValue() });
   }
 
   private async submitForm(form: FieldTree<Package.FormData>): Promise<void> {
@@ -148,5 +134,10 @@ export class PackageFormComponent {
     });
 
     return firstValueFrom(dialogRef.afterClosed());
+  }
+
+  // to remove warning NG0956 with one box in array
+  private resetBoxValue(): Package.BoxData[] {
+    return [{ ...this.packageForm.boxes().value()[0], ...BOX_INITIAL_VALUE }];
   }
 }

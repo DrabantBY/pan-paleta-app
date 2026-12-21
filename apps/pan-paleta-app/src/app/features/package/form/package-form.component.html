@@ -70,32 +70,32 @@
           class="secondary-btn"
           icon="box-reset"
           tooltipText="Reset all boxes"
-          [disabled]="!packageForm.boxes().dirty()"
+          [disabled]="disableResetBoxFields()"
           (clickEvent)="resetBoxFields()"
         />
       </div>
     </legend>
 
     <ul class="scroll-list">
-      @for(box of packageInitialModel().boxes; track $index) {
+      @for(box of packageForm.boxes; track box) {
       <li
         animate.enter="insert-animation"
         animate.leave="delete-animation"
       >
-        <pal-box-form-field [formValue]="packageForm.boxes[$index]">
+        <pal-box-form-field [formValue]="box">
           <div class="actions-col">
             <pal-form-action
               class="secondary-btn"
               icon="box-reset"
               tooltipText="Reset box"
-              [disabled]="!packageForm.boxes[$index]().dirty()"
-              (clickEvent)="resetBoxField($index)"
+              [disabled]="!box().dirty()"
+              (clickEvent)="resetBoxField(box)"
             />
             <pal-form-action
               class="error-btn"
               icon="box-remove"
               tooltipText="Delete box"
-              (clickEvent)="deleteBoxField($index)"
+              (clickEvent)="deleteBoxField(box)"
             />
           </div>
         </pal-box-form-field>
