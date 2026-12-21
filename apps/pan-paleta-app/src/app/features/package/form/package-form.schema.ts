@@ -12,28 +12,35 @@ export const packageFormSchema = ({ pallet, boxes }: SchemaPathTree<Package.Form
   palletFormFieldSchema(pallet);
   minLength(boxes, 1, { message: 'At least one box is required' });
   applyEach(boxes, boxFormFieldSchema);
-  validateTree(boxes, (ctx) => {
+  validateTree(boxes, ({ value, fieldTree }) => {
+
+    if (value().length < 2) return null;
+
+    const colorsMap = new Map<string, number | null>();
     const errors: ValidationError.WithOptionalFieldTree[] = [];
-
-    const colorsMap = new Map<string, number[]>();
-
-    ctx.value().forEach(({ color }, i) => {
-      const indexList = colorsMap.get(color);
-      if (indexList) indexList.push(i);
-      else colorsMap.set(color, [i]);
-    });
-
-    for (const indexList of colorsMap.values()) {
-      if (indexList.length > 1) {
-        for (const index of indexList) {
-          errors.push({
-            kind: 'duplicate',
-            message: 'Color is already used',
-            fieldTree: ctx.fieldTree[index].color,
-          });
-        }
-      }
+    const addError = (index: number): void => {
+      errors.push({
+        kind: 'duplicate',
+        message: 'Color is already used',
+        fieldTree: fieldTree[index].color,
+      });
     }
+
+    value().forEach(({ color }, index) => {
+      const colorIndex = colorsMap.get(color);
+
+      if (colorIndex === undefined) {
+        colorsMap.set(color, index);
+        return;
+      }
+
+      if (colorIndex !== null) {
+        addError(colorIndex);
+        colorsMap.set(color, null);
+      }
+
+      addError(index);
+    });
 
     return errors;
   });

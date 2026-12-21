@@ -138,6 +138,6 @@ export class PackageFormComponent {
 
   // to remove warning NG0956 with one box in array
   private resetBoxValue(): Package.BoxData[] {
-    return [{ ...this.packageForm.boxes().value()[0], ...BOX_INITIAL_VALUE }];
+    return [{ ...this.packageForm.boxes().value().at(0), ...BOX_INITIAL_VALUE }];
   }
 }

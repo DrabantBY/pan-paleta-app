@@ -103,7 +103,7 @@
       </li>
       } @empty {
       <li>
-        <mat-error> {{ packageForm.boxes().errors()[0].message }} </mat-error>
+        <mat-error> {{ packageForm.boxes().getError('minLength')?.message }} </mat-error>
       </li>
       }
     </ul>
