@@ -3,8 +3,17 @@ import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signal
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
+import {
+  MatAccordion,
+  MatExpansionPanel,
+  MatExpansionPanelDescription,
+  MatExpansionPanelHeader,
+  MatExpansionPanelTitle,
+} from '@angular/material/expansion';
+import { MatIcon } from '@angular/material/icon';
 import { MatError } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { BreakpointService } from '@libs/services';
 import { firstValueFrom } from 'rxjs';
 import { BOX_INITIAL_VALUE, PACKAGE_INITIAL_VALUE } from '../../../common/const';
 import { FooterSlotDirective } from '../../../common/directives';
@@ -38,6 +47,12 @@ import { packageFormSchema } from './package-form.schema';
     MatError,
     MatCheckbox,
     FooterSlotDirective,
+    MatAccordion,
+    MatExpansionPanel,
+    MatExpansionPanelHeader,
+    MatExpansionPanelTitle,
+    MatExpansionPanelDescription,
+    MatIcon,
   ],
 })
 export class PackageFormComponent {
@@ -50,6 +65,8 @@ export class PackageFormComponent {
   private readonly lazyMonoPackageService = injectAsync(() =>
     import('../services').then((s) => s.MonoPackageService),
   );
+
+  protected readonly isMobile = inject(BreakpointService).isMobile;
 
   protected readonly packageInitialModel = linkedSignal<Package.FormData>(
     this.packageStoreService.packageInitial,
@@ -82,13 +99,6 @@ export class PackageFormComponent {
     const hasConfirm = await this.openDialog();
     if (!hasConfirm) return;
     this.packageForm.boxes().value.update((prev) => prev.filter((item) => item !== box().value()));
-    this.packageForm.boxes().markAsDirty();
-  }
-
-  protected async deleteBoxFields(): Promise<void> {
-    const hasConfirm = await this.openDialog();
-    if (!hasConfirm) return;
-    this.packageForm.boxes().value.set([]);
     this.packageForm.boxes().markAsDirty();
   }
 

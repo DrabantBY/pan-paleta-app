@@ -13,7 +13,6 @@ export const packageFormSchema = ({ pallet, boxes }: SchemaPathTree<Package.Form
   minLength(boxes, 1, { message: 'At least one box is required' });
   applyEach(boxes, boxFormFieldSchema);
   validateTree(boxes, ({ value, fieldTree }) => {
-
     if (value().length < 2) return null;
 
     const colorsMap = new Map<string, number | null>();
@@ -24,7 +23,7 @@ export const packageFormSchema = ({ pallet, boxes }: SchemaPathTree<Package.Form
         message: 'Color is already used',
         fieldTree: fieldTree[index].color,
       });
-    }
+    };
 
     value().forEach(({ color }, index) => {
       const colorIndex = colorsMap.get(color);

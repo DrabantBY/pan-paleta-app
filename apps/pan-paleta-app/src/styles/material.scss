@@ -26,6 +26,13 @@
   @include mat.list-overrides((
     list-item-three-line-container-height: auto,
   ));
+
+  @include mat.expansion-overrides((
+    header-collapsed-state-height: auto,
+    header-expanded-state-height: auto,
+    header-text-size: var(--mat-sys-title-large-size),
+    container-background-color: var(--mat-sys-surface-container),
+  ));
 }
 
 body {
