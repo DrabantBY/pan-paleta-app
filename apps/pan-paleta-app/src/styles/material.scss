@@ -28,6 +28,7 @@
   ));
 
   @include mat.expansion-overrides((
+    container-shape: 0,
     header-collapsed-state-height: auto,
     header-expanded-state-height: auto,
     header-text-size: var(--mat-sys-title-large-size),
