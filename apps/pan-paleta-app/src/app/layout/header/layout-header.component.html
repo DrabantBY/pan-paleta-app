@@ -4,7 +4,7 @@
   }
 
   <div class="actions">
-    <ng-content />
+    <ng-container [ngTemplateOutlet]="slot()" />
 
     @if(isMobile()) {
     <button
