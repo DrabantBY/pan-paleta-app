@@ -6,4 +6,12 @@
   mat-label {
     text-transform: uppercase;
   }
+
+  .mat-form-field-disabled [matTextSuffix] {
+    color: color-mix(in srgb, var(--mat-sys-on-surface) 38%, transparent);
+  }
+
+  .mat-form-field-invalid [matTextSuffix] {
+    color: var(--mat-sys-error);
+  }
 }

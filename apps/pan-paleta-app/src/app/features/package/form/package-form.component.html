@@ -3,111 +3,134 @@
   [formRoot]="packageForm"
   (reset)="resetForm($event)"
 >
-  <fieldset name="layout">
-    <legend>
-      Layout
-      <pal-form-action
-        class="secondary-btn"
-        tooltipText="Reset layout"
-        icon="box-reset"
-        [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
-        (clickEvent)="resetLayout()"
+  <mat-accordion
+    multi
+    togglePosition="before"
+  >
+    <mat-expansion-panel [expanded]="!isMobile()">
+      <mat-expansion-panel-header>
+        <mat-panel-title> Layout </mat-panel-title>
+        <mat-panel-description>
+          <pal-form-action
+            class="secondary-btn"
+            tooltipText="Reset layout"
+            icon="box-reset"
+            [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
+            (clickEvent)="resetLayout()"
+            (click)="$event.stopPropagation()"
+          />
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <div class="layout">
+        <pal-input-field-string
+          label="name"
+          [formField]="packageForm.name"
+        />
+        <pal-input-field-indent
+          label="description"
+          [formField]="packageForm.description"
+        />
+      </div>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel [expanded]="!isMobile()">
+      <mat-expansion-panel-header>
+        <mat-panel-title> Pallet </mat-panel-title>
+        <mat-panel-description>
+          <mat-checkbox
+            labelPosition="before"
+            [formField]="packageForm.mono"
+            (click)="$event.stopPropagation()"
+          >
+            mono
+          </mat-checkbox>
+          <mat-divider vertical />
+          <pal-form-action
+            class="secondary-btn"
+            tooltipText="Reset pallet"
+            icon="box-reset"
+            [disabled]="!packageForm.pallet().dirty()"
+            (clickEvent)="resetPallet()"
+            (click)="$event.stopPropagation()"
+          />
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      <pal-pallet-form-field
+        [formValue]="packageForm.pallet"
+        class="pallet"
       />
-    </legend>
-    <pal-input-field-string
-      label="name"
-      [formField]="packageForm.name"
-    />
-    <pal-input-field-indent
-      label="description"
-      [formField]="packageForm.description"
-    />
-  </fieldset>
+    </mat-expansion-panel>
 
-  <fieldset name="pallet">
-    <legend>
-      Pallet
-      <div class="actions-row">
-        <mat-checkbox
-          labelPosition="before"
-          [formField]="packageForm.mono"
-        >
-          mono
-        </mat-checkbox>
-        <mat-divider vertical />
-        <pal-form-action
-          class="secondary-btn"
-          tooltipText="Reset pallet"
-          icon="box-reset"
-          [disabled]="!packageForm.pallet().dirty()"
-          (clickEvent)="resetPallet()"
-        />
-      </div>
-    </legend>
-    <pal-pallet-form-field [formValue]="packageForm.pallet" />
-  </fieldset>
+    <mat-expansion-panel
+      #boxes
+      expanded
+      class="box-list"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title> Boxes: {{ packageForm.boxes.length }}</mat-panel-title>
+        <mat-panel-description>
+          <pal-form-action
+            class="primary-btn"
+            icon="box-add"
+            tooltipText="Insert box"
+            (clickEvent)="insertBoxField()"
+            (click.stop)="boxes.open()"
+          />
+          <mat-divider vertical />
+          <pal-form-action
+            class="secondary-btn"
+            icon="box-reset"
+            tooltipText="Reset all boxes"
+            [disabled]="disableResetBoxFields()"
+            (clickEvent)="resetBoxFields()"
+            (click.stop)="boxes.open()"
+          />
+        </mat-panel-description>
+      </mat-expansion-panel-header>
 
-  <fieldset name="boxes">
-    <legend>
-      Boxes
-      <div class="actions-row">
-        <pal-form-action
-          class="primary-btn"
-          icon="box-add"
-          tooltipText="Insert box"
-          (clickEvent)="insertBoxField()"
-        />
-        <mat-divider vertical />
-        <pal-form-action
-          class="error-btn"
-          icon="box-remove"
-          tooltipText="Delete all boxes"
-          [disabled]="packageForm.boxes.length === 0"
-          (clickEvent)="deleteBoxFields()"
-        />
-        <mat-divider vertical />
-        <pal-form-action
-          class="secondary-btn"
-          icon="box-reset"
-          tooltipText="Reset all boxes"
-          [disabled]="disableResetBoxFields()"
-          (clickEvent)="resetBoxFields()"
-        />
-      </div>
-    </legend>
-
-    <ul class="scroll-list">
-      @for(box of packageForm.boxes; track box) {
-      <li
-        animate.enter="insert-animation"
-        animate.leave="delete-animation"
+      <mat-accordion
+        multi
+        togglePosition="before"
       >
-        <pal-box-form-field [formValue]="box">
-          <div class="actions-col">
-            <pal-form-action
-              class="secondary-btn"
-              icon="box-reset"
-              tooltipText="Reset box"
-              [disabled]="!box().dirty()"
-              (clickEvent)="resetBoxField(box)"
-            />
-            <pal-form-action
-              class="error-btn"
-              icon="box-remove"
-              tooltipText="Delete box"
-              (clickEvent)="deleteBoxField(box)"
-            />
-          </div>
-        </pal-box-form-field>
-        <mat-divider />
-      </li>
-      } @empty {
-      <li>
+        @for(box of packageForm.boxes; track box) {
+        <mat-expansion-panel
+          animate.enter="insert-animation"
+          animate.leave="delete-animation"
+          [expanded]="!isMobile()"
+        >
+          <mat-expansion-panel-header>
+            <mat-panel-title [style.color]="box().value().color">
+              <mat-icon svgIcon="box" />
+              Box
+            </mat-panel-title>
+            <mat-panel-description>
+              <pal-form-action
+                class="error-btn"
+                icon="box-remove"
+                tooltipText="Delete box"
+                (clickEvent)="deleteBoxField(box)"
+                (click)="$event.stopPropagation()"
+              />
+              <mat-divider vertical />
+              <pal-form-action
+                class="secondary-btn"
+                icon="box-reset"
+                tooltipText="Reset box"
+                [disabled]="!box().dirty()"
+                (clickEvent)="resetBoxField(box)"
+                (click)="$event.stopPropagation()"
+              />
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <pal-box-form-field [formValue]="box" />
+        </mat-expansion-panel>
+        } @empty {
         <mat-error> {{ packageForm.boxes().getError('minLength')?.message }} </mat-error>
-      </li>
-      }
-    </ul>
-  </fieldset>
+        }
+      </mat-accordion>
+    </mat-expansion-panel>
+  </mat-accordion>
 </form>
 
 <div
