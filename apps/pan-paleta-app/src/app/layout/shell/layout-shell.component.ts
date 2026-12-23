@@ -2,7 +2,7 @@ import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { MatDivider } from '@angular/material/divider';
 import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
 import { BreakpointService } from '@libs/services';
-import { footerSlotProvider, headerSlotProvider } from '../../common/directives';
+import { footerSlotProvider, headerSlotProvider, headerTitleSlotProvider } from '../../common/directives';
 import { LayoutFooterComponent } from '../footer/layout-footer.component';
 import { LayoutHeaderComponent } from '../header/layout-header.component';
 import { MainNavLaptopComponent } from '../main-nav-laptop/main-nav-laptop.component';
@@ -12,7 +12,7 @@ import { MainNavMobileComponent } from '../main-nav-mobile/main-nav-mobile.compo
   selector: 'pal-layout-shell',
   templateUrl: './layout-shell.component.html',
   styleUrl: './layout-shell.component.scss',
-  providers: [headerSlotProvider, footerSlotProvider],
+  providers: [headerSlotProvider, headerTitleSlotProvider, footerSlotProvider],
   imports: [
     LayoutFooterComponent,
     LayoutHeaderComponent,

@@ -5,6 +5,7 @@ import { HeaderSlotDirective } from '../../../common/directives';
 import { PackageStoreService } from '../../../common/services';
 import { ReportListComponent, ReportSheetComponent } from '../components';
 import { SceneGraphComponent } from '../scene-graph/scene-graph.component';
+import { HeaderTitleSlotDirective } from '../../../common/directives';
 
 @Component({
   selector: 'pal-pallet-shell',
@@ -16,6 +17,7 @@ import { SceneGraphComponent } from '../scene-graph/scene-graph.component';
     SceneGraphComponent,
     ReportListComponent,
     ReportSheetComponent,
+    HeaderTitleSlotDirective
   ],
 })
 export class PalletShellComponent {

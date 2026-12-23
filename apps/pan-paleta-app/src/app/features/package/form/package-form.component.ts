@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
 import { BreakpointService } from '@libs/services';
 import { firstValueFrom } from 'rxjs';
 import { BOX_INITIAL_VALUE, PACKAGE_INITIAL_VALUE } from '../../../common/const';
-import { FooterSlotDirective } from '../../../common/directives';
+import { FooterSlotDirective, HeaderTitleSlotDirective } from '../../../common/directives';
 import { PackageStoreService } from '../../../common/services';
 import type { Package } from '../../../common/types';
 import {
@@ -41,6 +41,7 @@ import { packageFormSchema } from './package-form.schema';
     MatError,
     MatCheckbox,
     FooterSlotDirective,
+    HeaderTitleSlotDirective,
     MatAccordion,
     ExpandPanelComponent,
   ],
