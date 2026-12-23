@@ -1,0 +1,16 @@
+<mat-expansion-panel [expanded]="expanded()">
+  <mat-expansion-panel-header>
+    <mat-panel-title [style.color]="color()">
+      @if(icon(); as svg) {
+      <mat-icon [svgIcon]="svg" />
+      } {{ title()}}
+    </mat-panel-title>
+    <mat-panel-description>
+      {{ description() }}
+      <ng-container [ngTemplateOutlet]="actionSlot()" />
+    </mat-panel-description>
+  </mat-expansion-panel-header>
+  <ng-template matExpansionPanelContent>
+    <ng-container [ngTemplateOutlet]="masterSlot()" />
+  </ng-template>
+</mat-expansion-panel>

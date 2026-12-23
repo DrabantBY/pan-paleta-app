@@ -11,16 +11,12 @@
     } }
   </mat-sidenav>
   <mat-sidenav-content>
-    <pal-layout-header [(menuStateModel)]="menuState">
-      <ng-container [ngTemplateOutlet]="headerSlotData()" />
-    </pal-layout-header>
+    <pal-layout-header [(menuStateModel)]="menuState" />
     <mat-divider />
     <main>
       <ng-content />
     </main>
     <mat-divider />
-    <pal-layout-footer>
-      <ng-container [ngTemplateOutlet]="footerSlotData()" />
-    </pal-layout-footer>
+    <pal-layout-footer />
   </mat-sidenav-content>
 </mat-sidenav-container>

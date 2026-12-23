@@ -6,6 +6,7 @@
   <ul>
     @for(link of navLinks; track link.label) {
     <li>
+      <!-- biome-ignore lint/a11y/useValidAnchor: Angular RouterLink sets href -->
       <a
         [routerLink]="link.path"
         routerLinkActive="active"

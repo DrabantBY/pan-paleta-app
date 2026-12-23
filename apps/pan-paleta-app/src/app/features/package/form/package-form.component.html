@@ -7,104 +7,101 @@
     multi
     togglePosition="before"
   >
-    <mat-expansion-panel [expanded]="!isMobile()">
-      <mat-expansion-panel-header>
-        <mat-panel-title> Layout </mat-panel-title>
-        <mat-panel-description>
-          <pal-form-action
-            class="secondary-btn"
-            tooltipText="Reset layout"
-            icon="box-reset"
-            [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
-            (clickEvent)="resetLayout()"
-            (click)="$event.stopPropagation()"
-          />
-        </mat-panel-description>
-      </mat-expansion-panel-header>
-
-      <div class="layout">
-        <pal-input-field-string
-          label="name"
-          [formField]="packageForm.name"
+    <pal-expand-panel
+      title="Layout"
+      [expanded]="!isMobile()"
+    >
+      <ng-template #actionSlot>
+        <pal-form-action
+          class="secondary-btn"
+          tooltipText="Reset layout"
+          icon="box-reset"
+          [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
+          (clickEvent)="resetLayout()"
+          (click)="$event.stopPropagation()"
         />
-        <pal-input-field-indent
-          label="description"
-          [formField]="packageForm.description"
-        />
-      </div>
-    </mat-expansion-panel>
-
-    <mat-expansion-panel [expanded]="!isMobile()">
-      <mat-expansion-panel-header>
-        <mat-panel-title> Pallet </mat-panel-title>
-        <mat-panel-description>
-          <mat-checkbox
-            labelPosition="before"
-            [formField]="packageForm.mono"
-            (click)="$event.stopPropagation()"
-          >
-            mono
-          </mat-checkbox>
-          <mat-divider vertical />
-          <pal-form-action
-            class="secondary-btn"
-            tooltipText="Reset pallet"
-            icon="box-reset"
-            [disabled]="!packageForm.pallet().dirty()"
-            (clickEvent)="resetPallet()"
-            (click)="$event.stopPropagation()"
+      </ng-template>
+      <ng-template #masterSlot>
+        <div class="layout">
+          <pal-input-field-string
+            label="name"
+            [formField]="packageForm.name"
           />
-        </mat-panel-description>
-      </mat-expansion-panel-header>
-      <pal-pallet-form-field
-        [formValue]="packageForm.pallet"
-        class="pallet"
-      />
-    </mat-expansion-panel>
-
-    <mat-expansion-panel
+          <pal-input-field-indent
+            label="description"
+            [formField]="packageForm.description"
+          />
+        </div>
+      </ng-template>
+    </pal-expand-panel>
+    <pal-expand-panel
+      title="Pallet"
+      [expanded]="!isMobile()"
+    >
+      <ng-template #actionSlot>
+        <mat-checkbox
+          labelPosition="before"
+          [formField]="packageForm.mono"
+          (click)="$event.stopPropagation()"
+        >
+          mono
+        </mat-checkbox>
+        <mat-divider vertical />
+        <pal-form-action
+          class="secondary-btn"
+          tooltipText="Reset pallet"
+          icon="box-reset"
+          [disabled]="!packageForm.pallet().dirty()"
+          (clickEvent)="resetPallet()"
+          (click)="$event.stopPropagation()"
+        />
+      </ng-template>
+      <ng-template #masterSlot>
+        <pal-pallet-form-field
+          [formValue]="packageForm.pallet"
+          class="pallet"
+        />
+      </ng-template>
+    </pal-expand-panel>
+    <pal-expand-panel
       #boxes
       expanded
       class="box-list"
+      [title]="`Boxes: ${packageForm.boxes.length}`"
     >
-      <mat-expansion-panel-header>
-        <mat-panel-title> Boxes: {{ packageForm.boxes.length }}</mat-panel-title>
-        <mat-panel-description>
-          <pal-form-action
-            class="primary-btn"
-            icon="box-add"
-            tooltipText="Insert box"
-            (clickEvent)="insertBoxField()"
-            (click.stop)="boxes.open()"
-          />
-          <mat-divider vertical />
-          <pal-form-action
-            class="secondary-btn"
-            icon="box-reset"
-            tooltipText="Reset all boxes"
-            [disabled]="disableResetBoxFields()"
-            (clickEvent)="resetBoxFields()"
-            (click.stop)="boxes.open()"
-          />
-        </mat-panel-description>
-      </mat-expansion-panel-header>
-
-      <mat-accordion
-        multi
-        togglePosition="before"
-      >
-        @for(box of packageForm.boxes; track box) {
-        <mat-expansion-panel
-          animate.enter="insert-animation"
-          animate.leave="delete-animation"
-          [expanded]="!isMobile()"
+      <ng-template #actionSlot>
+        <pal-form-action
+          class="primary-btn"
+          icon="box-add"
+          tooltipText="Insert box"
+          (clickEvent)="insertBoxField()"
+          (click.stop)="boxes.open()"
+        />
+        <mat-divider vertical />
+        <pal-form-action
+          class="secondary-btn"
+          icon="box-reset"
+          tooltipText="Reset all boxes"
+          [disabled]="disableResetBoxFields()"
+          (clickEvent)="resetBoxFields()"
+          (click.stop)="boxes.open()"
+        />
+      </ng-template>
+      <ng-template #masterSlot>
+        <mat-accordion
+          multi
+          togglePosition="before"
         >
-          <mat-expansion-panel-header>
-            <mat-panel-title [style.color]="box().value().color">
-              <mat-icon svgIcon="box" />
-              Box
-            </mat-panel-title>
-            <mat-panel-description>
+          @for(box of packageForm.boxes; track box) {
+          <pal-expand-panel
+            animate.enter="insert-animation"
+            animate.leave="delete-animation"
+            title="Box"
+            icon="box"
+            [color]="box().value().color"
+            [expanded]="!isMobile()"
+          >
+            <ng-template #actionSlot>
               <pal-form-action
                 class="error-btn"
                 icon="box-remove"
@@ -121,15 +118,17 @@
                 (clickEvent)="resetBoxField(box)"
                 (click)="$event.stopPropagation()"
               />
-            </mat-panel-description>
-          </mat-expansion-panel-header>
-          <pal-box-form-field [formValue]="box" />
-        </mat-expansion-panel>
-        } @empty {
-        <mat-error> {{ packageForm.boxes().getError('minLength')?.message }} </mat-error>
-        }
-      </mat-accordion>
-    </mat-expansion-panel>
+            </ng-template>
+            <ng-template #masterSlot>
+              <pal-box-form-field [formValue]="box" />
+            </ng-template>
+          </pal-expand-panel>
+          } @empty {
+          <mat-error> {{ packageForm.boxes().getError('minLength')?.message }} </mat-error>
+          }
+        </mat-accordion>
+      </ng-template>
+    </pal-expand-panel>
   </mat-accordion>
 </form>
 
@@ -142,7 +141,7 @@
     type="submit"
     icon="submit"
     formId="package-form"
-    tooltipText="Submit from"
+    tooltipText="Submit form"
   />
   <mat-divider vertical />
   <pal-form-action

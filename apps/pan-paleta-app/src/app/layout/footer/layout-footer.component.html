@@ -1,5 +1,5 @@
 <mat-toolbar>
   <mat-icon svgIcon="copyright" />
   {{ year }}
-  <ng-content />
+  <ng-container [ngTemplateOutlet]="slot()" />
 </mat-toolbar>

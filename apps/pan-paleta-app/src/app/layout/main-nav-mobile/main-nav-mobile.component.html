@@ -11,6 +11,7 @@
 <mat-divider />
 <mat-nav-list>
   @for (link of navLinks; track link.label) {
+  <!-- biome-ignore lint/a11y/useValidAnchor: Angular RouterLink sets href -->
   <a
     mat-list-item
     routerLinkActive
