@@ -1,11 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { BreakpointService } from '@libs/services';
 import { NgtCanvas } from 'angular-three/dom';
-import { HeaderSlotDirective } from '../../../common/directives';
+import { HeaderSlotDirective, HeaderTitleSlotDirective } from '../../../common/directives';
 import { PackageStoreService } from '../../../common/services';
 import { ReportListComponent, ReportSheetComponent } from '../components';
 import { SceneGraphComponent } from '../scene-graph/scene-graph.component';
-import { HeaderTitleSlotDirective } from '../../../common/directives';
 
 @Component({
   selector: 'pal-pallet-shell',
@@ -17,7 +16,7 @@ import { HeaderTitleSlotDirective } from '../../../common/directives';
     SceneGraphComponent,
     ReportListComponent,
     ReportSheetComponent,
-    HeaderTitleSlotDirective
+    HeaderTitleSlotDirective,
   ],
 })
 export class PalletShellComponent {

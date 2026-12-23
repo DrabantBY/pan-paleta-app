@@ -6,12 +6,10 @@ import {
   type OnInit,
   signal,
   TemplateRef,
-  type WritableSignal,
 } from '@angular/core';
+import type { TemplateSlot } from '../types';
 
-type FooterSlotType = WritableSignal<TemplateRef<unknown> | null>;
-
-export const FOOTER_SLOT = new InjectionToken<FooterSlotType>('footerSlot');
+export const FOOTER_SLOT = new InjectionToken<TemplateSlot>('footerSlot');
 
 export const footerSlotProvider = {
   provide: FOOTER_SLOT,
