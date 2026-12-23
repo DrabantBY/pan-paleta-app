@@ -3,14 +3,7 @@ import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signal
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
-import {
-  MatAccordion,
-  MatExpansionPanel,
-  MatExpansionPanelDescription,
-  MatExpansionPanelHeader,
-  MatExpansionPanelTitle,
-} from '@angular/material/expansion';
-import { MatIcon } from '@angular/material/icon';
+import { MatAccordion } from '@angular/material/expansion';
 import { MatError } from '@angular/material/input';
 import { Router } from '@angular/router';
 import { BreakpointService } from '@libs/services';
@@ -21,6 +14,7 @@ import { PackageStoreService } from '../../../common/services';
 import type { Package } from '../../../common/types';
 import {
   ConfirmDialogComponent,
+  ExpandPanelComponent,
   FormActionComponent,
   InputFieldIndentComponent,
   InputFieldStringComponent,
@@ -48,11 +42,7 @@ import { packageFormSchema } from './package-form.schema';
     MatCheckbox,
     FooterSlotDirective,
     MatAccordion,
-    MatExpansionPanel,
-    MatExpansionPanelHeader,
-    MatExpansionPanelTitle,
-    MatExpansionPanelDescription,
-    MatIcon,
+    ExpandPanelComponent,
   ],
 })
 export class PackageFormComponent {

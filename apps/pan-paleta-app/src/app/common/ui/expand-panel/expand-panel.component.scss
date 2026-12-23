@@ -1,0 +1,28 @@
+:host {
+  mat-expansion-panel-header {
+    padding-inline-start: 1rem;
+    padding-inline-end: 0;
+  }
+
+  mat-panel-title {
+    margin-inline-end: 0;
+  }
+
+  mat-panel-description {
+    min-block-size: 4rem;
+    flex-basis: 0;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-inline-end: 0;
+    padding-inline-end: 1rem;
+  }
+
+  ::ng-deep .mat-expansion-indicator {
+    margin-inline-start: 0.25rem !important;
+  }
+
+  ::ng-deep .mat-expansion-panel-body {
+    padding-inline: 1rem;
+    padding-block-end: 0;
+  }
+}
