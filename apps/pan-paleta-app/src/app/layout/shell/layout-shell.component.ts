@@ -7,6 +7,7 @@ import {
   headerSlotProvider,
   headerTitleSlotProvider,
 } from '../../common/directives';
+import { ThemeStoreService } from '../../common/services';
 import { LayoutFooterComponent } from '../footer/layout-footer.component';
 import { LayoutHeaderComponent } from '../header/layout-header.component';
 import { MainNavLaptopComponent } from '../main-nav-laptop/main-nav-laptop.component';
@@ -30,6 +31,7 @@ import { MainNavMobileComponent } from '../main-nav-mobile/main-nav-mobile.compo
 })
 export class LayoutShellComponent {
   protected readonly isMobile = inject(BreakpointService).isMobile;
+  protected readonly themeStore = inject(ThemeStoreService);
 
   protected readonly menuState = linkedSignal({
     source: this.isMobile,
@@ -37,4 +39,8 @@ export class LayoutShellComponent {
   });
 
   protected readonly mode = computed(() => (this.isMobile() ? 'over' : 'side'));
+
+  constructor() {
+    this.themeStore.initThemeState();
+  }
 }

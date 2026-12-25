@@ -7,7 +7,7 @@ export class ThemeStoreService {
   private readonly doc = inject(DOCUMENT);
   private readonly ls = inject(LocalStorageService);
 
-  private readonly themeColorState = signal<string | null>(this.ls.getValue('theme', 'azure'));
+  private readonly themeColorState = signal<string | null>(this.ls.getValue('color', 'azure-blue'));
   private readonly themeModeState = signal<ThemeModeType | null>(
     this.ls.getValue<ThemeModeType>('mode'),
   );
@@ -15,7 +15,7 @@ export class ThemeStoreService {
   readonly themeColor = this.themeColorState.asReadonly();
   readonly themeMode = this.themeModeState.asReadonly();
 
-  constructor() {
+  initThemeState(): void {
     const themeColor = this.themeColorState();
     if (themeColor) this.doc.body.dataset['color'] = themeColor;
     else this.doc.body.removeAttribute('data-color');

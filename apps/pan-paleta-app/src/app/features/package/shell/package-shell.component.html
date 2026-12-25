@@ -90,10 +90,7 @@
         />
       </ng-template>
       <ng-template #masterSlot>
-        <mat-accordion
-          multi
-          togglePosition="before"
-        >
+        <mat-accordion togglePosition="before">
           @for(box of packageForm.boxes; track box) {
           <pal-expand-panel
             animate.enter="insert-animation"
@@ -101,7 +98,6 @@
             title="Box"
             icon="box"
             [color]="box().value().color"
-            [expanded]="!isMobile()"
           >
             <ng-template #actionSlot>
               <pal-form-action

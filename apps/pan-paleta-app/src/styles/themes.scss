@@ -3,9 +3,12 @@
 @use '@angular/material' as mat;
 
 $themes: (
-  ('azure',  mat.$azure-palette,   mat.$blue-palette),
-  ('cyan',   mat.$cyan-palette,    mat.$orange-palette),
-  ('magenta', mat.$magenta-palette, mat.$violet-palette)
+  ('azure-blue', mat.$azure-palette, mat.$blue-palette),
+  ('cyan-orange', mat.$cyan-palette, mat.$orange-palette),
+  ('magenta-violet', mat.$magenta-palette, mat.$violet-palette),
+  ('violet-azure', mat.$violet-palette, mat.$azure-palette),
+  ('spring-chartreuse', mat.$spring-green-palette, mat.$chartreuse-palette),
+  ('chartreuse-green', mat.$chartreuse-palette, mat.$green-palette),
 );
 
 :root {
