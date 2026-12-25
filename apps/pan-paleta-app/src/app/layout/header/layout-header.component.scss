@@ -1,4 +1,9 @@
 :host {
+
+  mat-toolbar {
+    gap: 1rem;
+  }
+
   .actions {
     margin-inline-start: auto;
   }

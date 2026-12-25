@@ -1,0 +1,36 @@
+@use '@angular/material' as mat;
+
+:host {
+    @include mat.slide-toggle-overrides((
+      label-text-size: var(--mat-sys-body-large-size),
+    ));
+
+    ::ng-deep label.mdc-label {
+       text-transform: uppercase;
+       display: flex;
+       align-items: center;
+       align-self: stretch;
+    }
+
+    .theme-active {
+      @include mat.list-overrides((
+        list-item-leading-icon-color: var(--mat-sys-primary),
+        list-item-hover-leading-icon-color: var(--mat-sys-primary)
+      ));
+
+      ::ng-deep label.mdc-label {
+        color: var(--mat-sys-primary);
+      }
+    }
+
+    .theme-color {
+      @include mat.list-overrides((
+        list-item-leading-icon-color: var(--theme-color),
+        list-item-hover-leading-icon-color: var(--theme-color)
+      ));
+
+      ::ng-deep label.mdc-label {
+        color: var(--theme-color);
+      }
+    }
+}

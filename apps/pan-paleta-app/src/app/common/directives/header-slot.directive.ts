@@ -6,12 +6,10 @@ import {
   type OnInit,
   signal,
   TemplateRef,
-  type WritableSignal,
 } from '@angular/core';
+import type { TemplateSlot } from '../types';
 
-type HeaderSlotType = WritableSignal<TemplateRef<unknown> | null>;
-
-export const HEADER_SLOT = new InjectionToken<HeaderSlotType>('headerSlot');
+export const HEADER_SLOT = new InjectionToken<TemplateSlot>('headerSlot');
 
 export const headerSlotProvider = {
   provide: HEADER_SLOT,

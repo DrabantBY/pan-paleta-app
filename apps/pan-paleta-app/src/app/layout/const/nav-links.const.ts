@@ -9,4 +9,10 @@ export const NAV_LINKS = [
     label: 'Pallet',
     icon: 'pallet',
   },
+
+  {
+    path: 'settings',
+    label: 'Settings',
+    icon: 'settings',
+  },
 ] as const;

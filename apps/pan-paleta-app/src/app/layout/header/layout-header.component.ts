@@ -4,7 +4,7 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
 import { BreakpointService } from '@libs/services';
-import { HEADER_SLOT } from '../../common/directives';
+import { HEADER_SLOT, HEADER_TITLE_SLOT } from '../../common/directives';
 import { LogoComponent } from '../../common/ui';
 
 @Component({
@@ -16,6 +16,7 @@ import { LogoComponent } from '../../common/ui';
 export class LayoutHeaderComponent {
   protected readonly isMobile = inject(BreakpointService).isMobile;
   protected readonly slot = inject(HEADER_SLOT).asReadonly();
+  protected readonly title = inject(HEADER_TITLE_SLOT).asReadonly();
   protected readonly slotRight = contentChild('slotRight', { read: TemplateRef });
 
   readonly menuStateModel = model<boolean>();

@@ -1,4 +1,12 @@
 :host {
+  &:not(:first-child) > mat-expansion-panel.mat-expansion-panel-spacing {
+    margin-top: 1rem;
+  }
+
+  &:not(:last-child) > mat-expansion-panel.mat-expansion-panel-spacing {
+    margin-bottom: 1rem;
+  }
+
   mat-expansion-panel-header {
     padding-inline-start: 1rem;
     padding-inline-end: 0;
@@ -6,6 +14,8 @@
 
   mat-panel-title {
     margin-inline-end: 0;
+    gap: 0.5rem;
+    text-wrap: nowrap;
   }
 
   mat-panel-description {
