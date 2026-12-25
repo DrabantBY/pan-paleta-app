@@ -1,10 +1,10 @@
 :host {
   &:not(:first-child) > mat-expansion-panel.mat-expansion-panel-spacing {
-    margin-top: 1rem;
+    margin-block-start: 1rem;
   }
 
   &:not(:last-child) > mat-expansion-panel.mat-expansion-panel-spacing {
-    margin-bottom: 1rem;
+    margin-block-end: 1rem;
   }
 
   mat-expansion-panel-header {

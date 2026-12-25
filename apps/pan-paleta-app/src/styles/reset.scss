@@ -37,6 +37,11 @@ a {
   text-decoration: none;
 }
 
+h2 {
+  font-size:	var(--mat-sys-headline-medium-size) !important;
+  font-weight: var(--mat-sys-title-medium-weight) !important;
+}
+
 input[type="number"] {
   appearance: textfield;
   &::-webkit-outer-spin-button,
