@@ -17,4 +17,8 @@ export const appRoutes: Route[] = [
     providers: [provideNgtRenderer()],
     loadComponent: () => import('./features/pallet').then((c) => c.PalletShellComponent),
   },
+  {
+    path: 'settings',
+    loadComponent: () => import('./features/settings').then((c) => c.SettingsShellComponent),
+  },
 ];

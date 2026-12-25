@@ -22,7 +22,7 @@ $themes: (
 }
 
 @each $name, $primary, $tertiary in $themes {
-  body[data-theme='#{$name}'] {
+  body[data-color='#{$name}'] {
     @include mixin.palette($primary, $tertiary);
   }
 }

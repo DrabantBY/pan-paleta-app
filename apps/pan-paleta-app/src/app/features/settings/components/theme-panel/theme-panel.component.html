@@ -1,0 +1,59 @@
+<pal-expand-panel
+  title="Theme mode"
+  icon="routine"
+>
+  <ng-template #masterSlot>
+    <mat-list>
+      <mat-divider />
+      @for(theme of themes; track theme.label) {
+      <mat-list-item [class.theme-active]="currentMode() === theme.value">
+        <mat-icon
+          matListItemIcon
+          [svgIcon]="theme.icon"
+        />
+        <mat-slide-toggle
+          fullWidth
+          labelPosition="before"
+          [checked]="currentMode() === theme.value"
+          (toggleChange)="updateMode(theme.value)"
+        >
+          {{ theme.label }}
+        </mat-slide-toggle>
+      </mat-list-item>
+      <mat-divider />
+      }
+    </mat-list>
+  </ng-template>
+</pal-expand-panel>
+
+<pal-expand-panel
+  title="Theme color"
+  icon="palette"
+>
+  <ng-template #masterSlot>
+    <mat-list>
+      <mat-divider />
+
+      @for(palette of palettes; track palette.name) {
+      <mat-list-item
+        class="theme-color"
+        [style.--theme-color]="palette.color"
+      >
+        <mat-icon
+          matListItemIcon
+          svgIcon="drop"
+        />
+        <mat-slide-toggle
+          fullWidth
+          labelPosition="before"
+          [checked]="currentColor() === palette.name"
+          (toggleChange)="updateColor(palette.name)"
+        >
+          {{palette.name}}
+        </mat-slide-toggle>
+      </mat-list-item>
+      <mat-divider />
+      }
+    </mat-list>
+  </ng-template>
+</pal-expand-panel>

@@ -1,4 +1,5 @@
 export const SVG_ICONS = [
+  'routine',
   'kozel',
   'legend',
   'drop',

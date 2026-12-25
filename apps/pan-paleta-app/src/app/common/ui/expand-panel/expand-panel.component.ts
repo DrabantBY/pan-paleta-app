@@ -39,7 +39,7 @@ export class ExpandPanelComponent {
   readonly description = input<string>();
   readonly icon = input<string>();
   readonly color = input<string>();
-  readonly expanded = input.required<boolean, unknown>({ transform: booleanAttribute });
+  readonly expanded = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   close(): void {
     this.panel().close();
