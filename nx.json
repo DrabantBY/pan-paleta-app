@@ -68,7 +68,7 @@
     },
     "@nx/angular:library": {
       "linter": "none",
-      "unitTestRunner": "vitest-angular",
+      "unitTestRunner": "none",
       "style": "scss"
     }
   }
