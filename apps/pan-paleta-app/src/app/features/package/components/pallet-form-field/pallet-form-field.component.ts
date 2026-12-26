@@ -26,9 +26,9 @@ export class PalletFormFieldComponent {
   readonly formValue = input.required<FieldTree<Package.PalletData>>();
 
   protected changePalletType({ value }: MatSelectChange<PalletType>): void {
-    this.formValue()().value.update((prev) => ({
-      ...prev,
-      params: { ...prev.params, ...PALLET_PARAMS[value] },
+    this.formValue().params().value.update((prev) => ({
+      ...PALLET_PARAMS[value],
+      amount: prev.amount
     }));
   }
 }
