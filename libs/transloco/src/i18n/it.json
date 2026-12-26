@@ -1,0 +1,74 @@
+{
+  "attention": "Attenzione",
+  "confirmDeletion": "Vuoi davvero eliminarlo?",
+  "package": "Imballaggio",
+  "settings": "Impostazioni",
+  "amount": "Quantità",
+  "height": "Altezza",
+  "length": "Lunghezza",
+  "width": "Larghezza",
+  "weight": "Peso",
+  "volume": "Volume",
+  "template": "Modello",
+  "pallet": "Pallet",
+  "boxes": "Scatole",
+  "box": "Scatola",
+  "name": "Nome",
+  "description": "Descrizione",
+  "type": "Tipo",
+  "cargoHeight": "Altezza del carico",
+  "color": "Colore",
+  "ok": "Sì",
+  "no": "No",
+  "placed": "Posizionate",
+  "remainder": "Rimanenti",
+  "languages": "Lingue",
+  "themeMode": "Modalità del tema",
+  "themeColor": "Colore del tema",
+  "auto": "Automatica",
+  "dark": "Scura",
+  "light": "Chiara",
+
+  "errorMessage": {
+    "boxRequired": "È necessaria almeno una scatola",
+    "positiveNumber": "Inserisci un numero positivo",
+    "integerNumber": "Inserisci un numero intero positivo",
+    "fieldRequired": "Questo campo è obbligatorio",
+    "colorUsed": "Questo colore è già in uso"
+  },
+
+  "tooltip": {
+    "resetForm": "Reimposta il modulo",
+    "applyForm": "Applica le modifiche",
+    "resetTemplate": "Reimposta il modello",
+    "resetPallet": "Reimposta il pallet",
+    "resetBox": "Reimposta la scatola",
+    "resetAllBoxes": "Reimposta tutte le scatole",
+    "insertBox": "Aggiungi una scatola",
+    "deleteBox": "Elimina la scatola"
+  },
+
+  "feature": {
+    "package": {
+      "title": "Imballaggio delle scatole"
+    },
+    "pallet": {
+      "title": "Vista del pallet"
+    },
+    "settings": {
+      "title": "Impostazioni generali"
+    }
+  },
+
+  "language": {
+    "en": "inglese",
+    "pl": "polacco",
+    "de": "tedesco",
+    "fr": "francese",
+    "uk": "ucraino",
+    "ru": "russo",
+    "be": "bielorusso",
+    "es": "spagnolo",
+    "it": "italiano"
+  }
+}

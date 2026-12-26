@@ -1,0 +1,74 @@
+{
+  "attention": "Atención",
+  "confirmDeletion": "¿Seguro que quieres eliminar esto?",
+  "package": "Embalaje",
+  "settings": "Ajustes",
+  "amount": "Cantidad",
+  "height": "Altura",
+  "length": "Longitud",
+  "width": "Anchura",
+  "weight": "Peso",
+  "volume": "Volumen",
+  "template": "Plantilla",
+  "pallet": "Palé",
+  "boxes": "Cajas",
+  "box": "Caja",
+  "name": "Nombre",
+  "description": "Descripción",
+  "type": "Tipo",
+  "cargoHeight": "Altura de la carga",
+  "color": "Color",
+  "ok": "Sí",
+  "no": "No",
+  "placed": "Colocadas",
+  "remainder": "Restantes",
+  "languages": "Idiomas",
+  "themeMode": "Modo del tema",
+  "themeColor": "Color del tema",
+  "auto": "Automático",
+  "dark": "Oscuro",
+  "light": "Claro",
+
+  "errorMessage": {
+    "boxRequired": "Se necesita al menos una caja",
+    "positiveNumber": "Introduce un número positivo",
+    "integerNumber": "Introduce un número entero positivo",
+    "fieldRequired": "Este campo es obligatorio",
+    "colorUsed": "Este color ya está en uso"
+  },
+
+  "tooltip": {
+    "resetForm": "Restablecer el formulario",
+    "applyForm": "Aplicar cambios",
+    "resetTemplate": "Restablecer la plantilla",
+    "resetPallet": "Restablecer el palé",
+    "resetBox": "Restablecer la caja",
+    "resetAllBoxes": "Restablecer todas las cajas",
+    "insertBox": "Añadir caja",
+    "deleteBox": "Eliminar caja"
+  },
+
+  "feature": {
+    "package": {
+      "title": "Embalaje de cajas"
+    },
+    "pallet": {
+      "title": "Vista del palé"
+    },
+    "settings": {
+      "title": "Ajustes generales"
+    }
+  },
+
+  "language": {
+    "en": "inglés",
+    "pl": "polaco",
+    "de": "alemán",
+    "fr": "francés",
+    "uk": "ucraniano",
+    "ru": "ruso",
+    "be": "bielorruso",
+    "es": "español",
+    "it": "italiano"
+  }
+}

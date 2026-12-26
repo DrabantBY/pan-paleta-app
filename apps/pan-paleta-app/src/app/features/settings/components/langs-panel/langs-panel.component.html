@@ -1,0 +1,12 @@
+<pal-expand-panel
+  title="Languages"
+  icon="lang"
+>
+  <ng-template #masterSlot>
+    <pal-toggle-list
+      [list]="langsList"
+      [currentValue]="currentLang()"
+      (selectEvent)="updateLang($event)"
+    />
+  </ng-template>
+</pal-expand-panel>

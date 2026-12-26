@@ -6,7 +6,6 @@
   }
 }
 
-
 @mixin palette($primary, $tertiary) {
   @include mat.theme((
     color: (
