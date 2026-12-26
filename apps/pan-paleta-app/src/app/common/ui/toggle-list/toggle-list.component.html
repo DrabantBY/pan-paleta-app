@@ -1,0 +1,20 @@
+<mat-list>
+  <mat-divider />
+  @for(item of list(); track item.label) {
+    <mat-list-item [class.palette-color]="!!item.color" [style.--palette-color]="item.color">
+      <mat-icon
+        matListItemIcon
+        [svgIcon]="item.icon"
+      />
+      <mat-slide-toggle
+        fullWidth
+        labelPosition="before"
+        [checked]="currentValue() === item.value"
+        (toggleChange)="emitSelectEvent(item.value)"
+      >
+        {{ item.label }}
+      </mat-slide-toggle>
+    </mat-list-item>
+  <mat-divider />
+  }
+</mat-list>

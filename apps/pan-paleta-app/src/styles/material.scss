@@ -34,6 +34,11 @@
     header-text-size: var(--mat-sys-title-large-size),
     container-background-color: var(--mat-sys-surface-container),
   ));
+
+  @include mat.slide-toggle-overrides((
+    label-text-size: var(--mat-sys-body-large-size),
+    label-text-weight: var(--mat-sys-label-large-weight)
+  ));
 }
 
 body {
