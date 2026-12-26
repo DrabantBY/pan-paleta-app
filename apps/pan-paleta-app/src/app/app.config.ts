@@ -3,7 +3,7 @@ import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@ang
 import { provideRouter, withViewTransitions } from '@angular/router';
 import { provideEventStopPlugin } from '@libs/plugins';
 import { provideSvgIcons } from '@libs/svg';
-import { provideTranslocoConfig } from '@libs/transloco';
+import { provideTranslocoConfig, provideTranslocoLocalStorage } from '@libs/transloco';
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -14,5 +14,6 @@ export const appConfig: ApplicationConfig = {
     provideSvgIcons(),
     provideEventStopPlugin(),
     provideTranslocoConfig(),
+    provideTranslocoLocalStorage(),
   ],
 };

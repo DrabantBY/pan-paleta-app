@@ -22,6 +22,7 @@
     "@angular/platform-browser": "^22.3.4",
     "@angular/router": "^22.3.4",
     "@jsverse/transloco": "9.0.0-alpha.7",
+    "@jsverse/transloco-persist-lang": "9.0.0-alpha.7",
     "@monogrid/gainmap-js": "^3.7.5",
     "@pmndrs/vanilla": "^1.25.0",
     "angular-three": "^5.1.1",

@@ -1,1 +1,74 @@
-{}
+{
+  "attention": "Uwaga",
+  "confirmDeletion": "Czy na pewno chcesz to usunąć?",
+  "package": "Pakowanie",
+  "settings": "Ustawienia",
+  "amount": "Liczba",
+  "height": "Wysokość",
+  "length": "Długość",
+  "width": "Szerokość",
+  "weight": "Waga",
+  "volume": "Objętość",
+  "template": "Szablon",
+  "pallet": "Paleta",
+  "boxes": "Paczki",
+  "box": "Paczka",
+  "name": "Nazwa",
+  "description": "Opis",
+  "type": "Rodzaj",
+  "cargoHeight": "Wysokość ładunku",
+  "color": "Kolor",
+  "ok": "Tak",
+  "no": "Nie",
+  "placed": "Umieszczono",
+  "remainder": "Pozostało",
+  "languages": "Języki",
+  "themeMode": "Tryb motywu",
+  "themeColor": "Kolor motywu",
+  "auto": "Automatyczny",
+  "dark": "Ciemny",
+  "light": "Jasny",
+
+  "errorMessage": {
+    "boxRequired": "Wymagana jest co najmniej jedna paczka",
+    "positiveNumber": "Tylko liczba dodatnia",
+    "integerNumber": "Tylko dodatnia liczba całkowita",
+    "fieldRequired": "Pole jest wymagane",
+    "colorUsed": "Kolor jest już używany"
+  },
+
+  "tooltip": {
+    "resetForm": "Zresetuj formularz",
+    "applyForm": "Zastosuj zmiany",
+    "resetTemplate": "Zresetuj szablon",
+    "resetPallet": "Zresetuj paletę",
+    "resetBox": "Zresetuj paczkę",
+    "resetAllBoxes": "Zresetuj wszystkie paczki",
+    "insertBox": "Dodaj paczkę",
+    "deleteBox": "Usuń paczkę"
+  },
+
+  "feature": {
+    "package": {
+      "title": "Pakowanie paczek"
+    },
+    "pallet": {
+      "title": "Widok palety"
+    },
+    "settings": {
+      "title": "Ustawienia ogólne"
+    }
+  },
+
+  "language": {
+    "en": "angielski",
+    "pl": "polski",
+    "de": "niemiecki",
+    "fr": "francuski",
+    "uk": "ukraiński",
+    "ru": "rosyjski",
+    "be": "białoruski",
+    "es": "hiszpański",
+    "it": "włoski"
+  }
+}

@@ -1,4 +1,5 @@
 export const SVG_ICONS = [
+  'lang',
   'routine',
   'kozel',
   'legend',
@@ -24,4 +25,13 @@ export const SVG_ICONS = [
   'color',
   'logo',
   'settings',
+  'en',
+  'pl',
+  'de',
+  'fr',
+  'uk',
+  'be',
+  'ru',
+  'es',
+  'it',
 ] as const;

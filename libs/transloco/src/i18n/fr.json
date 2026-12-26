@@ -1,1 +1,74 @@
-{}
+{
+  "attention": "Attention",
+  "confirmDeletion": "Voulez-vous vraiment supprimer ceci ?",
+  "package": "Emballage",
+  "settings": "Paramètres",
+  "amount": "Quantité",
+  "height": "Hauteur",
+  "length": "Longueur",
+  "width": "Largeur",
+  "weight": "Poids",
+  "volume": "Volume",
+  "template": "Modèle",
+  "pallet": "Palette",
+  "boxes": "Colis",
+  "box": "Colis",
+  "name": "Nom",
+  "description": "Description",
+  "type": "Type",
+  "cargoHeight": "Hauteur du chargement",
+  "color": "Couleur",
+  "ok": "Oui",
+  "no": "Non",
+  "placed": "Placés",
+  "remainder": "Restants",
+  "languages": "Langues",
+  "themeMode": "Mode d’affichage",
+  "themeColor": "Couleur du thème",
+  "auto": "Automatique",
+  "dark": "Sombre",
+  "light": "Clair",
+
+  "errorMessage": {
+    "boxRequired": "Au moins un colis est requis",
+    "positiveNumber": "Saisissez un nombre strictement positif",
+    "integerNumber": "Saisissez un entier strictement positif",
+    "fieldRequired": "Ce champ est obligatoire",
+    "colorUsed": "Cette couleur est déjà utilisée"
+  },
+
+  "tooltip": {
+    "resetForm": "Réinitialiser le formulaire",
+    "applyForm": "Appliquer les modifications",
+    "resetTemplate": "Réinitialiser le modèle",
+    "resetPallet": "Réinitialiser la palette",
+    "resetBox": "Réinitialiser le colis",
+    "resetAllBoxes": "Réinitialiser tous les colis",
+    "insertBox": "Ajouter un colis",
+    "deleteBox": "Supprimer le colis"
+  },
+
+  "feature": {
+    "package": {
+      "title": "Emballage des colis"
+    },
+    "pallet": {
+      "title": "Vue de la palette"
+    },
+    "settings": {
+      "title": "Paramètres généraux"
+    }
+  },
+
+  "language": {
+    "en": "anglais",
+    "pl": "polonais",
+    "de": "allemand",
+    "fr": "français",
+    "uk": "ukrainien",
+    "ru": "russe",
+    "be": "biélorusse",
+    "es": "espagnol",
+    "it": "italien"
+  }
+}
