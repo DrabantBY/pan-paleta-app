@@ -9,7 +9,7 @@ export interface ToggleListItemData<V> {
   label: string;
   icon: string;
   value: V;
-  color?: string
+  color?: string;
 }
 
 export type TemplateSlot = WritableSignal<TemplateRef<unknown> | null>;

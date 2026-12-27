@@ -11,6 +11,7 @@ import {
 } from '@angular/material/list';
 import { MatToolbar } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LogoComponent } from '../../common/ui';
 import { NAV_LINKS } from '../const';
 
@@ -31,6 +32,7 @@ import { NAV_LINKS } from '../const';
     RouterLink,
     RouterLinkActive,
     LogoComponent,
+    TranslocoPipe,
   ],
 })
 export class MainNavMobileComponent {

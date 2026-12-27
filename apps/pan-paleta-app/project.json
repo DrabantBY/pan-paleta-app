@@ -24,6 +24,11 @@
             "glob": "**/*.svg",
             "input": "libs/svg/src/lib/icons",
             "output": "icons"
+          },
+          {
+            "glob": "*.json",
+            "input": "libs/transloco/src/i18n",
+            "output": "i18n"
           }
         ],
         "styles": ["apps/pan-paleta-app/src/styles.scss"]

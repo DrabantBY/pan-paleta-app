@@ -1,4 +1,4 @@
-<h2 *headerTitleSlot>Package</h2>
+<h2 *headerTitleSlot>{{ 'package' | transloco }}</h2>
 
 <form
   id="package-form"
@@ -10,13 +10,13 @@
     togglePosition="before"
   >
     <pal-expand-panel
-      title="Layout"
+      [title]="'template' | transloco"
       [expanded]="!isMobile()"
     >
       <ng-template #actionSlot>
         <pal-form-action
           class="secondary-btn"
-          tooltipText="Reset layout"
+          [tooltipText]="'tooltip.resetTemplate' | transloco"
           icon="box-reset"
           [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
           (clickEvent)="resetLayout()"
@@ -26,18 +26,18 @@
       <ng-template #masterSlot>
         <div class="layout">
           <pal-input-field-string
-            label="name"
+            [label]="'name' | transloco"
             [formField]="packageForm.name"
           />
           <pal-input-field-indent
-            label="description"
+            [label]="'description' | transloco"
             [formField]="packageForm.description"
           />
         </div>
       </ng-template>
     </pal-expand-panel>
     <pal-expand-panel
-      title="Pallet"
+      [title]="'pallet' | transloco"
       [expanded]="!isMobile()"
     >
       <ng-template #actionSlot>
@@ -51,7 +51,7 @@
         <mat-divider vertical />
         <pal-form-action
           class="secondary-btn"
-          tooltipText="Reset pallet"
+          [tooltipText]="'tooltip.resetPallet' | transloco"
           icon="box-reset"
           [disabled]="!packageForm.pallet().dirty()"
           (clickEvent)="resetPallet()"
@@ -69,13 +69,13 @@
       #boxes
       expanded
       class="box-list"
-      [title]="`Boxes: ${packageForm.boxes.length}`"
+      [title]="`${'boxes' | transloco}: ${packageForm.boxes.length}`"
     >
       <ng-template #actionSlot>
         <pal-form-action
           class="primary-btn"
           icon="box-add"
-          tooltipText="Insert box"
+          [tooltipText]="'tooltip.insertBox' | transloco"
           (clickEvent)="insertBoxField()"
           (click.stop)="boxes.open()"
         />
@@ -83,19 +83,22 @@
         <pal-form-action
           class="secondary-btn"
           icon="box-reset"
-          tooltipText="Reset all boxes"
+          [tooltipText]="'tooltip.resetAllBoxes' | transloco"
           [disabled]="disableResetBoxFields()"
           (clickEvent)="resetBoxFields()"
           (click.stop)="boxes.open()"
         />
       </ng-template>
       <ng-template #masterSlot>
-        <mat-accordion multi togglePosition="before">
+        <mat-accordion
+          multi
+          togglePosition="before"
+        >
           @for(box of packageForm.boxes; track box) {
           <pal-expand-panel
             animate.enter="insert-animation"
             animate.leave="delete-animation"
-            title="Box"
+            [title]="'box' | transloco"
             icon="box"
             [color]="box().value().color"
           >
@@ -103,7 +106,7 @@
               <pal-form-action
                 class="error-btn"
                 icon="box-remove"
-                tooltipText="Delete box"
+                [tooltipText]="'tooltip.deleteBox' | transloco"
                 (clickEvent)="deleteBoxField(box)"
                 (click)="$event.stopPropagation()"
               />
@@ -111,7 +114,7 @@
               <pal-form-action
                 class="secondary-btn"
                 icon="box-reset"
-                tooltipText="Reset box"
+                [tooltipText]="'tooltip.resetBox' | transloco"
                 [disabled]="!box().dirty()"
                 (clickEvent)="resetBoxField(box)"
                 (click)="$event.stopPropagation()"
@@ -139,7 +142,7 @@
     type="submit"
     icon="submit"
     formId="package-form"
-    tooltipText="Submit form"
+    [tooltipText]="'tooltip.applyForm' | transloco"
   />
   <mat-divider vertical />
   <pal-form-action
@@ -147,7 +150,7 @@
     type="reset"
     icon="reset"
     formId="package-form"
-    tooltipText="Reset form"
+    [tooltipText]="'tooltip.resetForm' | transloco"
     [disabled]="disableReset()"
   />
 </div>

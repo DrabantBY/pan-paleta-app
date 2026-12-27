@@ -11,6 +11,7 @@ import {
   MatListItemMeta,
   MatListItemTitle,
 } from '@angular/material/list';
+import { TranslocoPipe } from '@jsverse/transloco';
 import type { Package } from '../../../../common/types';
 
 @Component({
@@ -30,6 +31,7 @@ import type { Package } from '../../../../common/types';
     MatChip,
     MatChipSet,
     MatChipLeadingIcon,
+    TranslocoPipe,
   ],
 })
 export class ReportListComponent {

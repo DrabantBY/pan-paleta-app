@@ -6,6 +6,7 @@ import { MatDivider } from '@angular/material/divider';
 import { MatAccordion } from '@angular/material/expansion';
 import { MatError } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { BreakpointService } from '@libs/services';
 import { firstValueFrom } from 'rxjs';
 import { BOX_INITIAL_VALUE, PACKAGE_INITIAL_VALUE } from '../../../common/const';
@@ -44,6 +45,7 @@ import { packageFormSchema } from './package-form.schema';
     HeaderTitleSlotDirective,
     MatAccordion,
     ExpandPanelComponent,
+    TranslocoPipe,
   ],
 })
 export class PackageShellComponent {
