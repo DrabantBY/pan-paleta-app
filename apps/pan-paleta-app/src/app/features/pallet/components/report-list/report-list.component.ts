@@ -11,8 +11,8 @@ import {
   MatListItemMeta,
   MatListItemTitle,
 } from '@angular/material/list';
+import type { Package } from '@app/common/types';
 import { TranslocoPipe } from '@jsverse/transloco';
-import type { Package } from '../../../../common/types';
 
 @Component({
   selector: 'pal-report-list',

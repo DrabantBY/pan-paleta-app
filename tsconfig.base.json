@@ -18,6 +18,12 @@
     "skipDefaultLibCheck": true,
     "strict": false,
     "paths": {
+      "@app/*": [
+        "./apps/pan-paleta-app/src/app/*"
+      ],
+      "@styles/*" :[
+        "./apps/pan-paleta-app/src/styles/*"
+      ],
       "@libs/svg": [
         "./libs/svg/src/index.ts"
       ],

@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
-import { THEME_MODE, THEME_PALETTE, type ThemeModeType } from '../../../../common/const';
-import { ThemeStoreService } from '../../../../common/services';
-import type { ToggleListItemData } from '../../../../common/types';
-import { ExpandPanelComponent, ToggleListComponent } from '../../../../common/ui';
+import { THEME_MODE, THEME_PALETTE, type ThemeModeType } from '@app/common/const';
+import { ThemeStoreService } from '@app/common/services';
+import type { ToggleListItemData } from '@app/common/types';
+import { ExpandPanelComponent, ToggleListComponent } from '@app/common/ui';
 
 @Component({
   selector: 'pal-theme-panel',

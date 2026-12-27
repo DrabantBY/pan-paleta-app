@@ -13,7 +13,6 @@ import type { ConfirmDialog } from '../../types';
 @Component({
   selector: 'pal-confirm-dialog',
   templateUrl: './confirm-dialog.component.html',
-  styleUrl: './confirm-dialog.component.scss',
   imports: [
     MatDialogTitle,
     MatDialogActions,

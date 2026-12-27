@@ -1,5 +1,5 @@
 import { disabled, type SchemaPathTree, validate } from '@angular/forms/signals';
-import type { Package } from '../../../../common/types';
+import type { Package } from '@app/common/types';
 
 const errorData = { kind: 'positiveNumber', message: 'errorMessage.positiveNumber' };
 

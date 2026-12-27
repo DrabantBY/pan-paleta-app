@@ -4,8 +4,8 @@ import {
   type SchemaPathTree,
   validate,
 } from '@angular/forms/signals';
-import { PALLET_TYPE } from '../../../../common/const';
-import type { Package } from '../../../../common/types';
+import { PALLET_TYPE } from '@app/common/const';
+import type { Package } from '@app/common/types';
 import { paramsFormFieldSchema } from '../params-form-field/params-form-field.schema';
 
 const errorData = { kind: 'positiveNumber', message: 'errorMessage.positiveNumber' };

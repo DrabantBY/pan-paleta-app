@@ -1,7 +1,7 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, computed, input } from '@angular/core';
+import type { Package } from '@app/common/types';
 import type { NgtsRoundedBoxOptions } from 'angular-three-soba/abstractions';
 import { NgtsRoundedBox } from 'angular-three-soba/abstractions';
-import type { Package } from '../../../../common/types';
 
 @Component({
   selector: 'pal-box-shape',

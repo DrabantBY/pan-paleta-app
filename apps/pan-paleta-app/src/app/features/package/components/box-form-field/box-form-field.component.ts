@@ -1,11 +1,11 @@
 import { Component, input } from '@angular/core';
 import { type FieldTree, FormField } from '@angular/forms/signals';
-import type { Package } from '../../../../common/types';
+import type { Package } from '@app/common/types';
 import {
   InputFieldColorComponent,
   InputFieldIndentComponent,
   InputFieldStringComponent,
-} from '../../../../common/ui';
+} from '@app/common/ui';
 import { ParamsFormFieldComponent } from '../params-form-field/params-form-field.component';
 
 @Component({

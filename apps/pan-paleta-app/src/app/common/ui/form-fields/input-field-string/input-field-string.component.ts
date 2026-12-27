@@ -14,13 +14,13 @@ import type {
   WithOptionalFieldTree,
 } from '@angular/forms/signals';
 import { MatError, MatFormField, MatInput, MatLabel } from '@angular/material/input';
-import { TranslocoPipe } from '@jsverse/transloco';
 import {
   INPUT_FIELD_MODE,
   INPUT_FIELD_TYPE,
   type InputFieldMode,
   type InputFieldType,
-} from '../../../const';
+} from '@app/common/const';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'pal-input-field-string',

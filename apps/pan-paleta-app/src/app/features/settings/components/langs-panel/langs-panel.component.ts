@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
+import type { ToggleListItemData } from '@app/common/types';
+import { ExpandPanelComponent, ToggleListComponent } from '@app/common/ui';
 import { TranslocoService } from '@jsverse/transloco';
 import { LANGS, type LangsType } from '@libs/transloco';
-import type { ToggleListItemData } from '../../../../common/types';
-import { ExpandPanelComponent, ToggleListComponent } from '../../../../common/ui';
 
 @Component({
   selector: 'pal-langs-panel',

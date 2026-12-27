@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
+import type { Package } from '@app/common/types';
 import { NgtsSegment, NgtsSegments } from 'angular-three-soba/performances';
-import type { Package } from '../../../../common/types';
 
 @Component({
   selector: 'pal-cargo-filling-border',

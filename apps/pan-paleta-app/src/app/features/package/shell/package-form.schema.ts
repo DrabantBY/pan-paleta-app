@@ -5,7 +5,7 @@ import {
   type ValidationError,
   validateTree,
 } from '@angular/forms/signals';
-import type { Package } from '../../../common/types';
+import type { Package } from '@app/common/types';
 import { boxFormFieldSchema, palletFormFieldSchema } from '../components';
 
 export const packageFormSchema = ({ pallet, boxes }: SchemaPathTree<Package.FormData>) => {

@@ -2,8 +2,8 @@ import { Component, input, output } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatDivider, MatList, MatListItem, MatListItemIcon } from '@angular/material/list';
 import { MAT_SLIDE_TOGGLE_DEFAULT_OPTIONS, MatSlideToggle } from '@angular/material/slide-toggle';
+import type { ToggleListItemData } from '@app/common/types';
 import { TranslocoPipe } from '@jsverse/transloco';
-import type { ToggleListItemData } from '../../types';
 
 @Component({
   selector: 'pal-toggle-list',

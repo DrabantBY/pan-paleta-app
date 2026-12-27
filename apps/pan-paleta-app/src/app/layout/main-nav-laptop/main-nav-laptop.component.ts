@@ -3,8 +3,8 @@ import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { LogoComponent } from '@app/common/ui';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LogoComponent } from '../../common/ui';
 import { NAV_LINKS } from '../const';
 
 @Component({

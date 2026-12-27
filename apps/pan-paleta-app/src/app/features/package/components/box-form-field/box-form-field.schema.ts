@@ -1,6 +1,5 @@
 import { required, type SchemaPathTree } from '@angular/forms/signals';
-import type { Package } from '../../../../common/types';
-
+import type { Package } from '@app/common/types';
 import { paramsFormFieldSchema } from '../params-form-field/params-form-field.schema';
 
 const errorData = { message: 'errorMessage.fieldRequired' };
