@@ -1,5 +1,5 @@
 <mat-form-field>
-  <mat-label>{{ label() }}</mat-label>
+  <mat-label>{{ label() | transloco }}</mat-label>
   <textarea
     matInput
     cdkTextareaAutosize
@@ -14,6 +14,6 @@
     (blur)="emitTouchEvent()"
   ></textarea>
   @if(invalid()) {
-  <mat-error>{{ errors()[0]?.message }}</mat-error>
+  <mat-error>{{ errors()[0]?.message | transloco }}</mat-error>
   }
 </mat-form-field>

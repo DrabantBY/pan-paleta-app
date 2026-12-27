@@ -8,7 +8,7 @@ import { PALLET_TYPE } from '../../../../common/const';
 import type { Package } from '../../../../common/types';
 import { paramsFormFieldSchema } from '../params-form-field/params-form-field.schema';
 
-const errorData = { kind: 'positiveNumber', message: 'Only positive number' };
+const errorData = { kind: 'positiveNumber', message: 'errorMessage.positiveNumber' };
 
 const isNotOwn =
   ({ type }: SchemaPathTree<Package.PalletData>) =>

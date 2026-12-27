@@ -15,6 +15,7 @@ import {
   MatExpansionPanelTitle,
 } from '@angular/material/expansion';
 import { MatIcon } from '@angular/material/icon';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'pal-expand-panel',
@@ -28,6 +29,7 @@ import { MatIcon } from '@angular/material/icon';
     MatExpansionPanelDescription,
     NgTemplateOutlet,
     MatIcon,
+    TranslocoPipe,
   ],
 })
 export class ExpandPanelComponent {

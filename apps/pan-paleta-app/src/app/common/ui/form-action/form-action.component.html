@@ -4,7 +4,7 @@
   matMiniFab
   matTooltipPosition="above"
   [type]="type()"
-  [matTooltip]="tooltipText()"
+  [matTooltip]="tooltipText() | transloco"
   [disabled]="disabled()"
   (click)="emitClickEvent()"
 >

@@ -14,6 +14,7 @@ import type {
   WithOptionalFieldTree,
 } from '@angular/forms/signals';
 import { MatError, MatFormField, MatInput, MatLabel } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   INPUT_FIELD_MODE,
   INPUT_FIELD_TYPE,
@@ -24,8 +25,7 @@ import {
 @Component({
   selector: 'pal-input-field-string',
   templateUrl: './input-field-string.component.html',
-  styleUrl: './input-field-string.component.scss',
-  imports: [MatFormField, MatError, MatLabel, MatInput],
+  imports: [MatFormField, MatError, MatLabel, MatInput, TranslocoPipe],
 })
 export class InputFieldStringComponent implements FormValueControl<string | undefined> {
   private readonly matInputRef = viewChild.required(MatInput);

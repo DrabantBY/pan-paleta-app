@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { TranslocoService } from '@jsverse/transloco';
 import { LANGS, type LangsType } from '@libs/transloco';
 import type { ToggleListItemData } from '../../../../common/types';
 import { ExpandPanelComponent, ToggleListComponent } from '../../../../common/ui';
@@ -7,7 +7,7 @@ import { ExpandPanelComponent, ToggleListComponent } from '../../../../common/ui
 @Component({
   selector: 'pal-langs-panel',
   templateUrl: './langs-panel.component.html',
-  imports: [ExpandPanelComponent, ToggleListComponent, TranslocoPipe],
+  imports: [ExpandPanelComponent, ToggleListComponent],
 })
 export class LangsPanelComponent {
   private readonly transloco = inject(TranslocoService);

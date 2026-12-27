@@ -1,5 +1,5 @@
 <mat-form-field>
-  <mat-label>{{ label() }}</mat-label>
+  <mat-label>{{ label() | transloco }}</mat-label>
   <input
     matInput
     type="number"
@@ -15,6 +15,6 @@
   @if(textSuffix()) {
   <span matTextSuffix>{{ textSuffix() }}</span>
   } @if(invalid()) {
-  <mat-error>{{ errors()[0]?.message }}</mat-error>
+  <mat-error>{{ errors()[0]?.message | transloco }}</mat-error>
   }
 </mat-form-field>

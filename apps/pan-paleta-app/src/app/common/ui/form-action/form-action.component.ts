@@ -2,12 +2,13 @@ import { booleanAttribute, Component, input, output } from '@angular/core';
 import { MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'pal-form-action',
   templateUrl: './form-action.component.html',
   styleUrl: './form-action.component.scss',
-  imports: [MatIcon, MatMiniFabButton, MatTooltip],
+  imports: [MatIcon, MatMiniFabButton, MatTooltip, TranslocoPipe],
 })
 export class FormActionComponent {
   readonly icon = input.required<string>();

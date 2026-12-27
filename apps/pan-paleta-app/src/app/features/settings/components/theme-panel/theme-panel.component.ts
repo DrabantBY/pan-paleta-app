@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { THEME_MODE, THEME_PALETTE, type ThemeModeType } from '../../../../common/const';
 import { ThemeStoreService } from '../../../../common/services';
 import type { ToggleListItemData } from '../../../../common/types';
@@ -8,7 +7,7 @@ import { ExpandPanelComponent, ToggleListComponent } from '../../../../common/ui
 @Component({
   selector: 'pal-theme-panel',
   templateUrl: './theme-panel.component.html',
-  imports: [ExpandPanelComponent, ToggleListComponent, TranslocoPipe],
+  imports: [ExpandPanelComponent, ToggleListComponent],
 })
 export class ThemePanelComponent {
   private readonly themeStore = inject(ThemeStoreService);

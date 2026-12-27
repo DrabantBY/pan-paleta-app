@@ -10,13 +10,13 @@
     togglePosition="before"
   >
     <pal-expand-panel
-      [title]="'template' | transloco"
+      title="template"
       [expanded]="!isMobile()"
     >
       <ng-template #actionSlot>
         <pal-form-action
           class="secondary-btn"
-          [tooltipText]="'tooltip.resetTemplate' | transloco"
+          tooltipText="tooltip.resetTemplate"
           icon="box-reset"
           [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
           (clickEvent)="resetLayout()"
@@ -26,18 +26,18 @@
       <ng-template #masterSlot>
         <div class="layout">
           <pal-input-field-string
-            [label]="'name' | transloco"
+            label="name"
             [formField]="packageForm.name"
           />
           <pal-input-field-indent
-            [label]="'description' | transloco"
+            label="description"
             [formField]="packageForm.description"
           />
         </div>
       </ng-template>
     </pal-expand-panel>
     <pal-expand-panel
-      [title]="'pallet' | transloco"
+      title="pallet"
       [expanded]="!isMobile()"
     >
       <ng-template #actionSlot>
@@ -51,7 +51,7 @@
         <mat-divider vertical />
         <pal-form-action
           class="secondary-btn"
-          [tooltipText]="'tooltip.resetPallet' | transloco"
+          tooltipText="tooltip.resetPallet"
           icon="box-reset"
           [disabled]="!packageForm.pallet().dirty()"
           (clickEvent)="resetPallet()"
@@ -60,8 +60,8 @@
       </ng-template>
       <ng-template #masterSlot>
         <pal-pallet-form-field
-          [formValue]="packageForm.pallet"
           class="pallet"
+          [formValue]="packageForm.pallet"
         />
       </ng-template>
     </pal-expand-panel>
@@ -69,13 +69,13 @@
       #boxes
       expanded
       class="box-list"
-      [title]="`${'boxes' | transloco}: ${packageForm.boxes.length}`"
+      title="boxes"
     >
       <ng-template #actionSlot>
         <pal-form-action
           class="primary-btn"
           icon="box-add"
-          [tooltipText]="'tooltip.insertBox' | transloco"
+          tooltipText="tooltip.insertBox"
           (clickEvent)="insertBoxField()"
           (click.stop)="boxes.open()"
         />
@@ -83,7 +83,7 @@
         <pal-form-action
           class="secondary-btn"
           icon="box-reset"
-          [tooltipText]="'tooltip.resetAllBoxes' | transloco"
+          tooltipText="tooltip.resetAllBoxes"
           [disabled]="disableResetBoxFields()"
           (clickEvent)="resetBoxFields()"
           (click.stop)="boxes.open()"
@@ -98,7 +98,7 @@
           <pal-expand-panel
             animate.enter="insert-animation"
             animate.leave="delete-animation"
-            [title]="'box' | transloco"
+            title="box"
             icon="box"
             [color]="box().value().color"
           >
@@ -106,7 +106,7 @@
               <pal-form-action
                 class="error-btn"
                 icon="box-remove"
-                [tooltipText]="'tooltip.deleteBox' | transloco"
+                tooltipText="tooltip.deleteBox"
                 (clickEvent)="deleteBoxField(box)"
                 (click)="$event.stopPropagation()"
               />
@@ -114,7 +114,7 @@
               <pal-form-action
                 class="secondary-btn"
                 icon="box-reset"
-                [tooltipText]="'tooltip.resetBox' | transloco"
+                tooltipText="tooltip.resetBox"
                 [disabled]="!box().dirty()"
                 (clickEvent)="resetBoxField(box)"
                 (click)="$event.stopPropagation()"
@@ -125,7 +125,9 @@
             </ng-template>
           </pal-expand-panel>
           } @empty {
-          <mat-error> {{ packageForm.boxes().getError('minLength')?.message }} </mat-error>
+          <mat-error>
+            {{ packageForm.boxes().getError('minLength')?.message | transloco }}
+          </mat-error>
           }
         </mat-accordion>
       </ng-template>
@@ -142,7 +144,7 @@
     type="submit"
     icon="submit"
     formId="package-form"
-    [tooltipText]="'tooltip.applyForm' | transloco"
+    tooltipText="tooltip.applyForm"
   />
   <mat-divider vertical />
   <pal-form-action
@@ -150,7 +152,7 @@
     type="reset"
     icon="reset"
     formId="package-form"
-    [tooltipText]="'tooltip.resetForm' | transloco"
+    tooltipText="tooltip.resetForm"
     [disabled]="disableReset()"
   />
 </div>

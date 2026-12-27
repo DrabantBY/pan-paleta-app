@@ -131,8 +131,8 @@ export class PackageShellComponent {
   private async openDialog(): Promise<boolean> {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: {
-        title: 'Warning',
-        message: 'Are you sure you want to confirm deletion?',
+        title: 'attention',
+        message: 'confirmDeletion',
       },
     });
 

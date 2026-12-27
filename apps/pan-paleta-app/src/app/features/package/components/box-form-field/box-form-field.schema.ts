@@ -3,7 +3,7 @@ import type { Package } from '../../../../common/types';
 
 import { paramsFormFieldSchema } from '../params-form-field/params-form-field.schema';
 
-const errorData = { message: 'Field is required' };
+const errorData = { message: 'errorMessage.fieldRequired' };
 
 export const boxFormFieldSchema = (path: SchemaPathTree<Package.BoxData>) => {
   required(path.name, errorData);

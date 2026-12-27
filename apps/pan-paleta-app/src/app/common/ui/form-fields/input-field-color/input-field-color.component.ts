@@ -15,12 +15,12 @@ import type {
 } from '@angular/forms/signals';
 import { MatIcon } from '@angular/material/icon';
 import { MatError, MatFormField, MatInput, MatLabel, MatPrefix } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'pal-input-field-color',
   templateUrl: './input-field-color.component.html',
-  styleUrl: './input-field-color.component.scss',
-  imports: [MatError, MatInput, MatFormField, MatLabel, MatPrefix, MatIcon],
+  imports: [MatError, MatInput, MatFormField, MatLabel, MatPrefix, MatIcon, TranslocoPipe],
 })
 export class InputFieldColorComponent implements FormValueControl<string | undefined> {
   private readonly matInputRef = viewChild.required(MatInput);
