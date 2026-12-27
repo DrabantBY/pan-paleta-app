@@ -1,0 +1,37 @@
+mat-form-field {
+  inline-size: 100%;
+
+  mat-error {
+     max-inline-size: 100%;
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+   }
+
+  .mdc-floating-label {
+     text-transform: uppercase;
+     max-inline-size: 100%;
+   }
+
+  .mat-icon[matPrefix] {
+    padding-inline-start: 0;
+    padding-inline-end: 0.25rem;
+  }
+
+  .mat-mdc-form-field-error-wrapper {
+    padding-inline: 0;
+  }
+
+  &.mat-form-field-disabled [matTextSuffix] {
+     color: color-mix(in srgb, var(--mat-sys-on-surface) 38%, transparent);
+  }
+
+  &.mat-form-field-invalid [matTextSuffix] {
+     color: var(--mat-sys-error);
+  }
+}
+
+mat-form-field.mat-mdc-form-field .mdc-text-field,
+mat-option.mat-mdc-option {
+  padding-inline: 0.5rem;
+}
