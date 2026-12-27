@@ -10,14 +10,36 @@
     "importHelpers": true,
     "target": "esnext",
     "module": "preserve",
-    "lib": ["esnext", "dom"],
+    "lib": [
+      "esnext",
+      "dom"
+    ],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "strict": false,
     "paths": {
-      "@libs/svg": ["./libs/svg/src/index.ts"],
-      "@libs/services": ["./libs/services/src/index.ts"]
+      "@app/*": [
+        "./apps/pan-paleta-app/src/app/*"
+      ],
+      "@styles/*" :[
+        "./apps/pan-paleta-app/src/styles/*"
+      ],
+      "@libs/svg": [
+        "./libs/svg/src/index.ts"
+      ],
+      "@libs/services": [
+        "./libs/services/src/index.ts"
+      ],
+      "@libs/plugins": [
+        "./libs/plugins/src/index.ts"
+      ],
+      "@libs/transloco": [
+        "./libs/transloco/src/index.ts"
+      ]
     }
   },
-  "exclude": ["node_modules", "tmp"]
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
 }

@@ -1,7 +1,7 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, effect, input, viewChild } from '@angular/core';
+import type { Package } from '@app/common/types';
 import { NgtsOrbitControls, type NgtsOrbitControlsOptions } from 'angular-three-soba/controls';
 import { NgtsBounds, type NgtsBoundsOptions } from 'angular-three-soba/staging';
-import type { Package } from '../../../common/types';
 
 import {
   BoxShapeComponent,

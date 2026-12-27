@@ -1,5 +1,5 @@
-<h4 mat-dialog-title>{{ data.title }}</h4>
-<mat-dialog-content> {{ data.message }} </mat-dialog-content>
+<h4 mat-dialog-title>{{ data.title | transloco }}</h4>
+<mat-dialog-content> {{ data.message | transloco }} </mat-dialog-content>
 <mat-dialog-actions>
   <button
     type="button"
@@ -7,13 +7,13 @@
     [mat-dialog-close]="false"
     cdkFocusInitial
   >
-    {{ data.noBtnLabel ?? 'No' }}
+    {{ data.noBtnLabel ?? 'no' | transloco }}
   </button>
   <button
     type="button"
     matButton="elevated"
     [mat-dialog-close]="true"
   >
-    {{ data.okBtnLabel ?? 'Ok' }}
+    {{ data.okBtnLabel ?? 'ok' | transloco }}
   </button>
 </mat-dialog-actions>

@@ -15,6 +15,10 @@
         "browser": "apps/pan-paleta-app/src/main.ts",
         "tsConfig": "apps/pan-paleta-app/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
+        "styles": ["apps/pan-paleta-app/src/styles.scss"],
+        "stylePreprocessorOptions": {
+          "includePaths": ["apps/pan-paleta-app/src"]
+        },
         "assets": [
           {
             "glob": "**/*",
@@ -24,9 +28,13 @@
             "glob": "**/*.svg",
             "input": "libs/svg/src/lib/icons",
             "output": "icons"
+          },
+          {
+            "glob": "*.json",
+            "input": "libs/transloco/src/i18n",
+            "output": "i18n"
           }
-        ],
-        "styles": ["apps/pan-paleta-app/src/styles.scss"]
+        ]
       },
       "configurations": {
         "production": {

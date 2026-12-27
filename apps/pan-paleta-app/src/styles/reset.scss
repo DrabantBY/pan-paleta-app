@@ -50,15 +50,6 @@ input[type="number"] {
   }
 }
 
-fieldset {
-  border: none;
-}
-
-legend {
-  font-size: var(--mat-sys-title-medium-size);
-  font-weight: var(--mat-sys-title-medium-weight);
-}
-
 button {
   font: inherit;
   color: inherit;
@@ -66,14 +57,6 @@ button {
   background: none;
   outline: none;
   cursor: pointer;
-}
-
-.mdc-text-field, .mat-mdc-option {
-  padding-inline: 0.5rem !important;
-}
-
-.mat-mdc-form-field-error-wrapper {
-  padding-inline: 0 !important;
 }
 
 // ::view-transition-old(page) {

@@ -1,0 +1,74 @@
+{
+  "attention": "Attention",
+  "confirmDeletion": "Are you sure you want to delete this?",
+  "package": "Packing",
+  "settings": "Settings",
+  "amount": "Quantity",
+  "height": "Height",
+  "length": "Length",
+  "width": "Width",
+  "weight": "Weight",
+  "volume": "Volume",
+  "template": "Template",
+  "pallet": "Pallet",
+  "boxes": "Boxes",
+  "box": "Box",
+  "name": "Name",
+  "description": "Description",
+  "type": "Type",
+  "cargoHeight": "Load height",
+  "color": "Color",
+  "ok": "Yes",
+  "no": "No",
+  "placed": "Placed",
+  "remainder": "Remaining",
+  "languages": "Languages",
+  "themeMode": "Theme mode",
+  "themeColor": "Theme color",
+  "auto": "Automatic",
+  "dark": "Dark",
+  "light": "Light",
+
+  "errorMessage": {
+    "boxRequired": "At least one box is required",
+    "positiveNumber": "Enter a positive number",
+    "integerNumber": "Enter a positive integer",
+    "fieldRequired": "This field is required",
+    "colorUsed": "This color is already in use"
+  },
+
+  "tooltip": {
+    "resetForm": "Reset form",
+    "applyForm": "Apply changes",
+    "resetTemplate": "Reset template",
+    "resetPallet": "Reset pallet",
+    "resetBox": "Reset box",
+    "resetAllBoxes": "Reset all boxes",
+    "insertBox": "Add box",
+    "deleteBox": "Delete box"
+  },
+
+  "feature": {
+    "package": {
+      "title": "Box packing"
+    },
+    "pallet": {
+      "title": "Pallet view"
+    },
+    "settings": {
+      "title": "General settings"
+    }
+  },
+
+  "language": {
+    "en": "English",
+    "pl": "Polish",
+    "de": "German",
+    "fr": "French",
+    "uk": "Ukrainian",
+    "ru": "Russian",
+    "be": "Belarusian",
+    "es": "Spanish",
+    "it": "Italian"
+  }
+}

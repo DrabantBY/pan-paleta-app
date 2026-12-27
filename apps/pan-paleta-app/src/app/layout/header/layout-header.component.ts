@@ -3,9 +3,9 @@ import { Component, contentChild, inject, model, TemplateRef } from '@angular/co
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
+import { HEADER_SLOT, HEADER_TITLE_SLOT } from '@app/common/directives';
+import { LogoComponent } from '@app/common/ui';
 import { BreakpointService } from '@libs/services';
-import { HEADER_SLOT, HEADER_TITLE_SLOT } from '../../common/directives';
-import { LogoComponent } from '../../common/ui';
 
 @Component({
   selector: 'pal-layout-header',

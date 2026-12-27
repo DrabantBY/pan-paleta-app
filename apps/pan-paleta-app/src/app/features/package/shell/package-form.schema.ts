@@ -5,12 +5,12 @@ import {
   type ValidationError,
   validateTree,
 } from '@angular/forms/signals';
-import type { Package } from '../../../common/types';
+import type { Package } from '@app/common/types';
 import { boxFormFieldSchema, palletFormFieldSchema } from '../components';
 
 export const packageFormSchema = ({ pallet, boxes }: SchemaPathTree<Package.FormData>) => {
   palletFormFieldSchema(pallet);
-  minLength(boxes, 1, { message: 'At least one box is required' });
+  minLength(boxes, 1, { message: 'errorMessage.boxRequired' });
   applyEach(boxes, boxFormFieldSchema);
   validateTree(boxes, ({ value, fieldTree }) => {
     if (value().length < 2) return null;
@@ -20,7 +20,7 @@ export const packageFormSchema = ({ pallet, boxes }: SchemaPathTree<Package.Form
     const addError = (index: number): void => {
       errors.push({
         kind: 'duplicate',
-        message: 'Color is already used',
+        message: 'errorMessage.colorUsed',
         fieldTree: fieldTree[index].color,
       });
     };

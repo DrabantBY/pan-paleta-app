@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
+import { HeaderSlotDirective, HeaderTitleSlotDirective } from '@app/common/directives';
+import { PackageStoreService } from '@app/common/services';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { BreakpointService } from '@libs/services';
 import { NgtCanvas } from 'angular-three/dom';
-import { HeaderSlotDirective, HeaderTitleSlotDirective } from '../../../common/directives';
-import { PackageStoreService } from '../../../common/services';
 import { ReportListComponent, ReportSheetComponent } from '../components';
 import { SceneGraphComponent } from '../scene-graph/scene-graph.component';
 
@@ -17,6 +18,7 @@ import { SceneGraphComponent } from '../scene-graph/scene-graph.component';
     ReportListComponent,
     ReportSheetComponent,
     HeaderTitleSlotDirective,
+    TranslocoPipe,
   ],
 })
 export class PalletShellComponent {

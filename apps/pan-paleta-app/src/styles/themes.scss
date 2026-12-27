@@ -3,12 +3,11 @@
 @use '@angular/material' as mat;
 
 $themes: (
-  ('azure-blue', mat.$azure-palette, mat.$blue-palette),
-  ('cyan-orange', mat.$cyan-palette, mat.$orange-palette),
-  ('magenta-violet', mat.$magenta-palette, mat.$violet-palette),
-  ('violet-azure', mat.$violet-palette, mat.$azure-palette),
-  ('spring-chartreuse', mat.$spring-green-palette, mat.$chartreuse-palette),
-  ('chartreuse-green', mat.$chartreuse-palette, mat.$green-palette),
+  ('azure', mat.$azure-palette, mat.$blue-palette),
+  ('cyan', mat.$cyan-palette, mat.$orange-palette),
+  ('magenta', mat.$magenta-palette, mat.$violet-palette),
+  ('violet', mat.$violet-palette, mat.$azure-palette),
+  ('spring', mat.$spring-green-palette, mat.$chartreuse-palette),
 );
 
 :root {
@@ -25,7 +24,7 @@ $themes: (
 }
 
 @each $name, $primary, $tertiary in $themes {
-  body[data-color='#{$name}'] {
+  body[data-palette='#{$name}'] {
     @include mixin.palette($primary, $tertiary);
   }
 }

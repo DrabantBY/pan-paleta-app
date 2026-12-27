@@ -1,13 +1,13 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { MatDivider } from '@angular/material/divider';
 import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
-import { BreakpointService } from '@libs/services';
 import {
   footerSlotProvider,
   headerSlotProvider,
   headerTitleSlotProvider,
-} from '../../common/directives';
-import { ThemeStoreService } from '../../common/services';
+} from '@app/common/directives';
+import { ThemeStoreService } from '@app/common/services';
+import { BreakpointService } from '@libs/services';
 import { LayoutFooterComponent } from '../footer/layout-footer.component';
 import { LayoutHeaderComponent } from '../header/layout-header.component';
 import { MainNavLaptopComponent } from '../main-nav-laptop/main-nav-laptop.component';

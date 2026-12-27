@@ -1,5 +1,5 @@
 <mat-list>
-  <mat-list-item> Placed: {{ palletTotal() }} </mat-list-item>
+  <mat-list-item> {{'placed' | transloco}}: {{ palletTotal() }} </mat-list-item>
   <mat-divider />
   @if(palletTotal() > 0) { @for(item of palletBoxes() | keyvalue; track item.key) { @let box =
   item.value?.[0]; @if(box) {
@@ -32,7 +32,7 @@
   </mat-list-item>
   } } }
 
-  <mat-list-item> Reminder: {{ remainTotal() }} </mat-list-item>
+  <mat-list-item> {{ 'remainder' | transloco }}: {{ remainTotal() }} </mat-list-item>
   <mat-divider />
   @if(remainTotal() > 0) { @for(item of remainBoxes() | keyvalue; track item.key) { @let box =
   item.value?.[0]; @if(box) {

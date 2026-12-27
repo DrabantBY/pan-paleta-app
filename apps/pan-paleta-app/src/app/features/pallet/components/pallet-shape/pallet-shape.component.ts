@@ -1,7 +1,7 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, input } from '@angular/core';
+import { PALLET_SHAPE } from '@app/common/const';
+import type { InstanceOptions, Package } from '@app/common/types';
 import { NgtsInstance, NgtsInstances } from 'angular-three-soba/performances';
-import { PALLET_SHAPE } from '../../../../common/const';
-import type { InstanceOptions, Package } from '../../../../common/types';
 
 @Component({
   selector: 'pal-pallet-shape',

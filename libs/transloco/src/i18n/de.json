@@ -1,0 +1,74 @@
+{
+  "attention": "Achtung",
+  "confirmDeletion": "Möchtest du das wirklich löschen?",
+  "package": "Verpacken",
+  "settings": "Einstellungen",
+  "amount": "Anzahl",
+  "height": "Höhe",
+  "length": "Länge",
+  "width": "Breite",
+  "weight": "Gewicht",
+  "volume": "Volumen",
+  "template": "Vorlage",
+  "pallet": "Palette",
+  "boxes": "Kartons",
+  "box": "Karton",
+  "name": "Name",
+  "description": "Beschreibung",
+  "type": "Typ",
+  "cargoHeight": "Ladehöhe",
+  "color": "Farbe",
+  "ok": "Ja",
+  "no": "Nein",
+  "placed": "Platziert",
+  "remainder": "Übrig",
+  "languages": "Sprachen",
+  "themeMode": "Farbmodus",
+  "themeColor": "Designfarbe",
+  "auto": "Automatisch",
+  "dark": "Dunkel",
+  "light": "Hell",
+
+  "errorMessage": {
+    "boxRequired": "Mindestens ein Karton ist erforderlich",
+    "positiveNumber": "Gib eine positive Zahl ein",
+    "integerNumber": "Gib eine positive ganze Zahl ein",
+    "fieldRequired": "Dieses Feld ist erforderlich",
+    "colorUsed": "Diese Farbe wird bereits verwendet"
+  },
+
+  "tooltip": {
+    "resetForm": "Formular zurücksetzen",
+    "applyForm": "Änderungen übernehmen",
+    "resetTemplate": "Vorlage zurücksetzen",
+    "resetPallet": "Palette zurücksetzen",
+    "resetBox": "Karton zurücksetzen",
+    "resetAllBoxes": "Alle Kartons zurücksetzen",
+    "insertBox": "Karton hinzufügen",
+    "deleteBox": "Karton löschen"
+  },
+
+  "feature": {
+    "package": {
+      "title": "Kartons packen"
+    },
+    "pallet": {
+      "title": "Palettenansicht"
+    },
+    "settings": {
+      "title": "Allgemeine Einstellungen"
+    }
+  },
+
+  "language": {
+    "en": "Englisch",
+    "pl": "Polnisch",
+    "de": "Deutsch",
+    "fr": "Französisch",
+    "uk": "Ukrainisch",
+    "ru": "Russisch",
+    "be": "Belarussisch",
+    "es": "Spanisch",
+    "it": "Italienisch"
+  }
+}

@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
-import { TOL } from '../../../common/const';
-import type { Package } from '../../../common/types';
+import { TOL } from '@app/common/const';
+import type { Package } from '@app/common/types';
 
 type Step = { size: number; count: number };
 type Fill<T> = Step & { part?: T; prev?: Fill<T> };

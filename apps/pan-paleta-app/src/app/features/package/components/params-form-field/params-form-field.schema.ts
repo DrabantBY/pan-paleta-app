@@ -1,7 +1,7 @@
 import { disabled, type SchemaPathTree, validate } from '@angular/forms/signals';
-import type { Package } from '../../../../common/types';
+import type { Package } from '@app/common/types';
 
-const errorData = { kind: 'positiveNumber', message: 'Only positive number' };
+const errorData = { kind: 'positiveNumber', message: 'errorMessage.positiveNumber' };
 
 export const paramsFormFieldSchema = (path: SchemaPathTree<Package.Params>) => {
   disabled(path.volume);
@@ -13,6 +13,6 @@ export const paramsFormFieldSchema = (path: SchemaPathTree<Package.Params>) => {
     const value = valueOf(path.amount);
     return value > 0 && Number.isInteger(value)
       ? null
-      : { kind: 'positiveNumber', message: 'Only positive integer number' };
+      : { kind: 'positiveNumber', message: 'errorMessage.integerNumber' };
   });
 };

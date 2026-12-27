@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
-import { FOOTER_SLOT } from '../../common/directives';
+import { FOOTER_SLOT } from '@app/common/directives';
 
 @Component({
   selector: 'pal-layout-footer',

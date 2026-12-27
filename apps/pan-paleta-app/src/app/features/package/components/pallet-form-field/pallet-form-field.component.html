@@ -1,6 +1,6 @@
 <pal-params-form-field [formValue]="formValue().params">
   <mat-form-field>
-    <mat-label>TYPE</mat-label>
+    <mat-label>{{'type' | transloco}}</mat-label>
     <mat-select
       [formField]="formValue().type"
       (selectionChange)="changePalletType($event)"
@@ -12,7 +12,7 @@
   </mat-form-field>
 
   <pal-input-field-number
-    label="cargo"
+    label="cargoHeight"
     textSuffix="cm"
     [formField]="formValue().cargoHeight"
   />

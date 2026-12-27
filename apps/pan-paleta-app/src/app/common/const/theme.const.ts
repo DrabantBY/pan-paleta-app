@@ -3,13 +3,6 @@ export const THEME_MODE = {
   DARK: 'dark',
 } as const;
 
-export const THEME_COLOR = [
-  'azure-blue',
-  'cyan-orange',
-  'magenta-violet',
-  'spring-chartreuse',
-  'violet-azure',
-  'chartreuse-green',
-];
+export const THEME_PALETTE = ['azure', 'cyan', 'magenta', 'spring', 'violet'];
 
 export type ThemeModeType = (typeof THEME_MODE)[keyof typeof THEME_MODE];

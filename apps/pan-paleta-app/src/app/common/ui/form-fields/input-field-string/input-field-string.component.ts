@@ -19,13 +19,13 @@ import {
   INPUT_FIELD_TYPE,
   type InputFieldMode,
   type InputFieldType,
-} from '../../../const';
+} from '@app/common/const';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'pal-input-field-string',
   templateUrl: './input-field-string.component.html',
-  styleUrl: './input-field-string.component.scss',
-  imports: [MatFormField, MatError, MatLabel, MatInput],
+  imports: [MatFormField, MatError, MatLabel, MatInput, TranslocoPipe],
 })
 export class InputFieldStringComponent implements FormValueControl<string | undefined> {
   private readonly matInputRef = viewChild.required(MatInput);

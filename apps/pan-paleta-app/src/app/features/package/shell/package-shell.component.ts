@@ -6,20 +6,21 @@ import { MatDivider } from '@angular/material/divider';
 import { MatAccordion } from '@angular/material/expansion';
 import { MatError } from '@angular/material/input';
 import { Router } from '@angular/router';
-import { BreakpointService } from '@libs/services';
-import { firstValueFrom } from 'rxjs';
-import { BOX_INITIAL_VALUE, PACKAGE_INITIAL_VALUE } from '../../../common/const';
-import { FooterSlotDirective, HeaderTitleSlotDirective } from '../../../common/directives';
-import { PackageStoreService } from '../../../common/services';
-import type { Package } from '../../../common/types';
+import { BOX_INITIAL_VALUE, PACKAGE_INITIAL_VALUE } from '@app/common/const';
+import { FooterSlotDirective, HeaderTitleSlotDirective } from '@app/common/directives';
+import { PackageStoreService } from '@app/common/services';
+import type { Package } from '@app/common/types';
 import {
   ConfirmDialogComponent,
   ExpandPanelComponent,
   FormActionComponent,
   InputFieldIndentComponent,
   InputFieldStringComponent,
-} from '../../../common/ui';
-import { randomHexColor } from '../../../common/utils';
+} from '@app/common/ui';
+import { randomHexColor } from '@app/common/utils';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { BreakpointService } from '@libs/services';
+import { firstValueFrom } from 'rxjs';
 import { BoxFormFieldComponent, PalletFormFieldComponent } from '../components';
 import { MonoPackageService, MultiPackageService } from '../services';
 import { packageFormSchema } from './package-form.schema';
@@ -44,6 +45,7 @@ import { packageFormSchema } from './package-form.schema';
     HeaderTitleSlotDirective,
     MatAccordion,
     ExpandPanelComponent,
+    TranslocoPipe,
   ],
 })
 export class PackageShellComponent {
@@ -129,8 +131,8 @@ export class PackageShellComponent {
   private async openDialog(): Promise<boolean> {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: {
-        title: 'Warning',
-        message: 'Are you sure you want to confirm deletion?',
+        title: 'attention',
+        message: 'confirmDeletion',
       },
     });
 

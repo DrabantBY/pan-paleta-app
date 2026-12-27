@@ -1,7 +1,7 @@
 import { Component, effect, input } from '@angular/core';
 import { type FieldTree, FormField } from '@angular/forms/signals';
-import type { Package } from '../../../../common/types';
-import { InputFieldNumberComponent } from '../../../../common/ui';
+import type { Package } from '@app/common/types';
+import { InputFieldNumberComponent } from '@app/common/ui';
 
 @Component({
   selector: 'pal-params-form-field',

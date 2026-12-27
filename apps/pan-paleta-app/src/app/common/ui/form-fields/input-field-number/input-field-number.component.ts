@@ -14,12 +14,12 @@ import type {
   WithOptionalFieldTree,
 } from '@angular/forms/signals';
 import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'pal-input-field-number',
   templateUrl: './input-field-number.component.html',
-  styleUrl: './input-field-number.component.scss',
-  imports: [MatFormField, MatError, MatLabel, MatInput, MatSuffix],
+  imports: [MatFormField, MatError, MatLabel, MatInput, MatSuffix, TranslocoPipe],
 })
 export class InputFieldNumberComponent implements FormValueControl<number | undefined> {
   private readonly matInputRef = viewChild.required(MatInput);

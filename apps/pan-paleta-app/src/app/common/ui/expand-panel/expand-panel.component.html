@@ -3,10 +3,10 @@
     <mat-panel-title [style.color]="color()">
       @if(icon(); as svg) {
       <mat-icon [svgIcon]="svg" />
-      } {{ title()}}
+      } {{ title() | transloco}}
     </mat-panel-title>
     <mat-panel-description>
-      {{ description() }}
+      {{ description() | transloco }}
       <ng-container [ngTemplateOutlet]="actionSlot()" />
     </mat-panel-description>
   </mat-expansion-panel-header>

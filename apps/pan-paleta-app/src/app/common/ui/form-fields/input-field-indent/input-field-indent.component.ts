@@ -15,12 +15,12 @@ import type {
   WithOptionalFieldTree,
 } from '@angular/forms/signals';
 import { MatError, MatFormField, MatInput, MatLabel } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'pal-input-field-indent',
   templateUrl: './input-field-indent.component.html',
-  styleUrl: './input-field-indent.component.scss',
-  imports: [MatFormField, MatError, MatLabel, MatInput, CdkTextareaAutosize],
+  imports: [MatFormField, MatError, MatLabel, MatInput, CdkTextareaAutosize, TranslocoPipe],
 })
 export class InputFieldIndentComponent implements FormValueControl<string | undefined> {
   private readonly matInputRef = viewChild.required(MatInput);

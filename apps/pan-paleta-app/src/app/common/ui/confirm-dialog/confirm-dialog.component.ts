@@ -7,13 +7,20 @@ import {
   MatDialogContent,
   MatDialogTitle,
 } from '@angular/material/dialog';
+import { TranslocoPipe } from '@jsverse/transloco';
 import type { ConfirmDialog } from '../../types';
 
 @Component({
   selector: 'pal-confirm-dialog',
   templateUrl: './confirm-dialog.component.html',
-  styleUrl: './confirm-dialog.component.scss',
-  imports: [MatDialogTitle, MatDialogActions, MatDialogContent, MatButton, MatDialogClose],
+  imports: [
+    MatDialogTitle,
+    MatDialogActions,
+    MatDialogContent,
+    MatButton,
+    MatDialogClose,
+    TranslocoPipe,
+  ],
 })
 export class ConfirmDialogComponent {
   protected readonly data = inject<ConfirmDialog>(MAT_DIALOG_DATA);

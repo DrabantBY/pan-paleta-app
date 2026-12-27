@@ -1,4 +1,4 @@
-<h2 *headerTitleSlot>Package</h2>
+<h2 *headerTitleSlot>{{ 'package' | transloco }}</h2>
 
 <form
   id="package-form"
@@ -10,13 +10,13 @@
     togglePosition="before"
   >
     <pal-expand-panel
-      title="Layout"
+      title="template"
       [expanded]="!isMobile()"
     >
       <ng-template #actionSlot>
         <pal-form-action
           class="secondary-btn"
-          tooltipText="Reset layout"
+          tooltipText="tooltip.resetTemplate"
           icon="box-reset"
           [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
           (clickEvent)="resetLayout()"
@@ -37,7 +37,7 @@
       </ng-template>
     </pal-expand-panel>
     <pal-expand-panel
-      title="Pallet"
+      title="pallet"
       [expanded]="!isMobile()"
     >
       <ng-template #actionSlot>
@@ -51,7 +51,7 @@
         <mat-divider vertical />
         <pal-form-action
           class="secondary-btn"
-          tooltipText="Reset pallet"
+          tooltipText="tooltip.resetPallet"
           icon="box-reset"
           [disabled]="!packageForm.pallet().dirty()"
           (clickEvent)="resetPallet()"
@@ -60,8 +60,8 @@
       </ng-template>
       <ng-template #masterSlot>
         <pal-pallet-form-field
-          [formValue]="packageForm.pallet"
           class="pallet"
+          [formValue]="packageForm.pallet"
         />
       </ng-template>
     </pal-expand-panel>
@@ -69,13 +69,13 @@
       #boxes
       expanded
       class="box-list"
-      [title]="`Boxes: ${packageForm.boxes.length}`"
+      title="boxes"
     >
       <ng-template #actionSlot>
         <pal-form-action
           class="primary-btn"
           icon="box-add"
-          tooltipText="Insert box"
+          tooltipText="tooltip.insertBox"
           (clickEvent)="insertBoxField()"
           (click.stop)="boxes.open()"
         />
@@ -83,19 +83,22 @@
         <pal-form-action
           class="secondary-btn"
           icon="box-reset"
-          tooltipText="Reset all boxes"
+          tooltipText="tooltip.resetAllBoxes"
           [disabled]="disableResetBoxFields()"
           (clickEvent)="resetBoxFields()"
           (click.stop)="boxes.open()"
         />
       </ng-template>
       <ng-template #masterSlot>
-        <mat-accordion togglePosition="before">
+        <mat-accordion
+          multi
+          togglePosition="before"
+        >
           @for(box of packageForm.boxes; track box) {
           <pal-expand-panel
             animate.enter="insert-animation"
             animate.leave="delete-animation"
-            title="Box"
+            title="box"
             icon="box"
             [color]="box().value().color"
           >
@@ -103,7 +106,7 @@
               <pal-form-action
                 class="error-btn"
                 icon="box-remove"
-                tooltipText="Delete box"
+                tooltipText="tooltip.deleteBox"
                 (clickEvent)="deleteBoxField(box)"
                 (click)="$event.stopPropagation()"
               />
@@ -111,7 +114,7 @@
               <pal-form-action
                 class="secondary-btn"
                 icon="box-reset"
-                tooltipText="Reset box"
+                tooltipText="tooltip.resetBox"
                 [disabled]="!box().dirty()"
                 (clickEvent)="resetBoxField(box)"
                 (click)="$event.stopPropagation()"
@@ -122,7 +125,9 @@
             </ng-template>
           </pal-expand-panel>
           } @empty {
-          <mat-error> {{ packageForm.boxes().getError('minLength')?.message }} </mat-error>
+          <mat-error>
+            {{ packageForm.boxes().getError('minLength')?.message | transloco }}
+          </mat-error>
           }
         </mat-accordion>
       </ng-template>
@@ -139,7 +144,7 @@
     type="submit"
     icon="submit"
     formId="package-form"
-    tooltipText="Submit form"
+    tooltipText="tooltip.applyForm"
   />
   <mat-divider vertical />
   <pal-form-action
@@ -147,7 +152,7 @@
     type="reset"
     icon="reset"
     formId="package-form"
-    tooltipText="Reset form"
+    tooltipText="tooltip.resetForm"
     [disabled]="disableReset()"
   />
 </div>

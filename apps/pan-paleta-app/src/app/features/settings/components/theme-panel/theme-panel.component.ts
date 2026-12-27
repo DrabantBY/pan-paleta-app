@@ -1,36 +1,20 @@
 import { Component, inject } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
-import { MatDivider, MatList, MatListItem, MatListItemIcon } from '@angular/material/list';
-import { MAT_SLIDE_TOGGLE_DEFAULT_OPTIONS, MatSlideToggle } from '@angular/material/slide-toggle';
-import { THEME_COLOR, THEME_MODE, type ThemeModeType } from '../../../../common/const';
-import { ThemeStoreService } from '../../../../common/services';
-import { ExpandPanelComponent } from '../../../../common/ui';
+import { THEME_MODE, THEME_PALETTE, type ThemeModeType } from '@app/common/const';
+import { ThemeStoreService } from '@app/common/services';
+import type { ToggleListItemData } from '@app/common/types';
+import { ExpandPanelComponent, ToggleListComponent } from '@app/common/ui';
 
 @Component({
   selector: 'pal-theme-panel',
   templateUrl: './theme-panel.component.html',
-  styleUrl: './theme-panel.component.scss',
-  providers: [
-    {
-      provide: MAT_SLIDE_TOGGLE_DEFAULT_OPTIONS,
-      useValue: { disableToggleValue: true },
-    },
-  ],
-  imports: [
-    MatIcon,
-    MatList,
-    MatListItem,
-    MatListItemIcon,
-    ExpandPanelComponent,
-    MatSlideToggle,
-    MatDivider,
-  ],
+  imports: [ExpandPanelComponent, ToggleListComponent],
 })
 export class ThemePanelComponent {
   private readonly themeStore = inject(ThemeStoreService);
   protected readonly currentMode = this.themeStore.themeMode;
-  protected readonly currentColor = this.themeStore.themeColor;
-  protected readonly themes = [
+  protected readonly currentPalette = this.themeStore.themePalette;
+
+  protected readonly modeList: ToggleListItemData<ThemeModeType | null>[] = [
     {
       label: 'auto',
       icon: 'routine',
@@ -48,21 +32,18 @@ export class ThemePanelComponent {
     },
   ];
 
-  protected readonly palettes = THEME_COLOR.map((theme) => ({
-    name: theme,
+  protected readonly paletteList: ToggleListItemData<string>[] = THEME_PALETTE.map((palette) => ({
+    label: palette,
     icon: 'drop',
-    color: `var(--${theme}-primary)`,
+    value: palette,
+    color: `var(--${palette}-primary)`,
   }));
 
-  protected updateColor(color: string | null): void {
-    this.themeStore.updateThemeColor(color);
+  protected updatePalette(palette: string | null): void {
+    this.themeStore.updateThemePalette(palette);
   }
 
   protected updateMode(mode: ThemeModeType | null): void {
     this.themeStore.updateThemeMode(mode);
-  }
-
-  protected check(data: unknown): void {
-    console.log(data);
   }
 }

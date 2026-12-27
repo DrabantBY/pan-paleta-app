@@ -11,7 +11,8 @@ import {
   MatListItemMeta,
   MatListItemTitle,
 } from '@angular/material/list';
-import type { Package } from '../../../../common/types';
+import type { Package } from '@app/common/types';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'pal-report-list',
@@ -30,6 +31,7 @@ import type { Package } from '../../../../common/types';
     MatChip,
     MatChipSet,
     MatChipLeadingIcon,
+    TranslocoPipe,
   ],
 })
 export class ReportListComponent {
