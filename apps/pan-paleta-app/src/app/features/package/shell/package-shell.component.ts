@@ -1,4 +1,12 @@
-import { Component, computed, inject, injectAsync, linkedSignal } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  injectAsync,
+  linkedSignal,
+  viewChild,
+  viewChildren,
+} from '@angular/core';
 import { type FieldTree, FormField, FormRoot, form } from '@angular/forms/signals';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
@@ -52,6 +60,9 @@ export class PackageShellComponent {
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
   private readonly packageStoreService = inject(PackageStoreService);
+  private readonly palletPanel = viewChild.required<ExpandPanelComponent>('pallet');
+  private readonly boxesPanel = viewChild.required<ExpandPanelComponent>('boxes');
+  private readonly boxPanelArray = viewChildren<ExpandPanelComponent>('box');
   private readonly lazyMultiPackageService = injectAsync(() =>
     import('../services').then((s) => s.MultiPackageService),
   );
@@ -68,6 +79,7 @@ export class PackageShellComponent {
   protected readonly packageForm = form(this.packageInitialModel, packageFormSchema, {
     submission: {
       action: this.submitForm.bind(this),
+      onInvalid: this.openInvalidFields.bind(this),
     },
   });
 
@@ -117,6 +129,10 @@ export class PackageShellComponent {
     this.packageForm().reset({ ...PACKAGE_INITIAL_VALUE, boxes: this.resetBoxValue() });
   }
 
+  protected openBoxesPanel(): void {
+    this.boxesPanel().open();
+  }
+
   private async submitForm(form: FieldTree<Package.FormData>): Promise<void> {
     const formData = form().value();
     this.packageStoreService.setPackageValue(formData);
@@ -126,6 +142,23 @@ export class PackageShellComponent {
     const packageResult = packageService.calculate(formData);
     this.packageStoreService.setPackageState(packageResult);
     this.router.navigate(['/pallet']);
+  }
+
+  private openInvalidFields(form: FieldTree<Package.FormData>): void {
+    if (form.pallet().invalid()) {
+      this.palletPanel().open();
+    }
+
+    if (form.boxes().invalid()) {
+      this.openBoxesPanel();
+
+      for (const box of form.boxes) {
+        if (box().invalid()) {
+          const key = Number(box().keyInParent());
+          this.boxPanelArray().at(key)?.open();
+        }
+      }
+    }
   }
 
   private async openDialog(): Promise<boolean> {
