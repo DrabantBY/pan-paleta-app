@@ -2,15 +2,17 @@
   <mat-label>{{ label() | transloco }}</mat-label>
   <input
     matInput
-    type="number"
+    type="text"
     inputmode="numeric"
     [name]="name()"
-    [value]="value() || 0"
+    [value]="value()"
     [required]="required()"
     [disabled]="disabled()"
     [readonly]="readonly()"
+    (beforeinput)="checkInputValue($event)"
     (input)="emitInputEvent($event)"
     (blur)="emitTouchEvent()"
+    (paste)="$event.preventDefault()"
   >
   @if(textSuffix()) {
   <span matTextSuffix>{{ textSuffix() }}</span>

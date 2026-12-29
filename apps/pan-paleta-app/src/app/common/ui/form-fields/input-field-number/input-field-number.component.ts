@@ -51,8 +51,21 @@ export class InputFieldNumberComponent implements FormValueControl<number | unde
     });
   }
 
-  protected emitInputEvent(event: Event): void {
-    this.value.set((event.target as HTMLInputElement).valueAsNumber);
+  protected emitInputEvent(event: InputEvent): void {
+    const { value } = event.target as HTMLInputElement;
+    this.value.set(Number(value || '0'));
+  }
+
+  protected checkInputValue(event: InputEvent): void {
+    const { value } = event.target as HTMLInputElement;
+
+    if (
+      (value === '0' && event.data === '0') ||
+      (value === '0' && event.data === null) ||
+      (value.includes('.') && event.data === '.') ||
+      /[^\d.]/.test(event.data ?? '')
+    )
+      event.preventDefault();
   }
 
   protected emitTouchEvent(): void {
