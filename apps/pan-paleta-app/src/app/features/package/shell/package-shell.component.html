@@ -6,7 +6,8 @@
   (reset)="resetForm($event)"
 >
   <mat-accordion
-    multi
+    [displayMode]="isMobile() ? 'flat' : 'default'"
+    [multi]="!isMobile()"
     togglePosition="before"
   >
     <pal-expand-panel
@@ -37,6 +38,7 @@
       </ng-template>
     </pal-expand-panel>
     <pal-expand-panel
+      #pallet
       title="pallet"
       [expanded]="!isMobile()"
     >
@@ -77,7 +79,7 @@
           icon="box-add"
           tooltipText="tooltip.insertBox"
           (clickEvent)="insertBoxField()"
-          (click.stop)="boxes.open()"
+          (click.stop)="openBoxesPanel()"
         />
         <mat-divider vertical />
         <pal-form-action
@@ -86,16 +88,17 @@
           tooltipText="tooltip.resetAllBoxes"
           [disabled]="disableResetBoxFields()"
           (clickEvent)="resetBoxFields()"
-          (click.stop)="boxes.open()"
+          (click.stop)="openBoxesPanel()"
         />
       </ng-template>
       <ng-template #masterSlot>
         <mat-accordion
-          multi
+          [multi]="!isMobile()"
           togglePosition="before"
         >
           @for(box of packageForm.boxes; track box) {
           <pal-expand-panel
+            #box
             animate.enter="insert-animation"
             animate.leave="delete-animation"
             title="box"
