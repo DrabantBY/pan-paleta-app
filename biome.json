@@ -29,16 +29,16 @@
     "rules": {
       "preset": "recommended",
       "a11y": {
-        "useValidAnchor": "off"
+        "useValidAnchor": "warn"
       },
       "suspicious": {
-        "noShadowRestrictedNames": "off"
+        "noShadowRestrictedNames": "warn"
       },
       "style": {
-        "noNonNullAssertion": "off"
+        "noNonNullAssertion": "warn"
       },
       "complexity": {
-        "useLiteralKeys": "off"
+        "useLiteralKeys": "warn"
       }
     }
   },
