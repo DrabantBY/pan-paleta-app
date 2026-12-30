@@ -40,6 +40,7 @@
     </pal-expand-panel>
     <pal-expand-panel
       #pallet
+      class="pallet-panel"
       title="pallet"
       [expanded]="!isMobile()"
     >
@@ -63,7 +64,7 @@
       </ng-template>
       <ng-template #masterSlot>
         <pal-pallet-form-field
-          class="pallet"
+          class="pallet-form"
           [formValue]="packageForm.pallet"
         />
       </ng-template>
