@@ -22,7 +22,8 @@
     min-block-size: 0;
   }
 
-  .template-panel ::ng-deep > mat-expansion-panel {
+  .template-panel ::ng-deep > mat-expansion-panel,
+  .pallet-panel ::ng-deep > mat-expansion-panel {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
 
@@ -32,6 +33,7 @@
       padding-inline: 0;
     }
   }
+
 
   .boxlist-panel ::ng-deep > mat-expansion-panel {
     display: grid;
@@ -100,12 +102,16 @@
     text-transform: uppercase;
   }
 
+  .template-form,
+  .pallet-form {
+    overflow-y: auto;
+    padding-inline: 1rem;
+  }
+
   .template-form {
     display: grid;
     align-items: end;
     column-gap: 0.5rem;
-    overflow-y: auto;
-    padding-inline: 1rem;
 
     @include mixin.laptop-screen {
       grid-template-columns: 1fr 3fr;
