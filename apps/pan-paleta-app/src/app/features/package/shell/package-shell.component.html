@@ -7,10 +7,11 @@
 >
   <mat-accordion
     [displayMode]="isMobile() ? 'flat' : 'default'"
-    [multi]="!isMobile()"
+    multi
     togglePosition="before"
   >
     <pal-expand-panel
+      class="template-panel"
       title="template"
       [expanded]="!isMobile()"
     >
@@ -20,12 +21,12 @@
           tooltipText="tooltip.resetTemplate"
           icon="box-reset"
           [disabled]="!packageForm.name().dirty() && !packageForm.description().dirty()"
-          (clickEvent)="resetLayout()"
+          (clickEvent)="resetTemplate()"
           (click)="$event.stopPropagation()"
         />
       </ng-template>
       <ng-template #masterSlot>
-        <div class="layout">
+        <div class="template-form">
           <pal-input-field-string
             label="name"
             [formField]="packageForm.name"
@@ -70,7 +71,7 @@
     <pal-expand-panel
       #boxes
       expanded
-      class="box-list"
+      class="boxlist-panel"
       title="boxes"
     >
       <ng-template #actionSlot>
@@ -93,7 +94,7 @@
       </ng-template>
       <ng-template #masterSlot>
         <mat-accordion
-          [multi]="!isMobile()"
+          multi
           togglePosition="before"
         >
           @for(box of packageForm.boxes; track box) {

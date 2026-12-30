@@ -107,7 +107,7 @@ export class PackageShellComponent {
     this.packageForm.boxes().markAsDirty();
   }
 
-  protected resetLayout(): void {
+  protected resetTemplate(): void {
     this.packageForm.description().reset(PACKAGE_INITIAL_VALUE.description);
     this.packageForm.name().reset(PACKAGE_INITIAL_VALUE.name);
   }
