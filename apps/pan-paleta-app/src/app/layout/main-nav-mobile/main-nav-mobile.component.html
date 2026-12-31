@@ -24,9 +24,10 @@
       [svgIcon]="link.icon"
     />
     <span matListItemTitle> {{ link.label | transloco }} </span>
-    <span matListItemMeta>
-      <mat-icon svgIcon="chevron-r" />
-    </span>
+    <mat-icon
+      matListItemMeta
+      svgIcon="chevron-r"
+    />
   </a>
   }
 </mat-nav-list>

@@ -1,7 +1,19 @@
+@use '@angular/material' as mat;
+
 :host {
   block-size: 100%;
   display: flex;
   flex-direction: column;
+
+  @include mat.list-overrides((
+    list-item-leading-icon-color: var(--mat-sys-primary),
+    list-item-hover-leading-icon-color: var(--mat-sys-primary),
+    list-item-label-text-color: var(--mat-sys-primary),
+    list-item-hover-label-text-color: var(--mat-sys-primary),
+    list-item-trailing-supporting-text-color: var(--mat-sys-primary),
+    active-indicator-color: var(--mat-sys-primary-container),
+    list-item-hover-state-layer-color: var(--mat-sys-primary)
+  ));
 
   a[mat-list-item] + a[mat-list-item] {
     margin-block-start: 0.25rem;
