@@ -1,0 +1,15 @@
+:host {
+  flex-grow: 1;
+  display: grid;
+  place-items: center;
+
+  figure {
+    inline-size: min(100%, 40rem);
+
+    img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+  }
+}
