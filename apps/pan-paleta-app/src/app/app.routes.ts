@@ -21,7 +21,6 @@ export const appRoutes: Route[] = [
     path: 'settings',
     loadComponent: () => import('./features/settings').then((c) => c.SettingsShellComponent),
   },
-
   {
     path: '**',
     loadComponent: () => import('./layout').then((c) => c.NotFoundComponent),
