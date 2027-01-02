@@ -1,0 +1,30 @@
+  @use '@angular/material' as mat;
+
+:host {
+  flex-grow: 1;
+  display: grid;
+  place-items: center;
+
+  @include mat.radio-overrides((
+    label-text-size: var(--mat-sys-body-large-size),
+    label-text-weight: var(--mat-sys-body-large-weight)
+  ));
+
+  mat-radio-group + mat-divider {
+    margin-block: 1rem;
+  }
+
+  mat-radio-button + mat-radio-button {
+    margin-inline-start: 1rem;
+  }
+
+  mat-radio-button ::ng-deep .mdc-label {
+    text-transform: uppercase;
+  }
+
+  .actions-form {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+}

@@ -5,7 +5,7 @@ export namespace User {
     email: string;
   }
 
-  export interface SignupDto {
+  export interface AuthDto {
     email: string;
     password: string;
   }

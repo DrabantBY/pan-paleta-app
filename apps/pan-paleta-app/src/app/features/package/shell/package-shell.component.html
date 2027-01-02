@@ -3,7 +3,7 @@
 <form
   id="package-form"
   [formRoot]="packageForm"
-  (reset)="resetForm($event)"
+  (reset.prevent)="resetForm()"
 >
   <mat-accordion
     [displayMode]="isMobile() ? 'flat' : 'default'"

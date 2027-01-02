@@ -62,6 +62,9 @@
     "serve": {
       "continuous": true,
       "executor": "@angular/build:dev-server",
+      "options": {
+        "proxyConfig": "apps/pan-paleta-app/proxy.conf.json"
+      },
       "defaultConfiguration": "development",
       "configurations": {
         "production": {

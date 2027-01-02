@@ -14,7 +14,6 @@ import { MatDivider } from '@angular/material/divider';
 import { MatAccordion } from '@angular/material/expansion';
 import { MatError } from '@angular/material/input';
 import { Router } from '@angular/router';
-import { BOX_INITIAL_VALUE, PACKAGE_INITIAL_VALUE } from '@app/common/const';
 import { FooterSlotDirective, HeaderTitleSlotDirective } from '@app/common/directives';
 import { PackageStoreService } from '@app/common/services';
 import type { Package } from '@app/common/types';
@@ -30,6 +29,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { BreakpointService } from '@libs/services';
 import { firstValueFrom } from 'rxjs';
 import { BoxFormFieldComponent, PalletFormFieldComponent } from '../components';
+import { BOX_INITIAL_VALUE, PACKAGE_INITIAL_VALUE } from '../const';
 import { MonoPackageService, MultiPackageService } from '../services';
 import { packageFormSchema } from './package-form.schema';
 
@@ -124,8 +124,7 @@ export class PackageShellComponent {
     box().reset({ ...box().value(), ...BOX_INITIAL_VALUE });
   }
 
-  protected resetForm(event: Event): void {
-    event.preventDefault();
+  protected resetForm(): void {
     this.packageForm().reset({ ...PACKAGE_INITIAL_VALUE, boxes: this.resetBoxValue() });
   }
 

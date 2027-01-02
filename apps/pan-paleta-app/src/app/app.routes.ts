@@ -1,6 +1,6 @@
 import type { Route } from '@angular/router';
 import { provideNgtRenderer } from 'angular-three/dom';
-import { PackageShellComponent } from './features/package';
+import { AuthShellComponent } from './features/auth';
 
 export const appRoutes: Route[] = [
   {
@@ -9,8 +9,12 @@ export const appRoutes: Route[] = [
     pathMatch: 'full',
   },
   {
+    path: 'auth',
+    component: AuthShellComponent,
+  },
+  {
     path: 'package',
-    component: PackageShellComponent,
+    loadComponent: () => import('./features/package').then((c) => c.PackageShellComponent),
   },
   {
     path: 'pallet',

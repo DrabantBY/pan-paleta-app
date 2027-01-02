@@ -1,0 +1,42 @@
+<h2 *headerTitleSlot>Auth: {{ currentAuthAction() }}</h2>
+
+<form
+  [formRoot]="authForm"
+  (reset.prevent)="resetForm()"
+>
+  <pal-input-field-string
+    type="email"
+    label="email"
+    [formField]="authForm.email"
+  />
+  <pal-input-field-string
+    type="password"
+    label="password"
+    [formField]="authForm.password"
+  />
+
+  <mat-radio-group
+    [value]="currentAuthAction()"
+    (change)="changeAuthAction($event)"
+  >
+    <mat-radio-button value="signin"> signin </mat-radio-button>
+    <mat-radio-button value="signup"> signup </mat-radio-button>
+  </mat-radio-group>
+  <mat-divider />
+  <div class="actions-form">
+    <pal-form-action
+      class="primary-btn"
+      type="submit"
+      icon="submit"
+      tooltipText="tooltip.applyForm"
+    />
+    <mat-divider vertical />
+    <pal-form-action
+      class="secondary-btn"
+      type="reset"
+      icon="reset"
+      tooltipText="tooltip.resetForm"
+      [disabled]="disableReset()"
+    />
+  </div>
+</form>

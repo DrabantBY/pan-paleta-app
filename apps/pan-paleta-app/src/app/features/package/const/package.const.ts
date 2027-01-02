@@ -1,6 +1,6 @@
-import type { Package } from '../types';
-import { randomHexColor } from '../utils';
-import { PALLET_INITIAL_VALUE } from './pallet.const';
+import { PALLET_PARAMS, PALLET_TYPE } from '@app/common/const';
+import type { Package } from '@app/common/types';
+import { randomHexColor } from '@app/common/utils';
 
 export const PARAMS_INITIAL_VALUE: Package.Params = {
   length: 0,
@@ -9,6 +9,12 @@ export const PARAMS_INITIAL_VALUE: Package.Params = {
   weight: 0,
   volume: 0,
   amount: 0,
+};
+
+export const PALLET_INITIAL_VALUE: Package.PalletData = {
+  type: PALLET_TYPE.EUR,
+  cargoHeight: 0,
+  params: PALLET_PARAMS[PALLET_TYPE.EUR],
 };
 
 export const BOX_INITIAL_VALUE: Package.BoxData = {

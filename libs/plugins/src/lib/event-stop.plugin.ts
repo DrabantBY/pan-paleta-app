@@ -3,7 +3,11 @@ import { EVENT_MANAGER_PLUGINS, EventManagerPlugin } from '@angular/platform-bro
 
 class EventStopPlugin extends EventManagerPlugin {
   override supports(eventName: string): boolean {
-    return eventName.endsWith('.stop') || eventName.endsWith('.immediate');
+    return (
+      eventName.endsWith('.stop') ||
+      eventName.endsWith('.immediate') ||
+      eventName.endsWith('.prevent')
+    );
   }
 
   override addEventListener(
@@ -14,9 +18,11 @@ class EventStopPlugin extends EventManagerPlugin {
   ) {
     const event = eventName.slice(0, eventName.lastIndexOf('.'));
     const stop = eventName.endsWith('.stop');
+    const prevent = eventName.endsWith('.prevent');
 
     const eventHandler = (e: Event): void => {
       if (stop) e.stopPropagation();
+      else if (prevent) e.preventDefault();
       else e.stopImmediatePropagation();
       handler(e);
     };

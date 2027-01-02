@@ -1,5 +1,5 @@
 import { computed, Service, signal } from '@angular/core';
-import { PACKAGE_INITIAL_VALUE, PALLET_INITIAL_VALUE } from '../const';
+import { PACKAGE_INITIAL_VALUE, PALLET_INITIAL_VALUE } from '@app/features/package/const';
 import type { Package } from '../types';
 
 @Service()

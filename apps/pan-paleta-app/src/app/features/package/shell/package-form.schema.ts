@@ -5,12 +5,13 @@ import {
   type ValidationError,
   validateTree,
 } from '@angular/forms/signals';
+import { FORM_FIELD_ERROR } from '@app/common/const';
 import type { Package } from '@app/common/types';
 import { boxFormFieldSchema, palletFormFieldSchema } from '../components';
 
 export const packageFormSchema = ({ pallet, boxes }: SchemaPathTree<Package.FormData>) => {
   palletFormFieldSchema(pallet);
-  minLength(boxes, 1, { message: 'errorMessage.boxRequired' });
+  minLength(boxes, 1, FORM_FIELD_ERROR.MIN_ONE_BOX);
   applyEach(boxes, boxFormFieldSchema);
   validateTree(boxes, ({ value, fieldTree }) => {
     if (value().length < 2) return null;
@@ -19,8 +20,7 @@ export const packageFormSchema = ({ pallet, boxes }: SchemaPathTree<Package.Form
     const errors: ValidationError.WithOptionalFieldTree[] = [];
     const addError = (index: number): void => {
       errors.push({
-        kind: 'duplicate',
-        message: 'errorMessage.colorUsed',
+        ...FORM_FIELD_ERROR.DUPLICATE_COLOR,
         fieldTree: fieldTree[index].color,
       });
     };

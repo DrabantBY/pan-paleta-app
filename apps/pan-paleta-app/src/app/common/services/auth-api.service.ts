@@ -7,15 +7,19 @@ import type { User } from '../types';
 export class AuthApiService {
   private readonly apiService = inject(BaseCrudApiService);
 
-  signup(data: User.SignupDto): Observable<User.BodyDto> {
-    return this.apiService.create<User.BodyDto>('https://localhost:8000/api/signup', data);
+  signup(data: User.AuthDto): Observable<User.BodyDto> {
+    return this.apiService.create<User.BodyDto>('api/signup', data);
   }
 
-  signin(data: User.SignupDto): Observable<User.BodyDto> {
-    return this.apiService.create<User.BodyDto>('https://localhost:8000/api/signin', data);
+  signin(data: User.AuthDto): Observable<User.BodyDto> {
+    return this.apiService.create<User.BodyDto>('api/signin', data);
   }
 
   logout(): Observable<void> {
-    return this.apiService.create<void>('https://localhost:8000/api/logout');
+    return this.apiService.create<void>('api/logout');
+  }
+
+  session(): Observable<User.AuthDto | null> {
+    return this.apiService.read<User.AuthDto | null>('api/session');
   }
 }

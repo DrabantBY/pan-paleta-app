@@ -5,7 +5,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { LangsPanelComponent, ThemePanelComponent } from '../components';
 
 @Component({
-  selector: 'pal-settings-shel',
+  selector: 'pal-settings-shell',
   templateUrl: './settings-shell.component.html',
   imports: [
     TranslocoPipe,
